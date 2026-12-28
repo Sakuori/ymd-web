@@ -1,12 +1,20 @@
-# ymd-web
+<div align="center">
 
-**The website and documentation of [ymd](https://github.com/Sakuori/ymd), in English and Spanish: [ymd.galexbh.dev](https://ymd.galexbh.dev/en/).**
+<h1>ymd-web</h1>
+
+<p><strong>The website and documentation of ymd.</strong><br>In English and Spanish.</p>
 
 [![Site](https://github.com/Sakuori/ymd-web/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/Sakuori/ymd-web/actions/workflows/site.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Built with Starlight](https://img.shields.io/badge/built%20with-Starlight-5b3fc4)](https://starlight.astro.build)
 
+[**Visit the site**](https://ymd.galexbh.dev/en/) ·
+[Development](#development) ·
+[ymd](https://github.com/Sakuori/ymd)
+
 [![Your videos and your music. Saved and within reach.](public/share-en.png)](https://ymd.galexbh.dev/en/)
+
+</div>
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build), and published on GitHub Pages.
 
