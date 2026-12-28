@@ -10,7 +10,7 @@ import { execFileSync, execSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { addonSizes, drawing, installers, parseChangelog } from "./lib/release.mjs";
+import { addonSizes, depsDir, drawing, installers, parseChangelog } from "./lib/release.mjs";
 
 const REPO = "Sakuori/ymd";
 const ADDONS = ["transcriber", "translator", "separator"];
@@ -88,7 +88,7 @@ const release = {
   tag,
   commit,
   installers: installers(upTo, REPO),
-  addons: addonSizes((name) => source(`src-tauri/src/deps/${name}.rs`)),
+  addons: addonSizes((name) => readFileSync(join(depsDir(app), `${name}.rs`), "utf8")),
   texts,
 };
 writeFileSync(join(out, "release.json"), `${JSON.stringify(release, null, 2)}\n`);

@@ -1,4 +1,6 @@
 // Reads what the site shows out of ymd's releases and source. No side effects: tested on its own.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
 /** The files each system downloads, all from the newest release that has every one of them. */
 export function installers(releases, repo) {
@@ -28,6 +30,14 @@ export function installers(releases, repo) {
     linux: find("_amd64.AppImage", "_amd64.deb"),
     macos: find("_universal.dmg"),
   };
+}
+
+/** Where the source of the app has the add-ons. Up to 0.16.0 the core was not a package apart. */
+export function depsDir(app) {
+  const dirs = ["src-tauri/core/src/deps", "src-tauri/src/deps"].map((dir) => join(app, dir));
+  const found = dirs.find((dir) => existsSync(dir));
+  if (!found) throw new Error("the source of ymd has no folder for its tools");
+  return found;
 }
 
 /** An SVG that only draws. The site puts it inside its pages, so it cannot bring code. */
