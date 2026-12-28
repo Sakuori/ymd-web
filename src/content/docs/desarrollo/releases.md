@@ -26,7 +26,7 @@ ymd y sus add-ons estaban en la cuenta `galexbh` y ahora están en `Veynd`. Hast
 
 En `galexbh` no puede volver a haber un repositorio ni un fork llamado `ymd`, `ymd-transcribe`, `ymd-translate` o `ymd-separate`: GitHub borraría la redirección para siempre, y esas copias se quedarían sin actualizaciones ni add-ons.
 
-Este sitio estuvo en `galexbh.github.io/ymd` y en `veynd.github.io/ymd`. GitHub no redirige los sitios de GitHub Pages: lo hacen [`galexbh.github.io`](https://github.com/galexbh/galexbh.github.io) y [`veynd.github.io`](https://github.com/Veynd/veynd.github.io), con una página por cada una de las antiguas.
+Este sitio estuvo en `galexbh.github.io/ymd`, la dirección que usan las copias de ymd hasta la 0.16.0 y la ficha de la extensión. GitHub no redirige los sitios de GitHub Pages: lo hace [`galexbh.github.io`](https://github.com/galexbh/galexbh.github.io), con una página por cada una de las antiguas.
 
 ## Firma de código
 

@@ -26,7 +26,7 @@ ymd and its add-ons used to be in the `galexbh` account and are now in `Veynd`. 
 
 `galexbh` must never again have a repository or a fork named `ymd`, `ymd-transcribe`, `ymd-translate` or `ymd-separate`: GitHub would delete the redirect for good, and those copies would be left without updates or add-ons.
 
-This site used to be at `galexbh.github.io/ymd` and at `veynd.github.io/ymd`. GitHub doesn't redirect GitHub Pages sites: [`galexbh.github.io`](https://github.com/galexbh/galexbh.github.io) and [`veynd.github.io`](https://github.com/Veynd/veynd.github.io) do, with one page for each of the old ones.
+This site used to be at `galexbh.github.io/ymd`, the address that copies of ymd up to 0.16.0 and the extension's store listing use. GitHub doesn't redirect GitHub Pages sites: [`galexbh.github.io`](https://github.com/galexbh/galexbh.github.io) does, with one page for each of the old ones.
 
 ## Code signing
 
