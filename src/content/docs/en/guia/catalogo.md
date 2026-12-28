@@ -7,10 +7,6 @@ The **Catalog** screen keeps everything ymd has archived, with its date, title, 
 
 Each file has its entry. Files from the same playlist share the **No.**: search for it to see them together. If you download something again to the same file, its entry is replaced. When you paste a link that is already here, [Receive tells you](/en/guia/descargar/#what-you-already-have).
 
-:::note
-Up to version 0.11.0, a playlist left only the entry of its last file. The others can't be recovered.
-:::
-
 ## Search
 
 **Search the catalog** finds entries by title, link, folder or accession number (**No.**). The **Type** filter narrows to video or audio. The catalog is paged.
