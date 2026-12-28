@@ -9,7 +9,7 @@
     "repository": {
       "url": "git@github.com:Sakuori/ymd.git",
       "link_mode": "local-only",
-      "revision": "a46171947459be4e2e88c8a252e81075ed9599bf"
+      "revision": "600b73052b542ac40d13234b2d045645e5d62af1"
     },
     "translations": {
       "page.title": "{title} · Diagrama",
@@ -478,8 +478,8 @@
       "tag": "queued",
       "sources": [
         {
-          "path": "src-tauri/src/jobs.rs",
-          "line": 376,
+          "path": "src-tauri/core/src/jobs.rs",
+          "line": 385,
           "label": "enqueue"
         }
       ]
@@ -495,9 +495,9 @@
       "tag": "downloading",
       "sources": [
         {
-          "path": "src-tauri/src/jobs.rs",
-          "line": 599,
-          "end_line": 602,
+          "path": "src-tauri/core/src/jobs.rs",
+          "line": 602,
+          "end_line": 605,
           "label": "pump"
         }
       ]
@@ -513,7 +513,7 @@
       "tag": "merging",
       "sources": [
         {
-          "path": "src-tauri/src/ytdlp/progress.rs",
+          "path": "src-tauri/core/src/ytdlp/progress.rs",
           "line": 112,
           "label": "[Merger]"
         }
@@ -530,7 +530,7 @@
       "tag": "postprocessing",
       "sources": [
         {
-          "path": "src-tauri/src/ytdlp/progress.rs",
+          "path": "src-tauri/core/src/ytdlp/progress.rs",
           "line": 113,
           "label": "otros [PP]"
         }
@@ -547,15 +547,15 @@
       "tag": "done",
       "sources": [
         {
-          "path": "src-tauri/src/jobs/run.rs",
-          "line": 441,
-          "end_line": 444,
+          "path": "src-tauri/core/src/jobs/run.rs",
+          "line": 468,
+          "end_line": 471,
           "label": "finish: Done"
         },
         {
-          "path": "src-tauri/src/state.rs",
-          "line": 147,
-          "end_line": 151,
+          "path": "src-tauri/core/src/app/core.rs",
+          "line": 213,
+          "end_line": 217,
           "label": "history.record"
         }
       ]
@@ -570,8 +570,8 @@
       "tag": "canceled",
       "sources": [
         {
-          "path": "src-tauri/src/jobs.rs",
-          "line": 630,
+          "path": "src-tauri/core/src/jobs.rs",
+          "line": 633,
           "end_line": 660,
           "label": "cancel"
         }
@@ -587,13 +587,13 @@
       "tag": "error",
       "sources": [
         {
-          "path": "src-tauri/src/jobs/run.rs",
-          "line": 446,
-          "end_line": 450,
+          "path": "src-tauri/core/src/jobs/run.rs",
+          "line": 473,
+          "end_line": 477,
           "label": "finish: Error"
         },
         {
-          "path": "src-tauri/src/ytdlp/errors.rs",
+          "path": "src-tauri/core/src/ytdlp/errors.rs",
           "line": 1,
           "label": "stderr → ErrorCode"
         }
@@ -609,21 +609,21 @@
       "tag": "paused",
       "sources": [
         {
-          "path": "src-tauri/src/jobs.rs",
-          "line": 430,
-          "end_line": 453,
+          "path": "src-tauri/core/src/jobs.rs",
+          "line": 440,
+          "end_line": 456,
           "label": "pause"
         },
         {
-          "path": "src-tauri/src/jobs/run.rs",
-          "line": 105,
+          "path": "src-tauri/core/src/jobs/run.rs",
+          "line": 103,
           "end_line": 127,
           "label": "park"
         },
         {
-          "path": "src-tauri/src/jobs/tmp.rs",
-          "line": 87,
-          "end_line": 92,
+          "path": "src-tauri/core/src/tmp.rs",
+          "line": 94,
+          "end_line": 99,
           "label": "prepare"
         }
       ]

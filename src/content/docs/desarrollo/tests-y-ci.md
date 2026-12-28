@@ -5,20 +5,20 @@ description: Qué tests hay, dónde viven y qué ejecuta cada workflow.
 
 ## Dónde viven los tests
 
-| Capa               | Dónde                                                       | Herramienta                                                                                              |
-| ------------------ | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Rust, unitarios    | junto al código (`mod tests` o `<módulo>/tests.rs`)         | `cargo test`, `insta` para snapshots de argv                                                             |
-| Rust, integración  | `src-tauri/tests/*.rs`                                      | yt-dlp falso, `httpmock`, `tempfile`                                                                     |
-| Rust, smoke real   | tests `#[ignore]` llamados `smoke_*`                        | solo en `nightly-smoke.yml`                                                                              |
-| Frontend           | `src/**/__tests__/*.test.ts(x)` o junto al módulo           | Vitest + Testing Library + backend simulado                                                              |
-| Invariantes        | `src/i18n`, `src/theme`                                     | Vitest: claves es/en idénticas, contraste AA, tokens                                                     |
-| E2E de la interfaz | `e2e/*.spec.ts`                                             | Playwright + backend simulado                                                                            |
-| Extensión          | `extension/src/**/__tests__`, `extension/e2e`               | Vitest con un `chrome.*` falso; Playwright con Chromium real y un host nativo falso                      |
-| Este sitio         | repositorio [`ymd-web`](https://github.com/Sakuori/ymd-web) | Enlaces internos y Playwright sobre el sitio compilado: seguridad, accesibilidad, peso y la demostración |
+| Capa               | Dónde                                                                                 | Herramienta                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Rust, unitarios    | junto al código (`mod tests` o `<módulo>/tests.rs`)                                   | `cargo test`, `insta` para snapshots de argv                                                             |
+| Rust, integración  | `src-tauri/core/tests/*.rs`; en `src-tauri/tests/`, las que necesitan `ymd` compilado | yt-dlp falso, `httpmock`, `tempfile`                                                                     |
+| Rust, smoke real   | tests `#[ignore]` llamados `smoke_*`                                                  | solo en `nightly-smoke.yml`                                                                              |
+| Frontend           | `src/**/__tests__/*.test.ts(x)` o junto al módulo                                     | Vitest + Testing Library + backend simulado                                                              |
+| Invariantes        | `src/i18n`, `src/theme`                                                               | Vitest: claves es/en idénticas, contraste AA, tokens                                                     |
+| E2E de la interfaz | `e2e/*.spec.ts`                                                                       | Playwright + backend simulado                                                                            |
+| Extensión          | `extension/src/**/__tests__`, `extension/e2e`                                         | Vitest con un `chrome.*` falso; Playwright con Chromium real y un host nativo falso                      |
+| Este sitio         | repositorio [`ymd-web`](https://github.com/Sakuori/ymd-web)                           | Enlaces internos y Playwright sobre el sitio compilado: seguridad, accesibilidad, peso y la demostración |
 
 ## El yt-dlp falso
 
-Los tests de integración de Rust no usan la red: ejecutan `src-tauri/tests/support/fake_ytdlp.rs`, que se compila con `--features test-support` y se obtiene con `env!("CARGO_BIN_EXE_fake-ytdlp")`. Se controla con variables de entorno:
+Los tests de integración de Rust no usan la red: ejecutan `src-tauri/core/tests/support/fake_ytdlp.rs`, que se compila con `--features test-support` y se obtiene con `env!("CARGO_BIN_EXE_fake-ytdlp")`. Se controla con variables de entorno:
 
 | Variable               | Efecto                                                                                                                                                                                                                                                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

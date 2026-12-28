@@ -5,20 +5,20 @@ description: Which tests exist, where they live and what each workflow runs.
 
 ## Where tests live
 
-| Layer             | Where                                                      | Tooling                                                                                            |
-| ----------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Rust, unit        | next to the code (`mod tests` or `<module>/tests.rs`)      | `cargo test`, `insta` for argv snapshots                                                           |
-| Rust, integration | `src-tauri/tests/*.rs`                                     | fake yt-dlp, `httpmock`, `tempfile`                                                                |
-| Rust, real smoke  | `#[ignore]` tests named `smoke_*`                          | only in `nightly-smoke.yml`                                                                        |
-| Frontend          | `src/**/__tests__/*.test.ts(x)` or next to the module      | Vitest + Testing Library + mock backend                                                            |
-| Invariants        | `src/i18n`, `src/theme`                                    | Vitest: identical es/en keys, AA contrast, tokens                                                  |
-| UI end-to-end     | `e2e/*.spec.ts`                                            | Playwright + mock backend                                                                          |
-| Extension         | `extension/src/**/__tests__`, `extension/e2e`              | Vitest with a fake `chrome.*`; Playwright with real Chromium and a fake native host                |
-| This site         | [`ymd-web`](https://github.com/Sakuori/ymd-web) repository | Internal links and Playwright against the built site: security, accessibility, weight and the demo |
+| Layer             | Where                                                                              | Tooling                                                                                            |
+| ----------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Rust, unit        | next to the code (`mod tests` or `<module>/tests.rs`)                              | `cargo test`, `insta` for argv snapshots                                                           |
+| Rust, integration | `src-tauri/core/tests/*.rs`; in `src-tauri/tests/`, the ones that need `ymd` built | fake yt-dlp, `httpmock`, `tempfile`                                                                |
+| Rust, real smoke  | `#[ignore]` tests named `smoke_*`                                                  | only in `nightly-smoke.yml`                                                                        |
+| Frontend          | `src/**/__tests__/*.test.ts(x)` or next to the module                              | Vitest + Testing Library + mock backend                                                            |
+| Invariants        | `src/i18n`, `src/theme`                                                            | Vitest: identical es/en keys, AA contrast, tokens                                                  |
+| UI end-to-end     | `e2e/*.spec.ts`                                                                    | Playwright + mock backend                                                                          |
+| Extension         | `extension/src/**/__tests__`, `extension/e2e`                                      | Vitest with a fake `chrome.*`; Playwright with real Chromium and a fake native host                |
+| This site         | [`ymd-web`](https://github.com/Sakuori/ymd-web) repository                         | Internal links and Playwright against the built site: security, accessibility, weight and the demo |
 
 ## The fake yt-dlp
 
-Rust integration tests don't touch the network: they run `src-tauri/tests/support/fake_ytdlp.rs`, built with `--features test-support` and located with `env!("CARGO_BIN_EXE_fake-ytdlp")`. Environment variables control it:
+Rust integration tests don't touch the network: they run `src-tauri/core/tests/support/fake_ytdlp.rs`, built with `--features test-support` and located with `env!("CARGO_BIN_EXE_fake-ytdlp")`. Environment variables control it:
 
 | Variable               | Effect                                                                                                                                                                                                                                                                                          |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -11,7 +11,7 @@
     "repository": {
       "url": "git@github.com:Sakuori/ymd.git",
       "link_mode": "local-only",
-      "revision": "219842f9f6fd568577e69a598fd235dabca93f69"
+      "revision": "600b73052b542ac40d13234b2d045645e5d62af1"
     },
     "translations": {
       "page.title": "{title} · Diagrama",
@@ -480,14 +480,14 @@
       "sources": [
         {
           "path": "extension/src/lib/sync.ts",
-          "line": 138,
-          "end_line": 174,
+          "line": 250,
+          "end_line": 304,
           "label": "runSync"
         },
         {
           "path": "extension/src/lib/sync.ts",
-          "line": 213,
-          "end_line": 220,
+          "line": 386,
+          "end_line": 395,
           "label": "debounce 3 s"
         }
       ]
@@ -506,14 +506,14 @@
       "sources": [
         {
           "path": "src-tauri/src/lib.rs",
-          "line": 36,
-          "end_line": 57,
+          "line": 55,
+          "end_line": 83,
           "label": "maybe_run_native_host"
         },
         {
-          "path": "src-tauri/src/auth/native_host.rs",
-          "line": 359,
-          "end_line": 386,
+          "path": "src-tauri/core/src/auth/native_host.rs",
+          "line": 411,
+          "end_line": 416,
           "label": "host_main"
         }
       ]
@@ -525,14 +525,14 @@
       "sublabel": "cookies.txt + meta",
       "sources": [
         {
-          "path": "src-tauri/src/auth/cookies.rs",
-          "line": 49,
-          "end_line": 79,
+          "path": "src-tauri/core/src/auth/cookies.rs",
+          "line": 110,
+          "end_line": 145,
           "label": "store_from_extension / write_meta"
         },
         {
-          "path": "src-tauri/src/auth/cookies.rs",
-          "line": 570,
+          "path": "src-tauri/core/src/auth/cookies.rs",
+          "line": 725,
           "label": "write_private"
         }
       ]
@@ -545,13 +545,13 @@
       "sources": [
         {
           "path": "src-tauri/src/commands/auth.rs",
-          "line": 73,
+          "line": 67,
           "label": "extension_status"
         },
         {
-          "path": "src-tauri/src/jobs.rs",
-          "line": 284,
-          "end_line": 295,
+          "path": "src-tauri/core/src/jobs/run.rs",
+          "line": 181,
+          "end_line": 186,
           "label": "copia por trabajo"
         }
       ]
@@ -563,9 +563,9 @@
       "sublabel": "una descarga",
       "sources": [
         {
-          "path": "src-tauri/src/auth/cookies.rs",
-          "line": 152,
-          "end_line": 165,
+          "path": "src-tauri/core/src/auth/cookies.rs",
+          "line": 282,
+          "end_line": 297,
           "label": "ephemeral_args"
         }
       ]

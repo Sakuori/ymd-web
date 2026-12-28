@@ -183,6 +183,8 @@ Each download shows its status as an icon and a word:
 | Failed      | The download didn't complete. The message says what to do; see [Troubleshooting](/en/solucion-de-problemas/). |
 | Canceled    | You canceled it.                                                                                              |
 
+If the file was downloaded but ymd couldn't note it, the card says so: **The file was downloaded, but it isn’t in the Catalog**. The file is in its usual folder.
+
 A failed download shows the reason and a button with the direct fix. **Show the error detail** expands yt-dlp's last line, useful for reporting a problem.
 
 ## Keyboard shortcuts

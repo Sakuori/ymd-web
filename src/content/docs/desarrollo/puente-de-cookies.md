@@ -4,7 +4,7 @@ description: Contrato de Native Messaging entre la extensión ymd Cookies y ymd.
 tableOfContents: false
 ---
 
-Contrato entre la extensión (`extension/`) y el host nativo de ymd (`src-tauri/src/auth/native_host.rs`).
+Contrato entre la extensión (`extension/`) y el host nativo de ymd (`src-tauri/core/src/auth/native_host.rs`).
 
 <figure class="archify-figure">
   <iframe data-archify="/diagramas/puente-de-cookies.html" title="Diagrama de secuencia del puente de cookies" loading="lazy"></iframe>

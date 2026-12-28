@@ -4,7 +4,7 @@ description: The Native Messaging contract between the ymd Cookies extension and
 tableOfContents: false
 ---
 
-Contract between the extension (`extension/`) and ymd's native host (`src-tauri/src/auth/native_host.rs`).
+Contract between the extension (`extension/`) and ymd's native host (`src-tauri/core/src/auth/native_host.rs`).
 
 <figure class="archify-figure">
   <iframe data-archify="/diagramas/en/cookie-bridge.html" title="Cookie bridge sequence diagram" loading="lazy"></iframe>

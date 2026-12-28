@@ -11,17 +11,39 @@ ymd es una aplicación [Tauri 2](https://v2.tauri.app/): un backend en Rust (`sr
   <figcaption>Cómo viaja un enlace desde la interfaz hasta yt-dlp, y dónde guarda ymd cada cosa. <a href="/diagramas/arquitectura.html" target="_blank" rel="noopener">Abrir el diagrama interactivo</a></figcaption>
 </figure>
 
-| Ruta         | Contenido                                                             |
-| ------------ | --------------------------------------------------------------------- |
-| `src/`       | Interfaz (React 19, TypeScript, Vite, zustand, i18next)               |
-| `src-tauri/` | Backend (Rust, Tauri 2): cola, dependencias, autenticación, historial |
-| `extension/` | Extensión ymd Cookies (Manifest V3)                                   |
-| `e2e/`       | Tests end-to-end (Playwright)                                         |
+| Ruta         | Contenido                                                         |
+| ------------ | ----------------------------------------------------------------- |
+| `src/`       | Interfaz (React 19, TypeScript, Vite, zustand, i18next)           |
+| `src-tauri/` | Backend: la aplicación de Tauri 2 y, en `core/`, el núcleo (Rust) |
+| `extension/` | Extensión ymd Cookies (Manifest V3)                               |
+| `e2e/`       | Tests end-to-end (Playwright)                                     |
 
-## Backend (`src-tauri/src/`)
+## Backend (`src-tauri/`)
 
+Son dos paquetes:
+
+- **`ymd-core`** (`src-tauri/core/`) sabe todo lo que hace ymd y no conoce ninguna ventana: no depende de Tauri.
+- **`ymd`** (`src-tauri/`) es la aplicación. Recibe lo que pide la interfaz, llama al núcleo y responde. Tiene `lib.rs` (arranque y cierre), `commands/`, `tray.rs` (icono de la bandeja) y `shell.rs`.
+
+Es una arquitectura hexagonal: las reglas están en el centro y hablan con lo de fuera por interfaces, que las pruebas sustituyen. Son `app::Shell` (la ventana: avisos, idioma y portapapeles), `JobEnv`, `TranscriptEnv`, `SeparateEnv`, `TelegramEnv`, `SecretStore` y `KeyStore`.
+
+Cada módulo del núcleo usa los de su capa o los de abajo, y nunca en círculo. Lo comprueba `modules_only_use_the_layers_below`:
+
+| Capa             | Módulos                                                  |
+| ---------------- | -------------------------------------------------------- |
+| 6. Casos de uso  | `app`                                                    |
+| 5. Trabajos      | `jobs`, `transcribe`, `separate`, `telegram`             |
+| 4. Servicios     | `auth`, `history`, `addon`                               |
+| 3. Herramientas  | `ytdlp`, `deps`                                          |
+| 2. Configuración | `settings`, `diagnostics`                                |
+| 1. Base          | `model`, `paths`, `process`, `tmp`, `timers`, `open_url` |
+
+La interfaz nunca pasa rutas para abrir: `open_item` recibe un id o una carpeta conocida y busca la ruta en Rust.
+
+### El núcleo (`src-tauri/core/src/`)
+
+- **`app/`**: lo que se le puede pedir a ymd, por temas: abrir y mantener al día (`start.rs`), herramientas, ajustes, cola, catálogo, cuentas y diagnóstico. `core.rs` tiene lo que comparten todos, y `shell.rs`, la interfaz con la ventana y sus avisos.
 - **`model.rs`**: todos los tipos del IPC (serde, camelCase). Es la fuente de verdad del contrato.
-- **`commands/`**: capa fina de `#[tauri::command]` (dependencias, trabajos, historial, ajustes, autenticación, diagnóstico). La interfaz nunca pasa rutas para abrir: `open_item` recibe un id o una carpeta conocida y busca la ruta en Rust.
 - **`deps/`**: herramientas gestionadas.
   - `catalog.rs`: datos puros; qué archivo descargar por sistema y arquitectura, y cómo verificarlo.
   - `manager.rs`: descarga, verificación SHA-256, reemplazo atómico y cancelación. `download.rs` corta una descarga que trae más bytes de los previstos.
@@ -31,10 +53,10 @@ ymd es una aplicación [Tauri 2](https://v2.tauri.app/): un backend en Rust (`sr
   - `args.rs`: construye la lista argv (función pura, con snapshots de `insta`).
   - `progress.rs`: interpreta las marcas de progreso de la salida estándar.
   - `errors.rs`: traduce stderr a un `ErrorCode` (ver [Solución de problemas](/solucion-de-problemas/)).
-  - `probe.rs`: convierte la salida de `-J` en la ficha del enlace. `run.rs`: una ejecución corta, con límite de tiempo y cancelación.
+  - `probe.rs`: convierte la salida de `-J` en la ficha del enlace.
 - **`jobs.rs`**: la cola FIFO, con un límite de descargas simultáneas (1 a 8); cancelar mata el árbol de procesos. `jobs/run.rs` ejecuta cada descarga y `jobs/names.rs` le da su nombre final. Ver el [ciclo de una descarga](#ciclo-de-una-descarga).
 - **`history.rs`**: el catálogo, en SQLite.
-- **`addon/`**: lo que comparten los add-ons. `program.rs` ejecuta su programa con prioridad baja, lo lee línea a línea, con límites, y lo cierra; `media.rs` mide la duración con ffprobe y saca el audio con ffmpeg; `files.rs` guarda el resultado junto al original sin pisar nada.
+- **`addon/`**: lo que comparten los add-ons. `runs.rs` es la lista de lo que hace cada uno: por turnos, en el orden en que se pidió, con cancelar, resolver y olvidar. `program.rs` ejecuta su programa con prioridad baja, lo lee línea a línea, con límites, y lo cierra; `media.rs` mide la duración con ffprobe y saca el audio con ffmpeg; `files.rs` guarda el resultado junto al original sin pisar nada.
 - **`transcribe/`**: subtítulos y texto de un archivo del catálogo, uno a la vez y fuera de la cola de descargas.
   - `captions.rs`: elige la pista y la pide con yt-dlp, sin reintentos.
   - `engine.rs`: sin subtítulos, ejecuta [ymd-transcribe](https://github.com/Sakuori/ymd-transcribe) y lee lo que oye. Su `PROTOCOL.md` describe la conversación.
@@ -49,8 +71,8 @@ ymd es una aplicación [Tauri 2](https://v2.tauri.app/): un backend en Rust (`sr
 - **`settings.rs`**: ajustes en JSON, saneados al leer.
 - **`auth/`**: navegadores y perfiles, cookies, llavero del sistema, ayudante `--netrc-cmd`, y el host nativo del [puente de cookies](/desarrollo/puente-de-cookies/) con su registro en los navegadores.
 - **`diagnostics/`**: registros locales en JSON, sin datos sensibles, su retención y el zip de **Exportar diagnóstico**. Nada se envía por red.
-- **`tray.rs`** (icono de la bandeja), **`open_url.rs`** (enlaces que llegan de **Descargar con ymd**) y **`timers.rs`** (tareas periódicas que respetan la suspensión del equipo).
-- **`paths.rs`**, **`process.rs`** (procesos sin consola, en su propio grupo), **`state.rs`**.
+- **`open_url.rs`** (enlaces que llegan de **Descargar con ymd**) y **`timers.rs`** (tareas periódicas que respetan la suspensión del equipo).
+- **`paths.rs`**, **`tmp.rs`** (la carpeta de trabajo de cada descarga) y **`process/`** (procesos sin consola, en su propio grupo; `run.rs`: una ejecución corta, con límite de tiempo y cancelación).
 
 ## Ciclo de una descarga
 
@@ -73,12 +95,13 @@ Cada trabajo de la cola pasa por estas etapas (`JobStage` en `model.rs`). Uniend
 
 Un comando o evento del IPC abarca estas piezas:
 
-1. `src-tauri/src/model.rs`: tipos serde (camelCase).
-2. `src-tauri/src/commands/*.rs`: el `#[tauri::command]` y su registro en `lib.rs`.
-3. `src/ipc/types.ts`: el espejo TypeScript de los tipos.
-4. `src/ipc/commands.ts` (o `events.ts`): el wrapper tipado.
-5. `src/ipc/mock/backend.ts`: su implementación en el backend simulado; si falta, el modo mock y los tests fallan con `unhandled command`.
-6. Tests: Rust para la lógica, un test del mock y los de la pantalla que lo use.
+1. `src-tauri/core/src/model.rs`: tipos serde (camelCase). Un aviso nuevo es una variante de `Event`, en `app/shell.rs`.
+2. `src-tauri/core/src/app/`: qué hace, con su prueba en `core/tests/app.rs`.
+3. `src-tauri/src/commands/*.rs`: el `#[tauri::command]`, que solo recibe, llama y responde, y su registro en `lib.rs`.
+4. `src/ipc/types.ts`: el espejo TypeScript de los tipos.
+5. `src/ipc/commands.ts` (o `events.ts`): el wrapper tipado.
+6. `src/ipc/mock/backend.ts`: su implementación en el backend simulado; si falta, el modo mock y los tests fallan con `unhandled command`.
+7. Tests: Rust para la lógica, un test del mock y los de la pantalla que lo use.
 
 ## Backend simulado
 
