@@ -10,11 +10,14 @@ interface Props {
   lang: Lang;
   /** The guide has a menu of its own on small screens. */
   menu?: boolean;
+  /** The page of the lost addresses has no twin: the other language starts at its home page. */
+  lost?: boolean;
 }
-const { lang, menu = true } = Astro.props;
+const { lang, menu = true, lost = false } = Astro.props;
 const t = ui[lang].nav;
 const next = lang === "es" ? "en" : "es";
-const twin = other(lang, Astro.url.pathname);
+const twin = lost ? to(next, "/") : other(lang, Astro.url.pathname);
+const id = `site-menu-${lang}`;
 ---
 
 <div class="site-bar">
@@ -28,7 +31,7 @@ const twin = other(lang, Astro.url.pathname);
     <ThemeToggle lang={lang} />
     {
       menu && (
-        <button class="round narrow-only" type="button" popovertarget="site-menu">
+        <button class="round narrow-only" type="button" popovertarget={id}>
           <Icon name="menu" />
           <span class="hidden">{t.menu}</span>
         </button>
@@ -38,7 +41,7 @@ const twin = other(lang, Astro.url.pathname);
 </div>
 {
   menu && (
-    <div class="site-menu" id="site-menu" popover>
+    <div class="site-menu" id={id} popover>
       <nav aria-label={t.label}>
         <SiteNav lang={lang} />
         <a href={twin} hreflang={next} lang={next}>

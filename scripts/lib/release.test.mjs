@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addonSizes, installers, parseChangelog } from "./release.mjs";
+import { addonSizes, drawing, installers, parseChangelog } from "./release.mjs";
 
 const REPO = "Veynd/ymd";
 const asset = (tag, name, size = 10) => ({
@@ -35,6 +35,33 @@ test("each system gets the newest release that has its installer", () => {
     found.macos[0].url,
     "https://github.com/Veynd/ymd/releases/download/v1.0.0/ymd_1.0.0_universal.dmg",
   );
+});
+
+test("the two files of Linux always come from the same release", () => {
+  const { linux } = installers(
+    [
+      release("v2.0.0", "2026-02-02", ["ymd_2.0.0_x64-setup.exe", "ymd_2.0.0_amd64.AppImage"]),
+      release("v1.0.0", "2026-01-01", [...PC("1.0.0"), "ymd_1.0.0_universal.dmg"]),
+    ],
+    REPO,
+  );
+  assert.deepEqual(
+    linux.map((f) => f.version),
+    ["1.0.0", "1.0.0"],
+  );
+});
+
+test("what comes from the app cannot bring code into the pages", () => {
+  const [{ body }] = parseChangelog(
+    "## [1.0.0] - 2026-01-01\n\n- <kbd>Ctrl</kbd> `<b>` <script>x()</script> <img src=x onerror=x()> <https://a.b>",
+  );
+  assert.equal(
+    body,
+    "- <kbd>Ctrl</kbd> `<b>` &lt;script>x()&lt;/script> &lt;img src=x onerror=x()> <https://a.b>",
+  );
+  assert.equal(drawing('<svg><path d="M0 0"/></svg>', "a.svg"), '<svg><path d="M0 0"/></svg>');
+  assert.throws(() => drawing("<svg><script>x()</script></svg>", "a.svg"), /a\.svg/);
+  assert.throws(() => drawing('<svg onload="x()"/>', "a.svg"), /a\.svg/);
 });
 
 test("a system without any installer, a file without its sum or a strange address stop it", () => {

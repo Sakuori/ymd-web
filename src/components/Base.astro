@@ -9,7 +9,7 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
-  /** Without a twin in the other language, and out of the search engines. */
+  /** For every lost address, in both languages: src/pages/404.astro shows one of them. */
   lost?: boolean;
   /** Found by the search of the guide. */
   indexed?: boolean;
@@ -19,6 +19,7 @@ const url = (path: string) => new URL(path, Astro.site).href;
 const here = Astro.url.pathname;
 const twin = other(lang, here);
 const [es, en] = lang === "es" ? [here, twin] : [twin, here];
+const shown: Lang[] = lost ? ["es", "en"] : [lang];
 const name = here === "/" || here === "/en/" ? title : `${title} | ymd`;
 ---
 
@@ -55,8 +56,20 @@ const name = here === "/" || here === "/en/" ? title : `${title} | ymd`;
   </head>
   <body>
     <a class="skip" href="#main">{ui[lang].nav.skip}</a>
-    <header class="site-header"><SiteHeader lang={lang} /></header>
+    {
+      shown.map((one) => (
+        <header class="site-header" lang={one} data-lost={lost ? one : undefined} hidden={one !== lang}>
+          <SiteHeader lang={one} lost={lost} />
+        </header>
+      ))
+    }
     <main id="main" data-pagefind-body={indexed || undefined}><slot /></main>
-    <SiteFooter lang={lang} />
+    {
+      shown.map((one) => (
+        <div lang={one} data-lost={lost ? one : undefined} hidden={one !== lang}>
+          <SiteFooter lang={one} />
+        </div>
+      ))
+    }
   </body>
 </html>

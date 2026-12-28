@@ -470,15 +470,7 @@ dt {
   gap: 1rem 2rem;
   margin-top: 1rem;
 }
-.demo:has(.open) {
-  display: flex;
-  flex-direction: column;
-}
-.demo:has(.open) .demo-bar {
-  order: 1;
-}
 .demo:has(.open) .demo-stage {
-  order: 2;
   margin-top: 1rem;
 }
 .demo:has(.open) .lead {

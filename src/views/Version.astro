@@ -27,7 +27,7 @@ const link = (one: string) => to(lang, `/novedades/${one}/`);
   <article class="wrap page version">
     <p><a href={to(lang, "/novedades/")}>{t.all}</a></p>
     <h1>{fill(t.one, { version })}</h1>
-    <p class="lead"><time datetime={data.date}>{day(data.date, lang)}</time> {t.spanish}</p>
+    <p class="lead"><time datetime={data.date}>{day(data.date, lang)}</time>{t.spanish && `. ${t.spanish}`}</p>
     <div class="prose" lang="es"><Content /></div>
     <nav aria-label={t.all}>
       {

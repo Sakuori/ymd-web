@@ -52,12 +52,23 @@ test.describe("download", () => {
 
   test.describe("without scripts", () => {
     test.use({ javaScriptEnabled: false });
+    test("the demo says what it needs instead of offering a dead button", async ({ page }) => {
+      await page.goto("/probar/");
+      await expect(page.getByText("activa JavaScript")).toBeVisible();
+      await expect(page.locator("[data-open]")).toBeHidden();
+    });
     test("the three systems are in sight", async ({ page }) => {
       await page.goto("/descargar/");
       await expect(page.locator("[data-system]:visible")).toHaveCount(3);
       await page.goto("/");
       await expect(page.locator(".hero .pill")).toHaveAttribute("href", "/descargar/");
     });
+  });
+
+  test("the commands that check a file name the real one", async ({ page }) => {
+    await page.goto("/en/descargar/");
+    for (const [first] of Object.values(installers))
+      await expect(page.locator("code", { hasText: first.name })).toHaveCount(1);
   });
 
   test("the buttons only lead to published releases of ymd", () => {
@@ -82,6 +93,8 @@ test.describe("demo", () => {
     await page.getByRole("button", { name: "Abrir la demostración" }).click();
     await expect(page.getByText("no descarga nada.").last()).toBeVisible();
     const frame = page.locator("iframe");
+    // the notice and the way out come before the app, also for the keyboard
+    await expect(page.locator(".demo-bar + .demo-stage iframe")).toHaveCount(1);
     await expect(frame).toHaveAttribute("sandbox", "allow-scripts allow-forms");
     const app = page.frameLocator("iframe");
     await expect(app.getByRole("heading", { name: "Recibir" })).toBeVisible();
@@ -186,7 +199,7 @@ test("on a phone the menu opens in the site and in the guide", async ({ page }) 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("button", { name: "Menú" }).click();
-  await page.locator("#site-menu").getByRole("link", { name: "Guía" }).click();
+  await page.locator(".site-menu").getByRole("link", { name: "Guía" }).click();
   await expect(page).toHaveURL("/guia/instalacion/");
   await expect(page.getByRole("button", { name: "Cambiar a tema oscuro" })).toBeInViewport();
   await page.getByRole("button", { name: "Menú" }).click();
@@ -197,8 +210,13 @@ test("on a phone the menu opens in the site and in the guide", async ({ page }) 
 test("a lost address speaks its language", async ({ page }) => {
   await page.goto("/no-existe/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Aquí no hay nada archivado");
+  await expect(page.getByRole("link", { name: "Guía", exact: true })).toBeVisible();
   await page.goto("/en/missing/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nothing filed here");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("link", { name: "Guide", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Español" }).click();
+  await expect(page).toHaveURL("/");
 });
 
 test("the news start at the published version and leave out what is not out", async ({ page }) => {

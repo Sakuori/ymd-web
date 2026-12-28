@@ -1,7 +1,7 @@
 ---
 import Base from "../components/Base.astro";
 import DownloadPanel from "../components/DownloadPanel.astro";
-import { type Lang, REPO, SYSTEMS, to } from "../lib/site";
+import { installers, type Lang, REPO, SYSTEMS, to } from "../lib/site";
 import { ui } from "../lib/ui";
 interface Props {
   lang: Lang;
@@ -38,15 +38,15 @@ const { download: t, systems } = ui[lang];
       <dl class="plain">
         <div>
           <dt>Windows (PowerShell)</dt>
-          <dd><code>Get-FileHash .\ymd_x64-setup.exe</code></dd>
+          <dd><code>Get-FileHash .\{installers.windows[0].name}</code></dd>
         </div>
         <div>
           <dt>Linux</dt>
-          <dd><code>sha256sum ymd_amd64.AppImage</code></dd>
+          <dd><code>sha256sum {installers.linux[0].name}</code></dd>
         </div>
         <div>
           <dt>Mac</dt>
-          <dd><code>shasum -a 256 ymd_universal.dmg</code></dd>
+          <dd><code>shasum -a 256 {installers.macos[0].name}</code></dd>
         </div>
       </dl>
       <p><a href={`${REPO}/releases`}>{t.all}</a></p>

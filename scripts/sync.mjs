@@ -10,7 +10,7 @@ import { execFileSync, execSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { addonSizes, installers, parseChangelog } from "./lib/release.mjs";
+import { addonSizes, drawing, installers, parseChangelog } from "./lib/release.mjs";
 
 const REPO = "Veynd/ymd";
 const ADDONS = ["transcriber", "translator", "separator"];
@@ -20,12 +20,14 @@ const out = join(root, "src/generated");
 const demo = join(root, "public/demo");
 
 const stdio = ["ignore", "inherit", "inherit"];
-const run = (command, args, cwd = root) => execFileSync(command, args, { cwd, stdio });
+// the programs it starts, the build of the app among them, do not get the token
+const { GITHUB_TOKEN: token, ...env } = process.env;
+const run = (command, args, cwd = root) => execFileSync(command, args, { cwd, env, stdio });
 const git = (args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
-async function releases() {
-  const token = process.env.GITHUB_TOKEN;
-  const answer = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, {
+async function releases(page = 1) {
+  const list = `https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`;
+  const answer = await fetch(list, {
     headers: {
       Accept: "application/vnd.github+json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -33,7 +35,9 @@ async function releases() {
     signal: AbortSignal.timeout(30_000),
   });
   if (!answer.ok) throw new Error(`GitHub answered ${answer.status} for the releases of ${REPO}`);
-  return (await answer.json()).filter((r) => !r.draft && !r.prerelease);
+  const found = await answer.json();
+  const rest = found.length === 100 ? await releases(page + 1) : [];
+  return [...found.filter((r) => !r.draft && !r.prerelease), ...rest];
 }
 
 const published = await releases();
@@ -59,8 +63,8 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "changelog"), { recursive: true });
 cpSync(join(app, "src/styles/tokens.css"), join(out, "tokens.css"));
 cpSync(join(app, "src/assets/addons"), join(out, "addons"), { recursive: true });
-cpSync(join(app, "src/assets/brand/isotype.svg"), join(out, "isotype.svg"));
-cpSync(join(app, "src/assets/brand/logotype.svg"), join(out, "logotype.svg"));
+for (const name of ["isotype.svg", "logotype.svg"])
+  writeFileSync(join(out, name), drawing(source(`src/assets/brand/${name}`), name));
 
 const texts = {};
 for (const lang of ["es", "en"]) {
@@ -88,7 +92,11 @@ writeFileSync(join(out, "release.json"), `${JSON.stringify(release, null, 2)}\n`
 const built = join(demo, ".tag");
 if (!existsSync(built) || readFileSync(built, "utf8") !== tag) {
   // through a shell because pnpm is a .cmd on Windows; the command is a constant
-  execSync("pnpm install --frozen-lockfile --ignore-scripts --filter ymd", { cwd: app, stdio });
+  execSync("pnpm install --frozen-lockfile --ignore-scripts --filter ymd", {
+    cwd: app,
+    env,
+    stdio,
+  });
   rmSync(demo, { recursive: true, force: true });
   const vite = join(app, "node_modules/vite/bin/vite.js");
   run(

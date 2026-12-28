@@ -32,7 +32,10 @@ const langs: Lang[] = ["es", "en"];
 </Base>
 
 <script>
-  if (location.pathname.startsWith("/en/"))
+  if (location.pathname.startsWith("/en/")) {
+    document.documentElement.lang = "en";
+    document.title = document.querySelector('[data-lost="en"] h1')?.textContent ?? document.title;
     for (const box of document.querySelectorAll<HTMLElement>("[data-lost]"))
       box.hidden = box.dataset.lost !== "en";
+  }
 </script>

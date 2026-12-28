@@ -29,7 +29,7 @@
   --sl-color-black: var(--surface);
 
   --sl-color-bg: var(--ground-base);
-  --sl-color-bg-nav: transparent;
+  --sl-color-bg-nav: var(--ground-base); /* "on this page", over the text on small screens */
   --sl-color-bg-sidebar: transparent;
   --sl-color-bg-inline-code: var(--surface-2);
   --sl-color-hairline-light: var(--rule);
@@ -95,12 +95,24 @@ body {
   .site-bar {
     gap: 0.5rem;
   }
+  .site-bar site-search > button {
+    background: none;
+  }
 }
 .site-bar site-search > button {
   border-color: var(--control-border);
   border-radius: var(--radius-full);
   background: var(--control);
   color: var(--text-muted);
+}
+#starlight__sidebar {
+  background-color: var(--ground-base);
+}
+button[popovertarget="starlight__sidebar"],
+button[popovertarget="starlight__sidebar"]:has(~ :popover-open) {
+  background: none;
+  box-shadow: none;
+  color: var(--text);
 }
 site-search dialog {
   border-color: var(--rule);

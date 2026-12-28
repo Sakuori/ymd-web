@@ -104,6 +104,7 @@ const es = {
     notice: "Demostración con datos inventados: no descarga nada.",
     hint: "Escribe cualquier enlace en Recibir y pulsa Descargar.",
     frame: "Demostración de ymd",
+    script: "Para abrirla, activa JavaScript en el navegador.",
     small:
       "La demostración necesita una pantalla más ancha. En una computadora se abre aquí mismo; mientras tanto, así se ve.",
   },
@@ -257,6 +258,7 @@ const en: typeof es = {
     notice: "Demo with made-up data: it downloads nothing.",
     hint: "Type any link in Receive and press Download.",
     frame: "Demo of ymd",
+    script: "To open it, turn on JavaScript in your browser.",
     small:
       "The demo needs a wider screen. On a computer it opens right here; meanwhile, this is how it looks.",
   },

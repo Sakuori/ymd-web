@@ -1,32 +1,40 @@
 // Reads what the site shows out of ymd's releases and source. No side effects: tested on its own.
 
-/** The file each system downloads, from the newest release that has one. */
+/** The files each system downloads, all from the newest release that has every one of them. */
 export function installers(releases, repo) {
-  const find = (ending) => {
+  const find = (...endings) => {
     for (const release of releases) {
-      const asset = release.assets.find((a) => a.name.endsWith(ending));
-      if (!asset) continue;
-      const version = release.tag_name.replace(/^v/, "");
-      const url = `https://github.com/${repo}/releases/download/${release.tag_name}/${asset.name}`;
-      const sha256 = /^sha256:([0-9a-f]{64})$/.exec(asset.digest ?? "")?.[1];
-      if (!sha256) throw new Error(`${asset.name} has no SHA-256`);
-      if (asset.browser_download_url !== url) throw new Error(`${asset.name} is somewhere else`);
-      return {
-        version,
-        date: release.published_at.slice(0, 10),
-        name: asset.name,
-        size: asset.size,
-        sha256,
-        url,
-      };
+      const assets = endings.map((ending) => release.assets.find((a) => a.name.endsWith(ending)));
+      if (assets.includes(undefined)) continue;
+      return assets.map((asset) => {
+        const url = `https://github.com/${repo}/releases/download/${release.tag_name}/${asset.name}`;
+        const sha256 = /^sha256:([0-9a-f]{64})$/.exec(asset.digest ?? "")?.[1];
+        if (!sha256) throw new Error(`${asset.name} has no SHA-256`);
+        if (asset.browser_download_url !== url) throw new Error(`${asset.name} is somewhere else`);
+        return {
+          version: release.tag_name.replace(/^v/, ""),
+          date: release.published_at.slice(0, 10),
+          name: asset.name,
+          size: asset.size,
+          sha256,
+          url,
+        };
+      });
     }
-    throw new Error(`no release has a ${ending}`);
+    throw new Error(`no release has ${endings.join(" and ")}`);
   };
   return {
-    windows: [find("_x64-setup.exe")],
-    linux: [find("_amd64.AppImage"), find("_amd64.deb")],
-    macos: [find("_universal.dmg")],
+    windows: find("_x64-setup.exe"),
+    linux: find("_amd64.AppImage", "_amd64.deb"),
+    macos: find("_universal.dmg"),
   };
+}
+
+/** An SVG that only draws. The site puts it inside its pages, so it cannot bring code. */
+export function drawing(svg, name) {
+  if (/<(?:script|foreignObject|style|a|use|image)\b|\son\w+\s*=|javascript:/i.test(svg))
+    throw new Error(`${name} has more than a drawing`);
+  return svg;
 }
 
 /** Published versions of a Keep a Changelog file, newest first. Unreleased changes stay out. */
@@ -38,7 +46,10 @@ export function parseChangelog(text) {
     const next = text.indexOf("\n## ", start);
     const body = text
       .slice(start, next < 0 ? undefined : next)
-      .replace(/^\[[^\]]+\]: .*$/gm, "") // link definitions at the end of the file
+      // the addresses of the versions, at the end of the file
+      .replace(/^\[(?:Unreleased|\d+\.\d+\.\d+)\]: .*$/gm, "")
+      // Markdown lets HTML through: <kbd> is the only one it uses, anything else is shown as text
+      .replace(/`[^`\n]*`|<(?=[a-z/!?])(?!\/?kbd>|https?:)/gi, (m) => (m === "<" ? "&lt;" : m))
       .trim();
     return {
       version: match[1],
