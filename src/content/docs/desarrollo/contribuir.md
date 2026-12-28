@@ -64,7 +64,7 @@ Un PR se fusiona cuando cumple estos requisitos:
 
 ## Documentación
 
-Este sitio tiene su propio repositorio, [`ymd-web`](https://github.com/Veynd/ymd-web) (Astro Starlight). Las páginas en español están en la raíz y las inglesas en `en/`, con los mismos nombres de archivo.
+Este sitio tiene su propio repositorio, [`ymd-web`](https://github.com/Sakuori/ymd-web) (Astro Starlight). Las páginas en español están en la raíz y las inglesas en `en/`, con los mismos nombres de archivo.
 
 - Un cambio visible en ymd lleva un PR en cada repositorio, enlazados. El de `ymd-web` se fusiona al publicar la versión, para que la web no se adelante a lo que se puede descargar.
 - El sitio toma de la última versión publicada los colores, la marca, los textos y tamaños de los add-ons, el `CHANGELOG.md` y la demostración: nada de eso se copia a mano.

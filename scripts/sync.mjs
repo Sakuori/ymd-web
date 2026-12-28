@@ -12,7 +12,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { addonSizes, drawing, installers, parseChangelog } from "./lib/release.mjs";
 
-const REPO = "Veynd/ymd";
+const REPO = "Sakuori/ymd";
 const ADDONS = ["transcriber", "translator", "separator"];
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const app = join(root, ".ymd");

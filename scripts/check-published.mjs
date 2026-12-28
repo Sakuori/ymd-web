@@ -13,7 +13,7 @@ async function published(url) {
   return Number(answer.headers.get("content-length"));
 }
 async function assets(repo) {
-  const answer = await fetch(`https://api.github.com/repos/Veynd/${repo}/releases`, {
+  const answer = await fetch(`https://api.github.com/repos/Sakuori/${repo}/releases`, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
     signal: AbortSignal.timeout(30_000),
   });

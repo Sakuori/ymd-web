@@ -1,6 +1,6 @@
 # ymd-web
 
-La web y la documentación de [ymd](https://github.com/Veynd/ymd), en español e inglés: **<https://ymd.galexbh.dev>**.
+La web y la documentación de [ymd](https://github.com/Sakuori/ymd), en español e inglés: **<https://ymd.galexbh.dev>**.
 
 Está hecha con [Astro](https://astro.build) y [Starlight](https://starlight.astro.build). Las páginas de la guía son Markdown, en `src/content/docs/` (las inglesas en `en/`, con los mismos nombres de archivo); la portada, la descarga, los add-ons y las novedades están en `src/views/`.
 
