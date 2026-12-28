@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { addonSizes, drawing, installers, parseChangelog } from "./release.mjs";
 
-const REPO = "Veynd/ymd";
+const REPO = "Sakuori/ymd";
 const asset = (tag, name, size = 10) => ({
   name,
   size,
@@ -33,7 +33,7 @@ test("each system gets the newest release that has its installer", () => {
   assert.equal(found.macos[0].version, "1.0.0");
   assert.equal(
     found.macos[0].url,
-    "https://github.com/Veynd/ymd/releases/download/v1.0.0/ymd_1.0.0_universal.dmg",
+    "https://github.com/Sakuori/ymd/releases/download/v1.0.0/ymd_1.0.0_universal.dmg",
   );
 });
 

@@ -15,7 +15,7 @@ export default defineConfig({
         "Documentación de ymd, la aplicación de escritorio para descargar video y audio con yt-dlp.",
       favicon: "/favicon.svg",
       disable404Route: true,
-      editLink: { baseUrl: "https://github.com/Veynd/ymd-web/edit/main/" },
+      editLink: { baseUrl: "https://github.com/Sakuori/ymd-web/edit/main/" },
       lastUpdated: true,
       defaultLocale: "root",
       locales: {

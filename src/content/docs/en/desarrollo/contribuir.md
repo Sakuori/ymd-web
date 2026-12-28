@@ -64,7 +64,7 @@ A PR is merged when it meets these requirements:
 
 ## Documentation
 
-This site has its own repository, [`ymd-web`](https://github.com/Veynd/ymd-web) (Astro Starlight). Spanish pages are at the root and English pages under `en/`, with the same file names.
+This site has its own repository, [`ymd-web`](https://github.com/Sakuori/ymd-web) (Astro Starlight). Spanish pages are at the root and English pages under `en/`, with the same file names.
 
 - A user-visible change in ymd takes one PR in each repository, linked to each other. The `ymd-web` one is merged when the version is published, so the site never gets ahead of what can be downloaded.
 - The site takes the colors, the brand, the texts and sizes of the add-ons, `CHANGELOG.md` and the demo from the latest published version: none of it is copied by hand.

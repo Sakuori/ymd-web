@@ -4,7 +4,7 @@ export type Lang = "es" | "en";
 export type System = "windows" | "linux" | "macos";
 export const SYSTEMS: System[] = ["windows", "linux", "macos"];
 
-export const REPO = "https://github.com/Veynd/ymd";
+export const REPO = "https://github.com/Sakuori/ymd";
 export const { tag, commit, installers, addons: sizes, texts } = release;
 export const version = tag.slice(1);
 

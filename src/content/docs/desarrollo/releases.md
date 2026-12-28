@@ -22,7 +22,7 @@ Para generar un instalador en local (`pnpm tauri build`), exporta antes esas dos
 
 ## Direcciones anteriores
 
-ymd y sus add-ons estaban en la cuenta `galexbh` y ahora están en `Veynd`. Hasta la 0.16.0, las copias instaladas buscan las actualizaciones y los add-ons en la dirección anterior, y llegan a la nueva porque GitHub redirige.
+ymd y sus add-ons estaban en la cuenta `galexbh`, pasaron unas horas en `Veynd` y ahora están en `Sakuori`. Hasta la 0.16.0, las copias instaladas buscan las actualizaciones y los add-ons en la dirección de `galexbh`, y llegan a la nueva porque GitHub redirige.
 
 En `galexbh` no puede volver a haber un repositorio ni un fork llamado `ymd`, `ymd-transcribe`, `ymd-translate` o `ymd-separate`: GitHub borraría la redirección para siempre, y esas copias se quedarían sin actualizaciones ni add-ons.
 

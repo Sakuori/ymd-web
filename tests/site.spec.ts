@@ -6,7 +6,7 @@ import { AGENTS, html, pages, release, watch } from "./helpers";
 
 const { installers } = release;
 const RELEASE =
-  /^https:\/\/github\.com\/Veynd\/ymd\/releases\/download\/v\d+\.\d+\.\d+\/ymd_[\w.-]+$/;
+  /^https:\/\/github\.com\/Sakuori\/ymd\/releases\/download\/v\d+\.\d+\.\d+\/ymd_[\w.-]+$/;
 
 test.describe("download", () => {
   for (const system of ["windows", "linux", "macos"] as const) {

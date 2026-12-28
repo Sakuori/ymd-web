@@ -33,7 +33,7 @@ jobs:
         run: |
           run=true
           if [ "$EVENT" = schedule ]; then
-            latest=$(gh api repos/Veynd/ymd/releases/latest --jq .tag_name)
+            latest=$(gh api repos/Sakuori/ymd/releases/latest --jq .tag_name)
             page=$(curl -sS --max-time 30 https://ymd.galexbh.dev/novedades/ || true)
             case "$page" in *"/novedades/${latest#v}/"*) run=false ;; esac
           fi
