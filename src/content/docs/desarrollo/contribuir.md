@@ -18,7 +18,7 @@ pnpm dev:mock          # solo la interfaz, en http://localhost:1420, con un back
 
 ### Modo mock
 
-`pnpm dev:mock` arranca el frontend con un backend falso con estado (`src/ipc/mock/`): dependencias, descargas con progreso, historial, ajustes, cookies y credenciales, en memoria y sin red. Se configura con parámetros en la URL, que se recuerdan en `localStorage` (salvo `clipboard`):
+`pnpm dev:mock` arranca el frontend con un backend falso con estado (`src/ipc/mock/`): dependencias, descargas con progreso, historial, ajustes, cookies y credenciales, en memoria y sin red. Se configura con parámetros en la URL, que se recuerdan en `localStorage` (salvo `clipboard`, `theme` y `lang`):
 
 | Parámetro   | Valores                                                                   | Efecto                          |
 | ----------- | ------------------------------------------------------------------------- | ------------------------------- |
@@ -29,6 +29,8 @@ pnpm dev:mock          # solo la interfaz, en http://localhost:1420, con un back
 | `ext`       | `none` (defecto), `synced`, `outdated`, `nobridge`                        | Estado del puente de cookies    |
 | `platform`  | `windows` (defecto), `macos`, `linux`                                     | Sistema simulado y su ventana   |
 | `clipboard` | texto                                                                     | Contenido del portapapeles      |
+| `theme`     | `light`, `dark`                                                           | Tema con el que empieza         |
+| `lang`      | `es`, `en`                                                                | Idioma con el que empieza       |
 
 En la consola, `window.__YMD_MOCK__` da acceso al backend, por ejemplo `__YMD_MOCK__.setScenario("first-run")`. Las URL que contienen `bot`, `private`, `age` o `geo` fallan con el error correspondiente; `notfound` y `offline` fallan al revisar el enlace.
 

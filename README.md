@@ -17,6 +17,7 @@ pnpm install
 pnpm sync              # una vez, y cuando salga otra versión de ymd
 pnpm dev               # http://localhost:4321
 pnpm build             # compila en dist/ y revisa los enlaces internos
+pnpm serve             # lo compilado, en http://127.0.0.1:4322, como en GitHub Pages
 pnpm test              # tests de los scripts y del contrato con la extensión
 pnpm e2e               # Playwright sobre dist/: compila antes
 pnpm check:published   # compara tamaños e instaladores con lo publicado

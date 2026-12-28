@@ -18,7 +18,7 @@ pnpm dev:mock          # UI only, at http://localhost:1420, with a fake backend
 
 ### Mock mode
 
-`pnpm dev:mock` runs the frontend against a stateful fake backend (`src/ipc/mock/`): dependencies, downloads with progress, history, settings, cookies and credentials, all in memory and offline. It is configured with URL parameters, remembered in `localStorage` (except `clipboard`):
+`pnpm dev:mock` runs the frontend against a stateful fake backend (`src/ipc/mock/`): dependencies, downloads with progress, history, settings, cookies and credentials, all in memory and offline. It is configured with URL parameters, remembered in `localStorage` (except `clipboard`, `theme` and `lang`):
 
 | Parameter   | Values                                                                    | Effect                        |
 | ----------- | ------------------------------------------------------------------------- | ----------------------------- |
@@ -29,6 +29,8 @@ pnpm dev:mock          # UI only, at http://localhost:1420, with a fake backend
 | `ext`       | `none` (default), `synced`, `outdated`, `nobridge`                        | State of the cookie bridge    |
 | `platform`  | `windows` (default), `macos`, `linux`                                     | Simulated system and window   |
 | `clipboard` | text                                                                      | Contents of the clipboard     |
+| `theme`     | `light`, `dark`                                                           | Theme it starts with          |
+| `lang`      | `es`, `en`                                                                | Language it starts with       |
 
 In the console, `window.__YMD_MOCK__` gives access to the backend, for example `__YMD_MOCK__.setScenario("first-run")`. URLs containing `bot`, `private`, `age` or `geo` fail with the matching error; `notfound` and `offline` fail when the link is checked.
 
