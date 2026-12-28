@@ -131,12 +131,12 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 - **Solución:** la extensión envía su versión en cada sincronización. Si la que trae ymd es más nueva, la tarjeta de la extensión pide abrir las extensiones del navegador y pulsar recargar en ymd Cookies.
 - **Dónde está:** `src/screens/settings/ExtensionCard.tsx`, `extensionOutdated` en `src/screens/settings/extension.ts`.
 
-## YouTube pide «confirmar que no eres un bot» en CI
+## Una prueba nocturna siempre en verde que no revisaba nada
 
-- **Síntoma:** la prueba nocturna con YouTube real fallaba en los runners de GitHub sin que nada hubiera cambiado en ymd.
-- **Causa:** YouTube a veces marca las IP de los runners y responde «Sign in to confirm you're not a bot».
-- **Solución:** esa respuesta se reporta como aviso (`::warning`) y se saltan las comprobaciones de descarga; cualquier otro fallo sigue rompiendo el job.
-- **Dónde está:** `.github/workflows/nightly-smoke.yml`.
+- **Síntoma:** la prueba diaria contra YouTube pasó 30 días seguidos sin descargar ni un video.
+- **Causa:** YouTube responde a los runners de GitHub «Sign in to confirm you're not a bot», y eso contaba como aviso, no como fallo. Además, su paso de Rust buscaba tests llamados `smoke_*`, y ya no quedaba ninguno: `cargo test` termina bien aunque el filtro no encuentre nada.
+- **Solución:** se quitó. Las descargas reales se prueban a mano, desde una conexión doméstica, con los tests `#[ignore]`.
+- **Dónde está:** `src-tauri/core/tests/deps_manager.rs` y `src-tauri/core/tests/transcripts.rs`, tests `real_*`.
 
 ## Un límite del sitio parecía un fallo desconocido
 

@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { addonSizes, depsDir, drawing, installers, parseChangelog } from "./lib/release.mjs";
 
 const REPO = "Sakuori/ymd";
+// the ones that download something; Telegram comes with ymd and is called that in every language
 const ADDONS = ["transcriber", "translator", "separator"];
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const app = join(root, ".ymd");
@@ -69,7 +70,10 @@ for (const name of ["isotype.svg", "logotype.svg"])
 const texts = {};
 for (const lang of ["es", "en"]) {
   const all = JSON.parse(source(`src/i18n/${lang}.json`));
-  const names = Object.fromEntries(ADDONS.map((id) => [id, all.deps[id].name]));
+  const names = {
+    ...Object.fromEntries(ADDONS.map((id) => [id, all.deps[id].name])),
+    telegram: "Telegram",
+  };
   texts[lang] = { addons: all.addons, names };
 }
 // up to 0.16.0 the changelog links to the first address of this site, which no longer exists
