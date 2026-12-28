@@ -6,7 +6,7 @@ description: Cómo se publica una versión de ymd y cómo se firman las actualiz
 ## Publicar una versión
 
 1. **Changelog:** añade la sección de la versión en [`CHANGELOG.md`](/novedades/). El cuerpo del release se genera a partir de esa sección (`scripts/release-notes.mjs`).
-2. **Versión:** súbela en `package.json`, `src-tauri/Cargo.toml` y `src-tauri/tauri.conf.json`.
+2. **Versión:** súbela en `package.json`, `src-tauri/Cargo.toml` (`[workspace.package]`, que vale para los dos paquetes de Rust) y `src-tauri/tauri.conf.json`.
 3. **Tag:** crea el tag `vX.Y.Z` y haz push.
 4. **Borrador:** `release.yml` compila en Windows (NSIS), macOS (universal, `.dmg`) y Linux (`.AppImage` y `.deb`) y crea un release en borrador con los instaladores, sus `.sig`, `latest.json` y el zip de la extensión.
 5. **Publicar:** revisa el borrador y publícalo. Las copias instaladas solo ven releases publicados.

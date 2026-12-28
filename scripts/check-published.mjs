@@ -1,10 +1,14 @@
 // Compares what the site says with the files that are really published: the size of each
 // installer and what each add-on downloads. Needs the network and a `pnpm sync` before.
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { depsDir } from "./lib/release.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const release = JSON.parse(read("src/generated/release.json"));
-const rust = (name) => read(`.ymd/src-tauri/src/deps/${name}.rs`);
+const deps = depsDir(fileURLToPath(new URL("../.ymd", import.meta.url)));
+const rust = (name) => readFileSync(join(deps, `${name}.rs`), "utf8");
 const token = process.env.GITHUB_TOKEN;
 
 async function published(url) {

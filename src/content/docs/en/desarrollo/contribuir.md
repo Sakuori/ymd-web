@@ -36,14 +36,14 @@ In the console, `window.__YMD_MOCK__` gives access to the backend, for example `
 
 ## Commands
 
-| Command              | What it does                                     |
-| -------------------- | ------------------------------------------------ |
-| `pnpm check`         | lint + format + types + frontend tests           |
-| `pnpm test:coverage` | Vitest with v8 coverage                          |
-| `pnpm e2e`           | Playwright against `dev:mock`                    |
-| `pnpm test:rust`     | `cargo test --features test-support`             |
-| `pnpm lint:rust`     | `cargo fmt --check` + `cargo clippy -D warnings` |
-| `pnpm ext:test`      | ymd Cookies extension tests                      |
+| Command              | What it does                                                       |
+| -------------------- | ------------------------------------------------------------------ |
+| `pnpm check`         | lint + format + types + frontend tests                             |
+| `pnpm test:coverage` | Vitest with v8 coverage                                            |
+| `pnpm e2e`           | Playwright against `dev:mock`                                      |
+| `pnpm test:rust`     | `cargo test --workspace --features test-support`                   |
+| `pnpm lint:rust`     | `cargo fmt --all --check` + `cargo clippy --workspace -D warnings` |
+| `pnpm ext:test`      | ymd Cookies extension tests                                        |
 
 Full local check: `pnpm check && pnpm test:rust && pnpm lint:rust`.
 

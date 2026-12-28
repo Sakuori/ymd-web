@@ -24,22 +24,25 @@ const addon = ADDONS.find((one) => one.id === id)!;
 const words = texts[lang].addons[id];
 const name = texts[lang].names[id];
 const systems = systemsWith(addon.since);
-const bytes = size(Math.max(sizes[id].windows, sizes[id].linux), lang);
+const bytes = ({ windows, linux }: { windows: number; linux: number }) =>
+  size(Math.max(windows, linux), lang);
+const { transcriber, translator, separator } = sizes;
 const download = {
-  transcriber: bytes,
-  translator: fill(t.perLanguage, { size: bytes }),
-  separator: fill(t.best, { size: bytes, best: size(sizes.separator.best, lang) }),
+  transcriber: bytes(transcriber),
+  translator: fill(t.perLanguage, { size: bytes(translator) }),
+  separator: fill(t.best, { size: bytes(separator), best: size(separator.best, lang) }),
+  telegram: t.builtIn,
 }[id];
 const list = new Intl.ListFormat(lang, { type: "conjunction" });
 const facts = [
   [t.size, download],
   ...("languages" in words ? [[t.languages, words.languages]] : []),
-  [t.model, words.madeWith],
+  ...("madeWith" in words ? [[t.model, words.madeWith]] : [[t.internet, t.online]]),
   [t.systems, list.format(systems.map((s) => ui[lang].systems[s]))],
 ];
 const features = [
-  { ...words.features.captions, image: addon.captions },
-  { ...words.features.offline, image: `${id}-private` },
+  { ...words.features.captions, image: addon.pictures[0] },
+  { ...words.features.offline, image: addon.pictures[1] },
 ];
 ---
 

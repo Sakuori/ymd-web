@@ -9,7 +9,7 @@
     "repository": {
       "url": "git@github.com:Sakuori/ymd.git",
       "link_mode": "local-only",
-      "revision": "55737520923b9049c23cc99c3b0e9d8c08960a8d"
+      "revision": "600b73052b542ac40d13234b2d045645e5d62af1"
     }
   },
   "components": [
@@ -32,7 +32,7 @@
       "sources": [
         {
           "path": "src/ipc/commands.ts",
-          "line": 44,
+          "line": 46,
           "label": "api: single invoke"
         },
         {
@@ -46,14 +46,14 @@
     {
       "id": "core",
       "type": "backend",
-      "label": "Rust core",
+      "label": "App",
       "sublabel": "commands/ · Tauri 2",
       "pos": [460, 190],
       "size": [140, 60],
       "sources": [
         {
           "path": "src-tauri/src/lib.rs",
-          "line": 374,
+          "line": 221,
           "label": "generate_handler"
         }
       ]
@@ -67,9 +67,9 @@
       "size": [140, 56],
       "sources": [
         {
-          "path": "src-tauri/src/settings.rs",
-          "line": 161,
-          "end_line": 187,
+          "path": "src-tauri/core/src/settings.rs",
+          "line": 164,
+          "end_line": 190,
           "label": "load / save"
         }
       ]
@@ -83,18 +83,18 @@
       "size": [130, 60],
       "sources": [
         {
-          "path": "src-tauri/src/deps/manager.rs",
-          "line": 904,
+          "path": "src-tauri/core/src/deps/manager.rs",
+          "line": 1013,
           "label": "install"
         },
         {
-          "path": "src-tauri/src/deps/manager.rs",
-          "line": 1112,
+          "path": "src-tauri/core/src/deps/manager.rs",
+          "line": 1225,
           "label": "fetch"
         },
         {
-          "path": "src-tauri/src/deps/manager.rs",
-          "line": 508,
+          "path": "src-tauri/core/src/deps/manager.rs",
+          "line": 612,
           "label": "put"
         }
       ]
@@ -108,18 +108,18 @@
       "size": [130, 56],
       "sources": [
         {
-          "path": "src-tauri/src/deps/github.rs",
+          "path": "src-tauri/core/src/deps/github.rs",
           "line": 83,
           "end_line": 84,
           "label": "releases API"
         },
         {
-          "path": "src-tauri/src/deps/nodejs.rs",
+          "path": "src-tauri/core/src/deps/nodejs.rs",
           "line": 112,
           "label": "Node.js LTS (index.json)"
         },
         {
-          "path": "src-tauri/src/deps/transcriber.rs",
+          "path": "src-tauri/core/src/deps/transcriber.rs",
           "line": 73,
           "label": "model"
         }
@@ -134,13 +134,13 @@
       "size": [140, 60],
       "sources": [
         {
-          "path": "src-tauri/src/jobs.rs",
+          "path": "src-tauri/core/src/jobs.rs",
           "line": 1,
           "end_line": 4,
           "label": "FIFO + limit"
         },
         {
-          "path": "src-tauri/src/jobs/run.rs",
+          "path": "src-tauri/core/src/jobs/run.rs",
           "line": 217,
           "end_line": 223,
           "label": "spawn yt-dlp"
@@ -156,8 +156,8 @@
       "size": [130, 60],
       "sources": [
         {
-          "path": "src-tauri/src/process.rs",
-          "line": 13,
+          "path": "src-tauri/core/src/process/mod.rs",
+          "line": 15,
           "label": "argv, no shell"
         }
       ]
@@ -171,20 +171,20 @@
       "size": [110, 60],
       "sources": [
         {
-          "path": "src-tauri/src/auth/keychain.rs",
+          "path": "src-tauri/core/src/auth/keychain.rs",
           "line": 48,
           "end_line": 51,
           "label": "keyring"
         },
         {
-          "path": "src-tauri/src/auth/netrc.rs",
+          "path": "src-tauri/core/src/auth/netrc.rs",
           "line": 85,
           "label": "helper_main"
         },
         {
-          "path": "src-tauri/src/auth/mod.rs",
-          "line": 69,
-          "end_line": 72,
+          "path": "src-tauri/core/src/auth/mod.rs",
+          "line": 70,
+          "end_line": 73,
           "label": "--netrc-cmd"
         }
       ]
@@ -198,14 +198,14 @@
       "size": [140, 56],
       "sources": [
         {
-          "path": "src-tauri/src/history.rs",
+          "path": "src-tauri/core/src/history.rs",
           "line": 311,
           "label": "record"
         },
         {
-          "path": "src-tauri/src/state.rs",
-          "line": 176,
-          "end_line": 179,
+          "path": "src-tauri/core/src/app/core.rs",
+          "line": 213,
+          "end_line": 217,
           "label": "per saved file"
         }
       ]
@@ -219,15 +219,15 @@
       "size": [130, 56],
       "sources": [
         {
-          "path": "src-tauri/src/auth/cookies.rs",
+          "path": "src-tauri/core/src/auth/cookies.rs",
           "line": 110,
-          "end_line": 124,
+          "end_line": 145,
           "label": "store_from_extension"
         },
         {
-          "path": "src-tauri/src/auth/cookies.rs",
-          "line": 270,
-          "end_line": 285,
+          "path": "src-tauri/core/src/auth/cookies.rs",
+          "line": 282,
+          "end_line": 297,
           "label": "per-run copy"
         }
       ]
@@ -247,7 +247,7 @@
           "label": "runSync"
         },
         {
-          "path": "src-tauri/src/auth/native_host.rs",
+          "path": "src-tauri/core/src/auth/native_host.rs",
           "line": 411,
           "end_line": 416,
           "label": "native host"
@@ -263,18 +263,18 @@
       "size": [200, 56],
       "sources": [
         {
-          "path": "src-tauri/src/transcribe/mod.rs",
-          "line": 821,
+          "path": "src-tauri/core/src/transcribe/mod.rs",
+          "line": 790,
           "label": "listen"
         },
         {
-          "path": "src-tauri/src/separate/mod.rs",
-          "line": 496,
+          "path": "src-tauri/core/src/separate/mod.rs",
+          "line": 482,
           "label": "work"
         },
         {
-          "path": "src-tauri/src/transcribe/captions.rs",
-          "line": 269,
+          "path": "src-tauri/core/src/transcribe/captions.rs",
+          "line": 278,
           "label": "choose"
         }
       ]
@@ -288,18 +288,18 @@
       "size": [220, 60],
       "sources": [
         {
-          "path": "src-tauri/src/transcribe/engine.rs",
+          "path": "src-tauri/core/src/transcribe/engine.rs",
           "line": 64,
           "label": "transcribe"
         },
         {
-          "path": "src-tauri/src/transcribe/translate.rs",
+          "path": "src-tauri/core/src/transcribe/translate.rs",
           "line": 96,
           "label": "translate"
         },
         {
-          "path": "src-tauri/src/separate/engine.rs",
-          "line": 100,
+          "path": "src-tauri/core/src/separate/engine.rs",
+          "line": 101,
           "label": "separate"
         }
       ]
@@ -421,7 +421,8 @@
       "items": [
         "model.rs is the source of truth for the types",
         "src/ipc/commands.ts is the only place that calls invoke",
-        "Events carry each download's progress to the interface"
+        "Events carry each download's progress to the interface",
+        "The rest is ymd-core, which does not depend on Tauri"
       ]
     },
     {

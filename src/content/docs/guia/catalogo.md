@@ -17,6 +17,7 @@ Cada entrada tiene a la vista **Abrir archivo** y **Mostrar en la carpeta**. El 
 
 - [**Transcribir**](/guia/transcribir/): guarda los subtítulos y el texto de lo que se dice. Después aparece **Abrir texto**.
 - [**Separar voz**](/guia/separar/): guarda el instrumental, la voz o un video de karaoke. Aparece con el add-on **Separador** instalado.
+- [**Enviar a Telegram**](/guia/telegram/): lo pone en el chat de tu bot, en tu teléfono. Aparece con el add-on **Telegram** activado.
 - **Volver a descargar**, con el mismo enlace. En una lista, solo ese video.
 - **Borrar del catálogo**: quita la anotación, no el archivo.
 

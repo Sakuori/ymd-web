@@ -183,6 +183,8 @@ Cada descarga muestra su estado con un icono y una palabra:
 | Fallido     | La descarga no se completó. El mensaje explica qué hacer; ver [Solución de problemas](/solucion-de-problemas/). |
 | Anulado     | Cancelado por ti.                                                                                               |
 
+Si el archivo se descargó pero ymd no pudo anotarlo, la tarjeta lo dice: **El archivo se descargó, pero no está en el Catálogo**. El archivo está en su carpeta de siempre.
+
 Una descarga fallida muestra el motivo y un botón con el arreglo directo. **Mostrar el detalle del error** despliega la última línea de yt-dlp, útil para reportar un problema.
 
 ## Atajos de teclado

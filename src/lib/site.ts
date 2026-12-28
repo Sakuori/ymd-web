@@ -38,36 +38,43 @@ export function day(iso: string, lang: Lang): string {
   return `${get("day")} ${get("month")} ${get("year")}`;
 }
 
-export type AddonId = "transcriber" | "translator" | "separator";
+export type AddonId = "transcriber" | "translator" | "separator" | "telegram";
 export const ADDONS: {
   id: AddonId;
   slug: string;
   /** Version of ymd that brought it: a system whose installer is older does not have it. */
   since: string;
   guide: string;
-  /** File names in `src/generated/addons`, by the app's own names. */
-  captions: string;
+  /** File names in `src/generated/addons`, by the app's own names: one for each feature. */
+  pictures: [string, string];
 }[] = [
   {
     id: "transcriber",
     slug: "transcriptor",
     since: "0.13.0",
     guide: "/guia/transcribir/",
-    captions: "transcriber-subtitles",
+    pictures: ["transcriber-subtitles", "transcriber-private"],
   },
   {
     id: "translator",
     slug: "traductor",
     since: "0.15.0",
     guide: "/guia/transcribir/",
-    captions: "translator-languages",
+    pictures: ["translator-languages", "translator-private"],
   },
   {
     id: "separator",
     slug: "separador",
     since: "0.16.0",
     guide: "/guia/separar/",
-    captions: "separator-outputs",
+    pictures: ["separator-outputs", "separator-private"],
+  },
+  {
+    id: "telegram",
+    slug: "telegram",
+    since: "0.17.0",
+    guide: "/guia/telegram/",
+    pictures: ["telegram-catalog", "telegram-share"],
   },
 ];
 

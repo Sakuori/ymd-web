@@ -11,17 +11,39 @@ ymd is a [Tauri 2](https://v2.tauri.app/) app: a Rust backend (`src-tauri/`) and
   <figcaption>How a link travels from the interface to yt-dlp, and where ymd keeps each thing. <a href="/diagramas/en/architecture.html" target="_blank" rel="noopener">Open the interactive diagram</a></figcaption>
 </figure>
 
-| Path         | Contents                                                              |
-| ------------ | --------------------------------------------------------------------- |
-| `src/`       | UI (React 19, TypeScript, Vite, zustand, i18next)                     |
-| `src-tauri/` | Backend (Rust, Tauri 2): queue, dependencies, authentication, history |
-| `extension/` | ymd Cookies extension (Manifest V3)                                   |
-| `e2e/`       | End-to-end tests (Playwright)                                         |
+| Path         | Contents                                                  |
+| ------------ | --------------------------------------------------------- |
+| `src/`       | UI (React 19, TypeScript, Vite, zustand, i18next)         |
+| `src-tauri/` | Backend: the Tauri 2 app and, in `core/`, the core (Rust) |
+| `extension/` | ymd Cookies extension (Manifest V3)                       |
+| `e2e/`       | End-to-end tests (Playwright)                             |
 
-## Backend (`src-tauri/src/`)
+## Backend (`src-tauri/`)
 
+There are two crates:
+
+- **`ymd-core`** (`src-tauri/core/`) knows everything ymd does and no window at all: it doesn't depend on Tauri.
+- **`ymd`** (`src-tauri/`) is the app. It takes what the interface asks for, calls the core and answers. It has `lib.rs` (start-up and quitting), `commands/`, `tray.rs` (tray icon) and `shell.rs`.
+
+It is a hexagonal architecture: the rules are in the center and reach the outside through interfaces, which the tests replace. They are `app::Shell` (the window: events, language and clipboard), `JobEnv`, `TranscriptEnv`, `SeparateEnv`, `TelegramEnv`, `SecretStore` and `KeyStore`.
+
+Each module of the core uses those of its own layer or of the ones below it, never in a circle. `modules_only_use_the_layers_below` checks it:
+
+| Layer            | Modules                                                  |
+| ---------------- | -------------------------------------------------------- |
+| 6. Use cases     | `app`                                                    |
+| 5. Jobs          | `jobs`, `transcribe`, `separate`, `telegram`             |
+| 4. Services      | `auth`, `history`, `addon`                               |
+| 3. Tools         | `ytdlp`, `deps`                                          |
+| 2. Configuration | `settings`, `diagnostics`                                |
+| 1. Base          | `model`, `paths`, `process`, `tmp`, `timers`, `open_url` |
+
+The interface never passes a path to open: `open_item` takes an id or a known folder and looks the path up in Rust.
+
+### The core (`src-tauri/core/src/`)
+
+- **`app/`**: what can be asked of ymd, by subject: opening and keeping up (`start.rs`), tools, settings, queue, catalog, accounts and diagnostics. `core.rs` holds what they all share, and `shell.rs` the interface with the window and its events.
 - **`model.rs`**: every IPC type (serde, camelCase). The source of truth of the contract.
-- **`commands/`**: a thin `#[tauri::command]` layer (dependencies, jobs, history, settings, auth, diagnostics). The interface never passes a path to open: `open_item` takes an id or a known folder and looks the path up in Rust.
 - **`deps/`**: managed tools.
   - `catalog.rs`: pure data; which asset to download per OS and architecture, and how to verify it.
   - `manager.rs`: download, SHA-256 verification, atomic swap and cancellation. `download.rs` cuts off a download that brings more bytes than expected.
@@ -31,10 +53,10 @@ ymd is a [Tauri 2](https://v2.tauri.app/) app: a Rust backend (`src-tauri/`) and
   - `args.rs`: builds the argv list (a pure function, with `insta` snapshots).
   - `progress.rs`: parses the progress markers on standard output.
   - `errors.rs`: maps stderr to an `ErrorCode` (see [Troubleshooting](/en/solucion-de-problemas/)).
-  - `probe.rs`: turns `-J` output into the link's card. `run.rs`: one short run, with a time limit and cancellation.
+  - `probe.rs`: turns `-J` output into the link's card.
 - **`jobs.rs`**: the FIFO queue, with a limit on simultaneous downloads (1 to 8); cancel kills the process tree. `jobs/run.rs` runs each download and `jobs/names.rs` gives it its final name. See the [download lifecycle](#download-lifecycle).
 - **`history.rs`**: the catalog, in SQLite.
-- **`addon/`**: what the add-ons share. `program.rs` runs their program with low priority, reads it line by line, with limits, and closes it; `media.rs` measures the length with ffprobe and takes the audio out with ffmpeg; `files.rs` saves the result next to the original without overwriting anything.
+- **`addon/`**: what the add-ons share. `runs.rs` is the list of what each one does: by turns, in the order they were asked for, with cancel, resolve and forget. `program.rs` runs their program with low priority, reads it line by line, with limits, and closes it; `media.rs` measures the length with ffprobe and takes the audio out with ffmpeg; `files.rs` saves the result next to the original without overwriting anything.
 - **`transcribe/`**: captions and text of a file in the catalog, one at a time and outside the download queue.
   - `captions.rs`: picks the track and asks yt-dlp for it, without retries.
   - `engine.rs`: without captions, runs [ymd-transcribe](https://github.com/Sakuori/ymd-transcribe) and reads what it hears. Its `PROTOCOL.md` describes the conversation.
@@ -43,11 +65,14 @@ ymd is a [Tauri 2](https://v2.tauri.app/) app: a Rust backend (`src-tauri/`) and
 - **`separate/`**: the voice and the music of a file in the catalog, taking turns with the transcripts.
   - `engine.rs`: runs [ymd-separate](https://github.com/Sakuori/ymd-separate) and checks what it gives back. Its `PROTOCOL.md` describes the conversation.
   - `media.rs`: makes the files with ffmpeg, with the tags and the cover of the original. `names.rs` names them, and that is how it knows what a file has already.
+- **`telegram/`**: sends files of the catalog to the person, through their own bot. It is the only add-on without a separate program, and the only one that uses the network. Off, it doesn't connect; on, it opens no port.
+  - `mod.rs`: turning on, linking and turning off. `key.rs`: the key, which only lives in the keychain. `link.rs`: the one-use code and who it accepts it from.
+  - `api.rs`: talks to `api.telegram.org`, with no redirects and answers of up to 1 MiB, and takes the key out of every error. `sends.rs`: the sends, one at a time and apart from the download queue. `media.rs`: cover, length and the parts of long audio.
 - **`settings.rs`**: JSON settings, sanitized on read.
 - **`auth/`**: browsers and profiles, cookies, system keychain, the `--netrc-cmd` helper, and the [cookie bridge](/en/desarrollo/puente-de-cookies/) native host with its browser registration.
 - **`diagnostics/`**: local JSON logs without sensitive data, their retention and the **Export diagnostics** zip. Nothing is sent over the network.
-- **`tray.rs`** (tray icon), **`open_url.rs`** (links arriving from **Download with ymd**) and **`timers.rs`** (periodic tasks that cope with the computer sleeping).
-- **`paths.rs`**, **`process.rs`** (console-less processes in their own group), **`state.rs`**.
+- **`open_url.rs`** (links arriving from **Download with ymd**) and **`timers.rs`** (periodic tasks that cope with the computer sleeping).
+- **`paths.rs`**, **`tmp.rs`** (the working folder of each download) and **`process/`** (console-less processes in their own group; `run.rs`: one short run, with a time limit and cancellation).
 
 ## Download lifecycle
 
@@ -70,12 +95,13 @@ Every queued job goes through these stages (`JobStage` in `model.rs`). Merging a
 
 An IPC command or event spans these pieces:
 
-1. `src-tauri/src/model.rs`: serde types (camelCase).
-2. `src-tauri/src/commands/*.rs`: the `#[tauri::command]` and its registration in `lib.rs`.
-3. `src/ipc/types.ts`: the TypeScript mirror of the types.
-4. `src/ipc/commands.ts` (or `events.ts`): the typed wrapper.
-5. `src/ipc/mock/backend.ts`: its fake-backend implementation; without it, mock mode and tests fail with `unhandled command`.
-6. Tests: Rust for the logic, a mock test and the tests of the screen that uses it.
+1. `src-tauri/core/src/model.rs`: serde types (camelCase). A new event is a variant of `Event`, in `app/shell.rs`.
+2. `src-tauri/core/src/app/`: what it does, with its test in `core/tests/app.rs`.
+3. `src-tauri/src/commands/*.rs`: the `#[tauri::command]`, which only takes, calls and answers, and its registration in `lib.rs`.
+4. `src/ipc/types.ts`: the TypeScript mirror of the types.
+5. `src/ipc/commands.ts` (or `events.ts`): the typed wrapper.
+6. `src/ipc/mock/backend.ts`: its fake-backend implementation; without it, mock mode and tests fail with `unhandled command`.
+7. Tests: Rust for the logic, a mock test and the tests of the screen that uses it.
 
 ## Mock backend
 

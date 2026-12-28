@@ -191,6 +191,44 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 **Fix:** press **Retry**. If you were using **Best**, **Use Fast** doesn't need the graphics card; updating its driver can fix it too. If there is little free memory, close other programs. If it fails again, remove the Separator in **Add-ons** and install it again. On Windows, **Smart App Control** can block it, because the program isn't signed.
 
+## Telegram
+
+### Telegram doesn't accept your bot's key
+
+`telegram_key`. The key changed in BotFather, the bot was deleted or ymd no longer has it.
+
+**Fix:** in **Add-ons → Telegram**, press **Turn off** and [turn it on](/en/guia/telegram/#turning-it-on) again. In BotFather you can copy the key of a bot you already have.
+
+### Another program already uses this bot
+
+`telegram_busy`. Another program, or ymd on another PC, gets the messages of that bot, and Telegram allows only one.
+
+**Fix:** create a new bot for ymd.
+
+### Your bot can't write to you
+
+`telegram_blocked`. You blocked the bot or deleted its chat.
+
+**Fix:** press **Open the chat** and, in Telegram, **Start** or **Unblock**. Then, **Retry**.
+
+### The file is too large for your bot
+
+`telegram_too_large`. A bot can send [up to 50 MB per file](/en/guia/telegram/#up-to-50-mb-per-file). Larger audio goes in parts; a video doesn't.
+
+**Fix:** download the video again with a lighter preset, such as MP4 720p.
+
+### Couldn't connect to Telegram
+
+`telegram_unreachable`. There is no connection, or your network blocks Telegram. It also shows when the connection dropped with the file already delivered: ymd doesn't repeat it by itself, so that it doesn't reach you twice.
+
+**Fix:** check whether the file is in the chat. If it isn't, press **Retry**.
+
+### Something failed with Telegram
+
+`telegram_failed`. Telegram answered something ymd doesn't recognize, or getting the file ready failed.
+
+**Fix:** press **Retry**. If it fails again, copy the technical detail if you need to report it.
+
 ## Other
 
 ### The download failed for an unexpected reason

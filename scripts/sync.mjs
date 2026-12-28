@@ -10,9 +10,10 @@ import { execFileSync, execSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { addonSizes, drawing, installers, parseChangelog } from "./lib/release.mjs";
+import { addonSizes, depsDir, drawing, installers, parseChangelog } from "./lib/release.mjs";
 
 const REPO = "Sakuori/ymd";
+// the ones that download something; Telegram comes with ymd and is called that in every language
 const ADDONS = ["transcriber", "translator", "separator"];
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const app = join(root, ".ymd");
@@ -69,7 +70,10 @@ for (const name of ["isotype.svg", "logotype.svg"])
 const texts = {};
 for (const lang of ["es", "en"]) {
   const all = JSON.parse(source(`src/i18n/${lang}.json`));
-  const names = Object.fromEntries(ADDONS.map((id) => [id, all.deps[id].name]));
+  const names = {
+    ...Object.fromEntries(ADDONS.map((id) => [id, all.deps[id].name])),
+    telegram: "Telegram",
+  };
   texts[lang] = { addons: all.addons, names };
 }
 // up to 0.16.0 the changelog links to the first address of this site, which no longer exists
@@ -88,7 +92,7 @@ const release = {
   tag,
   commit,
   installers: installers(upTo, REPO),
-  addons: addonSizes((name) => source(`src-tauri/src/deps/${name}.rs`)),
+  addons: addonSizes((name) => readFileSync(join(depsDir(app), `${name}.rs`), "utf8")),
   texts,
 };
 writeFileSync(join(out, "release.json"), `${JSON.stringify(release, null, 2)}\n`);

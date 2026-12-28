@@ -5,20 +5,20 @@ description: Qué tests hay, dónde viven y qué ejecuta cada workflow.
 
 ## Dónde viven los tests
 
-| Capa               | Dónde                                                       | Herramienta                                                                                              |
-| ------------------ | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Rust, unitarios    | junto al código (`mod tests` o `<módulo>/tests.rs`)         | `cargo test`, `insta` para snapshots de argv                                                             |
-| Rust, integración  | `src-tauri/tests/*.rs`                                      | yt-dlp falso, `httpmock`, `tempfile`                                                                     |
-| Rust, smoke real   | tests `#[ignore]` llamados `smoke_*`                        | solo en `nightly-smoke.yml`                                                                              |
-| Frontend           | `src/**/__tests__/*.test.ts(x)` o junto al módulo           | Vitest + Testing Library + backend simulado                                                              |
-| Invariantes        | `src/i18n`, `src/theme`                                     | Vitest: claves es/en idénticas, contraste AA, tokens                                                     |
-| E2E de la interfaz | `e2e/*.spec.ts`                                             | Playwright + backend simulado                                                                            |
-| Extensión          | `extension/src/**/__tests__`, `extension/e2e`               | Vitest con un `chrome.*` falso; Playwright con Chromium real y un host nativo falso                      |
-| Este sitio         | repositorio [`ymd-web`](https://github.com/Sakuori/ymd-web) | Enlaces internos y Playwright sobre el sitio compilado: seguridad, accesibilidad, peso y la demostración |
+| Capa                             | Dónde                                                                                 | Herramienta                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Rust, unitarios                  | junto al código (`mod tests` o `<módulo>/tests.rs`)                                   | `cargo test`, `insta` para snapshots de argv                                                             |
+| Rust, integración                | `src-tauri/core/tests/*.rs`; en `src-tauri/tests/`, las que necesitan `ymd` compilado | yt-dlp falso, `httpmock`, `tempfile`                                                                     |
+| Rust, con programas o red reales | tests `#[ignore]`, casi todos llamados `real_*`                                       | a mano, con `-- --ignored`; cada uno dice qué necesita                                                   |
+| Frontend                         | `src/**/__tests__/*.test.ts(x)` o junto al módulo                                     | Vitest + Testing Library + backend simulado                                                              |
+| Invariantes                      | `src/i18n`, `src/theme`                                                               | Vitest: claves es/en idénticas, contraste AA, tokens                                                     |
+| E2E de la interfaz               | `e2e/*.spec.ts`                                                                       | Playwright + backend simulado                                                                            |
+| Extensión                        | `extension/src/**/__tests__`, `extension/e2e`                                         | Vitest con un `chrome.*` falso; Playwright con Chromium real y un host nativo falso                      |
+| Este sitio                       | repositorio [`ymd-web`](https://github.com/Sakuori/ymd-web)                           | Enlaces internos y Playwright sobre el sitio compilado: seguridad, accesibilidad, peso y la demostración |
 
 ## El yt-dlp falso
 
-Los tests de integración de Rust no usan la red: ejecutan `src-tauri/tests/support/fake_ytdlp.rs`, que se compila con `--features test-support` y se obtiene con `env!("CARGO_BIN_EXE_fake-ytdlp")`. Se controla con variables de entorno:
+Los tests de integración de Rust no usan la red: ejecutan `src-tauri/core/tests/support/fake_ytdlp.rs`, que se compila con `--features test-support` y se obtiene con `env!("CARGO_BIN_EXE_fake-ytdlp")`. Se controla con variables de entorno:
 
 | Variable               | Efecto                                                                                                                                                                                                                                                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -32,15 +32,16 @@ Copiado con el nombre `ffprobe`, `ffmpeg`, `ymd-transcribe`, `ymd-translate` o `
 
 `ci.yml` valida cada cambio; la fusión requiere que todos los jobs pasen. Un job `changes` decide qué áreas toca el cambio con filtros de rutas:
 
-| Filtro      | Rutas principales                                                           | Jobs                                                          |
-| ----------- | --------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `rust`      | `src-tauri/**`                                                              | `rust` (fmt, clippy, tests en Windows, macOS y Linux)         |
-| `frontend`  | `src/**`, `e2e/**`, `public/**`, configuración de Vite, TypeScript y Oxlint | `frontend` (lint, tipos, unitarios con cobertura, build, e2e) |
-| `extension` | `extension/**`, `src/styles/**`                                             | `extension` (lint, unitarios, build, zip, e2e)                |
-| `deps`      | `package.json`, `pnpm-lock.yaml`, `Cargo.toml`, `Cargo.lock`                | `audit` (pnpm audit y cargo audit)                            |
+| Filtro      | Rutas principales                                                           | Jobs                                                                        |
+| ----------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `rust`      | `src-tauri/**`                                                              | `rust` (fmt, clippy, tests en Windows y Linux; en `main`, también en macOS) |
+| `frontend`  | `src/**`, `e2e/**`, `public/**`, configuración de Vite, TypeScript y Oxlint | `frontend` (lint, tipos, unitarios con cobertura, build, e2e)               |
+| `extension` | `extension/**`, `src/styles/**`                                             | `extension` (lint, unitarios, build, zip, e2e)                              |
+| `deps`      | `package.json`, `pnpm-lock.yaml`, `Cargo.toml`, `Cargo.lock`                | `audit` (pnpm audit y cargo audit)                                          |
 
 - Un cambio en `ci.yml` activa todos los filtros.
 - `format` (oxfmt) corre siempre, porque cubre también la documentación.
+- **macOS corre solo en `main` y a mano.** Sus máquinas tardan unos cinco minutos en llegar, más que todo lo demás junto, así que un PR no las espera. Si un cambio toca código de macOS, lanza `ci.yml` a mano sobre su rama.
 - En Linux, el job `rust` corre los tests con `cargo llvm-cov` en lugar de `cargo test`: la misma suite, que también genera el informe de cobertura (resumen en la ejecución y artefacto `rust-coverage`, sin umbral). Windows y macOS usan `cargo test`.
 - `build-check` compila la app real (frontend, extensión y Tauri, en modo debug y sin instaladores) solo en Linux, con su propia caché de Rust. Los instaladores de los tres sistemas se compilan en `release.yml`.
 - clippy, los tests y las compilaciones de CI usan `--locked`: si `Cargo.lock` no está al día, CI falla en vez de actualizarlo.
@@ -57,10 +58,9 @@ Una caché guardada desde un tag solo la puede leer ese tag, así que `release.y
 
 ## Otros workflows
 
-| Workflow                 | Cuándo                                                                  | Qué hace                                                                                                                     |
-| ------------------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `release.yml`            | tags `v*`                                                               | Instaladores firmados y release en borrador (ver [Releases](/desarrollo/releases/))                                          |
-| `nightly-smoke.yml`      | cada día                                                                | Descarga real con el yt-dlp nightly; abre un issue si falla (si YouTube pide confirmar que no es un bot, solo deja un aviso) |
-| `supported-sites.yml`    | cada semana                                                             | Actualiza la lista de sitios compatibles y abre un PR si cambió                                                              |
-| `warm-release-cache.yml` | push a `main` que toca `Cargo.lock` o `Cargo.toml`, cada semana, a mano | Compila los binarios de release sin instaladores y guarda la caché que lee `release.yml`                                     |
-| `cache-cleanup.yml`      | al cerrar un PR; cada día; a mano                                       | Borra las cachés del PR cerrado; en `main` deja solo la caché más reciente de cada grupo de claves                           |
+| Workflow                 | Cuándo                                                                  | Qué hace                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `release.yml`            | tags `v*`                                                               | Instaladores firmados y release en borrador (ver [Releases](/desarrollo/releases/))                |
+| `supported-sites.yml`    | cada semana                                                             | Actualiza la lista de sitios compatibles y abre un PR si cambió                                    |
+| `warm-release-cache.yml` | push a `main` que toca `Cargo.lock` o `Cargo.toml`, cada semana, a mano | Compila los binarios de release sin instaladores y guarda la caché que lee `release.yml`           |
+| `cache-cleanup.yml`      | al cerrar un PR; cada día; a mano                                       | Borra las cachés del PR cerrado; en `main` deja solo la caché más reciente de cada grupo de claves |

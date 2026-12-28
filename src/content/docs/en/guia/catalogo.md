@@ -17,6 +17,7 @@ Each entry has **Open file** and **Show in folder** in sight. The **⋯** menu (
 
 - [**Transcribe**](/en/guia/transcribir/): saves the captions and the text of what is said. **Open text** appears afterwards.
 - [**Separate voice**](/en/guia/separar/): saves the instrumental, the voice or a karaoke video. It appears with the **Separator** add-on installed.
+- [**Send to Telegram**](/en/guia/telegram/): puts it in your bot's chat, on your phone. It appears with the **Telegram** add-on turned on.
 - **Download again**, with the same link. For a playlist, only that video.
 - **Delete from catalog**: removes the entry, not the file.
 
