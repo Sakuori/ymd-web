@@ -1,0 +1,114 @@
+# Tests every change and publishes what reaches main at https://ymd.galexbh.dev, always with the
+# latest published version of ymd. Run it by hand as the last step of a ymd release; the daily run
+# only publishes when that step was forgotten.
+name: Site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * *"
+
+concurrency:
+  # one deployment at a time; on a PR, a new push cancels the previous run
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  due:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          run=true
+          if [ "$EVENT" = schedule ]; then
+            latest=$(gh api repos/Veynd/ymd/releases/latest --jq .tag_name)
+            page=$(curl -sS --max-time 30 https://ymd.galexbh.dev/novedades/ || true)
+            case "$page" in *"/novedades/${latest#v}/"*) run=false ;; esac
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: due
+    if: needs.due.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # the "last updated" date of each page comes from git
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6 # version from package.json "packageManager"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-results
+          path: test-results
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  # Apart: another site being down must not stop a publication.
+  published:
+    needs: due
+    if: needs.due.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: pnpm check:published
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
