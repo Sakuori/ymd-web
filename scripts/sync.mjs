@@ -72,7 +72,12 @@ for (const lang of ["es", "en"]) {
   const names = Object.fromEntries(ADDONS.map((id) => [id, all.deps[id].name]));
   texts[lang] = { addons: all.addons, names };
 }
-const versions = parseChangelog(source("CHANGELOG.md"));
+// up to 0.16.0 the changelog links to the first address of this site, which no longer exists
+const changelog = source("CHANGELOG.md").replaceAll(
+  "https://galexbh.github.io/ymd/",
+  "https://ymd.galexbh.dev/",
+);
+const versions = parseChangelog(changelog);
 if (versions[0]?.version !== tag.slice(1))
   throw new Error(`CHANGELOG.md starts at ${versions[0]?.version}, not at ${tag}`);
 for (const { version, date, highlights, body } of versions) {
