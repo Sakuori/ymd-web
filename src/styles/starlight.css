@@ -95,15 +95,19 @@ body {
   .site-bar {
     gap: 0.5rem;
   }
-  .site-bar site-search > button {
-    background: none;
-  }
 }
 .site-bar site-search > button {
   border-color: var(--control-border);
   border-radius: var(--radius-full);
   background: var(--control);
   color: var(--text-muted);
+}
+@media (max-width: 49.99rem) {
+  .site-bar site-search > button {
+    border: 0;
+    background: none;
+    color: var(--text);
+  }
 }
 #starlight__sidebar {
   background-color: var(--ground-base);
@@ -174,9 +178,10 @@ h1#_top {
 .sl-markdown-content :is(th, td):is(:first-child, :last-child) {
   padding: 0.7rem 1rem;
   border-color: var(--line);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
-.sl-markdown-content :is(th, td) code {
+/* long names of files wrap; the first column says what the row is and stays whole */
+.sl-markdown-content td:not(:first-child) code {
   overflow-wrap: anywhere;
 }
 @media (max-width: 49.99rem) {
@@ -185,9 +190,10 @@ h1#_top {
     display: block;
     overflow-x: auto;
   }
-  .sl-markdown-content :is(th, td),
-  .sl-markdown-content :is(th, td) code {
+  .sl-markdown-content :is(th, td) {
     min-width: 7rem;
+  }
+  .sl-markdown-content td:not(:first-child) code {
     overflow-wrap: break-word;
   }
 }

@@ -1,3 +1,5 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { gzipSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
 import { AGENTS, html, pages, release, watch } from "./helpers";
@@ -119,29 +121,41 @@ test.describe("demo", () => {
         here: await refused(() => fetch("/")),
         storage: await refused(() => localStorage.length),
         parent: await refused(() => window.parent.document.title),
-        // a real form, sent to another server: the policy stops it and the page stays
-        form: await new Promise((done) => {
-          setTimeout(done, 3000, false);
-          document.addEventListener("securitypolicyviolation", (e) => {
-            if (e.effectiveDirective === "form-action") done(true);
-          });
-          const form = document.createElement("form");
-          form.action = "https://example.com/";
-          document.body.append(form);
-          form.submit();
-        }),
       };
     });
-    expect(tries).toEqual({
-      elsewhere: true,
-      here: true,
-      storage: true,
-      parent: true,
-      form: true,
-    });
+    expect(tries).toEqual({ elsewhere: true, here: true, storage: true, parent: true });
 
     await page.getByRole("button", { name: "Cerrar la demostración" }).click();
     await expect(frame).toHaveCount(0);
+  });
+
+  test("no form of the demo reaches another server", async ({ page, context }) => {
+    const reached: string[] = [];
+    const other = createServer((request, response) => {
+      reached.push(request.url ?? "");
+      response.end();
+    });
+    await new Promise<void>((ready) => other.listen(0, "127.0.0.1", ready));
+    const { port } = other.address() as AddressInfo;
+    const send = (address: string) => {
+      const form = document.createElement("form");
+      form.action = address;
+      document.body.append(form);
+      form.submit();
+    };
+    await page.goto("/probar/");
+    await page.getByRole("button", { name: "Abrir la demostración" }).click();
+    await expect(page.frameLocator("iframe").getByTestId("home-url-input")).toBeVisible();
+    const inside = page.frames().find((f) => f.url().includes("/demo/"));
+    // the browser may close the frame when it stops the form
+    await inside?.evaluate(send, `http://127.0.0.1:${port}/demo`).catch(() => {});
+    // the same form from a page without a policy does arrive
+    const free = await context.newPage();
+    await free.evaluate(send, `http://127.0.0.1:${port}/control`);
+    await expect.poll(() => reached).toContain("/control?");
+    await page.waitForTimeout(500);
+    expect(reached.filter((url) => url.startsWith("/demo"))).toEqual([]);
+    other.close();
   });
 
   test("a narrow screen gets the captures instead", async ({ page }) => {

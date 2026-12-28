@@ -27,6 +27,13 @@ for (let group = 0; group < GROUPS; group += 1) {
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );
         expect(extra, `${path} at ${width}px`).toBeLessThanOrEqual(1);
+        // no table wider than the article, unless it scrolls on its own
+        const wide = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>("main table")]
+            .filter((t) => t.offsetWidth > (t.parentElement?.clientWidth ?? 0) + 1)
+            .map((t) => t.innerText.slice(0, 40)),
+        );
+        expect(wide, `${path} at ${width}px`).toEqual([]);
       }
     }
     expect(problems).toEqual([]);
