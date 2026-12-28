@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "endOfLine": "lf",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    ".ymd",
+    ".astro",
+    "dist",
+    "src/generated",
+    "public/demo",
+    "public/diagramas/**/*.html",
+    "public/google*.html",
+    "pnpm-lock.yaml",
+    "test-results",
+    "playwright-report",
+    "**/*.astro"
+  ]
+}

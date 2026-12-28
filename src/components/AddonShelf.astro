@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import { ADDONS, type Lang, texts, to } from "../lib/site";
+import { cover } from "../lib/covers";
+interface Props {
+  lang: Lang;
+  level?: "h2" | "h3";
+}
+const { lang, level: Name = "h2" } = Astro.props;
+const { addons, names } = texts[lang];
+---
+
+<ul class="shelf">
+  {
+    ADDONS.map(({ id, slug }) => (
+      <li>
+        <a class="card" href={to(lang, `/add-ons/${slug}/`)}>
+          <Image
+            src={cover(id)}
+            alt=""
+            widths={[480, 800, 1120]}
+            sizes="(max-width: 44rem) 92vw, 24rem"
+          />
+          <div>
+            <Name>{names[id]}</Name>
+            <p>{addons[id].tagline}</p>
+          </div>
+        </a>
+      </li>
+    ))
+  }
+</ul>

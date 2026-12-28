@@ -1,0 +1,7 @@
+---
+import { versionPaths } from "../../../lib/changelog";
+import Version from "../../../views/Version.astro";
+export const getStaticPaths = versionPaths;
+---
+
+<Version lang="en" version={Astro.props.version} />

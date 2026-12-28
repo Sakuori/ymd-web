@@ -1,0 +1,50 @@
+---
+// The bar of the whole site. Starlight's pages put their search in the slot.
+import logotype from "../generated/logotype.svg?raw";
+import { type Lang, other, to } from "../lib/site";
+import { ui } from "../lib/ui";
+import Icon from "./Icon.astro";
+import SiteNav from "./SiteNav.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+interface Props {
+  lang: Lang;
+  /** The guide has a menu of its own on small screens. */
+  menu?: boolean;
+}
+const { lang, menu = true } = Astro.props;
+const t = ui[lang].nav;
+const next = lang === "es" ? "en" : "es";
+const twin = other(lang, Astro.url.pathname);
+---
+
+<div class="site-bar">
+  <a class="logo" href={to(lang, "/")} aria-label={t.home}>
+    <Fragment set:html={logotype.replace('role="img" aria-label="ymd"', 'aria-hidden="true"')} />
+  </a>
+  <nav class="wide-only" aria-label={t.label}><SiteNav lang={lang} /></nav>
+  <slot />
+  <div class="tools">
+    <a class="wide-only" href={twin} hreflang={next} lang={next}>{t.language}</a>
+    <ThemeToggle lang={lang} />
+    {
+      menu && (
+        <button class="round narrow-only" type="button" popovertarget="site-menu">
+          <Icon name="menu" />
+          <span class="hidden">{t.menu}</span>
+        </button>
+      )
+    }
+  </div>
+</div>
+{
+  menu && (
+    <div class="site-menu" id="site-menu" popover>
+      <nav aria-label={t.label}>
+        <SiteNav lang={lang} />
+        <a href={twin} hreflang={next} lang={next}>
+          {t.language}
+        </a>
+      </nav>
+    </div>
+  )
+}

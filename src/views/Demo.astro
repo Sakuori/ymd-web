@@ -1,0 +1,62 @@
+---
+import Base from "../components/Base.astro";
+import Capture from "../components/Capture.astro";
+import Icon from "../components/Icon.astro";
+import type { Lang } from "../lib/site";
+import { ui } from "../lib/ui";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { demo: t, home } = ui[lang];
+---
+
+<Base lang={lang} title={t.title} description={t.description}>
+  <section class="wrap page demo" data-demo={t.frame}>
+    <h1>{t.title}</h1>
+    <p class="lead wide-demo">{t.lead}</p>
+    <p class="lead narrow-demo">{t.small}</p>
+    <div class="demo-stage">
+      <Capture name="receive" lang={lang} alt={home.receiveAlt} />
+      <button class="pill wide-demo" type="button" data-open>
+        <Icon name="play" />{t.open}
+      </button>
+    </div>
+    <div class="narrow-demo">
+      <Capture name="catalog" lang={lang} alt={home.catalogAlt} />
+    </div>
+    <div class="demo-bar" hidden>
+      <p><strong>{t.notice}</strong> {t.hint}</p>
+      <button class="pill quiet" type="button" data-close>{t.close}</button>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Nothing of the demo is requested until it is opened. It runs in a frame of its own origin:
+  // no network, no storage and no way into this page.
+  const demo = document.querySelector<HTMLElement>("[data-demo]");
+  const stage = demo?.querySelector<HTMLElement>(".demo-stage");
+  const bar = demo?.querySelector<HTMLElement>(".demo-bar");
+  const open = demo?.querySelector<HTMLButtonElement>("[data-open]");
+  const close = demo?.querySelector<HTMLButtonElement>("[data-close]");
+  if (demo && stage && bar && open && close) {
+    open.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.title = demo.dataset.demo ?? "";
+      frame.setAttribute("sandbox", "allow-scripts allow-forms");
+      frame.referrerPolicy = "no-referrer";
+      frame.src = "/demo/?scenario=complete&platform=windows";
+      stage.append(frame);
+      stage.classList.add("open");
+      bar.hidden = false;
+      frame.focus();
+    });
+    close.addEventListener("click", () => {
+      stage.querySelector("iframe")?.remove();
+      stage.classList.remove("open");
+      bar.hidden = true;
+      open.focus();
+    });
+  }
+</script>

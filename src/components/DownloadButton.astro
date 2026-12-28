@@ -1,0 +1,46 @@
+---
+// Without scripts, or on a phone, it leads to the download page.
+import { installers, type Lang, SYSTEMS, to } from "../lib/site";
+import { ui } from "../lib/ui";
+import Icon from "./Icon.astro";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { download: t, home, systems, and } = ui[lang];
+const page = to(lang, "/descargar/");
+---
+
+<div class="download" data-download>
+  <a class="pill" href={page}><Icon name="download" />{t.any}</a>
+  <p>{home.free}</p>
+  {
+    SYSTEMS.map((system) => {
+      const rest = SYSTEMS.filter((s) => s !== system).map((s) => systems[s]);
+      return (
+        <template data-for={system}>
+          <a class="pill" href={installers[system][0].url}>
+            <Icon name="download" />
+            {t.button} {systems[system]}
+          </a>
+          <p>
+            {home.also}{" "}
+            <a href={page}>
+              {rest[0]} {and} {rest[1]}
+            </a>
+            .
+          </p>
+        </template>
+      );
+    })
+  }
+</div>
+
+<script>
+  import { visitorSystem } from "../lib/visitor";
+  const system = visitorSystem();
+  for (const box of document.querySelectorAll("[data-download]")) {
+    const own = box.querySelector<HTMLTemplateElement>(`template[data-for="${system}"]`);
+    if (own) box.replaceChildren(own.content.cloneNode(true));
+  }
+</script>

@@ -1,43 +1,43 @@
-// ymd documentation site: Astro Starlight, published to GitHub Pages at /ymd/.
-import { fileURLToPath } from "node:url";
+// ymd's website: pages of its own, and a guide built with Starlight. Published to GitHub Pages at
+// https://ymd.galexbh.dev. `pnpm sync` first: it brings what the site shares with the app.
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 import starlightLinksValidator from "starlight-links-validator";
-
-const repoRoot = fileURLToPath(new URL("..", import.meta.url));
+import { policy } from "./scripts/lib/policy.mjs";
 
 export default defineConfig({
-  site: "https://veynd.github.io",
-  base: "/ymd",
+  site: "https://ymd.galexbh.dev",
   trailingSlash: "always",
-  vite: {
-    // CHANGELOG.md lives at the repo root, one level above this package.
-    server: { fs: { allow: [repoRoot] } },
-  },
   integrations: [
     starlight({
       title: "ymd",
       description:
         "Documentación de ymd, la aplicación de escritorio para descargar video y audio con yt-dlp.",
-      logo: {
-        light: "./src/assets/ymd-logo-light.svg",
-        dark: "./src/assets/ymd-logo-dark.svg",
-        alt: "ymd",
-        replacesTitle: true,
-      },
       favicon: "/favicon.svg",
-      social: [{ icon: "github", label: "GitHub", href: "https://github.com/Veynd/ymd" }],
-      editLink: { baseUrl: "https://github.com/Veynd/ymd/edit/main/website/" },
+      disable404Route: true,
+      editLink: { baseUrl: "https://github.com/Veynd/ymd-web/edit/main/" },
       lastUpdated: true,
       defaultLocale: "root",
       locales: {
         root: { label: "Español", lang: "es" },
         en: { label: "English", lang: "en" },
       },
-      customCss: ["./src/styles/ymd.css"],
+      customCss: ["./src/styles/starlight.css"],
+      components: {
+        Header: "./src/components/starlight/Header.astro",
+        Footer: "./src/components/starlight/Footer.astro",
+        MobileMenuFooter: "./src/components/starlight/MobileMenuFooter.astro",
+        ThemeProvider: "./src/components/ThemeScript.astro",
+      },
       // Themes and sizes the embedded Archify diagrams (public/diagramas/).
-      head: [{ tag: "script", attrs: { src: "/ymd/diagramas/embed.js", defer: true } }],
-      plugins: [starlightLinksValidator({ errorOnInconsistentLocale: true })],
+      head: [{ tag: "script", attrs: { src: "/diagramas/embed.js", defer: true } }],
+      plugins: [
+        starlightLinksValidator({
+          errorOnInconsistentLocale: true,
+          // pages of the site's own, checked by tests/links.spec.ts
+          exclude: ["/novedades/**", "/en/novedades/**", "/add-ons/**", "/en/add-ons/**"],
+        }),
+      ],
       sidebar: [
         {
           label: "Guía",
@@ -81,8 +81,8 @@ export default defineConfig({
             "desarrollo/casos-de-borde",
           ],
         },
-        "changelog",
       ],
     }),
+    policy(),
   ],
 });

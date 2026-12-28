@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import tray from "../assets/pictures/tray.webp";
+import AddonShelf from "../components/AddonShelf.astro";
+import Base from "../components/Base.astro";
+import Capture from "../components/Capture.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+import DownloadPanel from "../components/DownloadPanel.astro";
+import { cover } from "../lib/covers";
+import { type Lang, to } from "../lib/site";
+import { ui } from "../lib/ui";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].home;
+---
+
+<Base lang={lang} title={t.title} description={t.description}>
+  <section class="hero">
+    <h1>{t.headline.map((line) => <span>{line}</span>)}</h1>
+    <p class="lead">{t.lead}</p>
+    <DownloadButton lang={lang} />
+    <Image
+      class="tray"
+      src={tray}
+      alt={t.tray}
+      widths={[560, 840, 1104]}
+      sizes="(max-width: 40rem) 88vw, 33rem"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </section>
+
+  <section class="wrap stage">
+    <h2>{t.receive}</h2>
+    <p class="lead">{t.receiveText}</p>
+    <Capture name="receive" lang={lang} alt={t.receiveAlt} />
+    <p><a class="pill quiet" href={to(lang, "/probar/")}>{t.try}</a></p>
+  </section>
+
+  <section class="wrap pair">
+    <div>
+      <h2>{t.catalog}</h2>
+      <p>{t.catalogText}</p>
+    </div>
+    <Capture
+      name="catalog"
+      lang={lang}
+      alt={t.catalogAlt}
+      sizes="(max-width: 60rem) 92vw, 50rem"
+    />
+  </section>
+
+  <section class="wrap">
+    <h2>{t.addons}</h2>
+    <p class="lead">{t.addonsText}</p>
+    <AddonShelf lang={lang} level="h3" />
+  </section>
+
+  <section class="wrap private">
+    <Image
+      src={cover("transcriber-private")}
+      alt=""
+      widths={[480, 720]}
+      sizes="(max-width: 60rem) 92vw, 30rem"
+    />
+    <div>
+      <h2>{t.private}</h2>
+      <dl>
+        {
+          t.facts.map(([name, text]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{t.get}</h2>
+    <DownloadPanel lang={lang} />
+  </section>
+</Base>

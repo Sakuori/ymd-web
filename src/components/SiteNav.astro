@@ -1,0 +1,27 @@
+---
+import { type Lang, other, to } from "../lib/site";
+import { ui } from "../lib/ui";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].nav;
+const here = Astro.url.pathname;
+const inGuide = (path: string) => /^\/(guia|cookies|dependencias|solucion|desarrollo)/.test(path);
+const plain = lang === "en" ? other(lang, here) : here;
+const links = [
+  { href: "/guia/instalacion/", label: t.guide, on: inGuide(plain) },
+  { href: "/add-ons/", label: t.addons },
+  { href: "/novedades/", label: t.news },
+  { href: "/probar/", label: t.demo },
+  { href: "/descargar/", label: t.download },
+];
+---
+
+{
+  links.map(({ href, label, on = plain.startsWith(href) }) => (
+    <a href={to(lang, href)} aria-current={plain === href ? "page" : on ? "true" : undefined}>
+      {label}
+    </a>
+  ))
+}

@@ -1,0 +1,13 @@
+---
+// On small screens the guide's menu also carries the pages of the site and the language.
+import { type Lang, other } from "../../lib/site";
+import { ui } from "../../lib/ui";
+import SiteNav from "../SiteNav.astro";
+const lang = Astro.locals.starlightRoute.lang as Lang;
+const next = lang === "es" ? "en" : "es";
+---
+
+<nav class="site-links" aria-label={ui[lang].nav.label}>
+  <SiteNav lang={lang} />
+  <a href={other(lang, Astro.url.pathname)} hreflang={next} lang={next}>{ui[lang].nav.language}</a>
+</nav>

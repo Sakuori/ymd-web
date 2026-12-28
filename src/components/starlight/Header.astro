@@ -1,0 +1,8 @@
+---
+import Search from "virtual:starlight/components/Search";
+import type { Lang } from "../../lib/site";
+import SiteHeader from "../SiteHeader.astro";
+const lang = Astro.locals.starlightRoute.lang as Lang;
+---
+
+<SiteHeader lang={lang} menu={false}><Search /></SiteHeader>

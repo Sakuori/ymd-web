@@ -1,0 +1,49 @@
+---
+import { render } from "astro:content";
+import Base from "../components/Base.astro";
+import { changelog } from "../lib/changelog";
+import { day, type Lang, to } from "../lib/site";
+import { fill, ui } from "../lib/ui";
+interface Props {
+  lang: Lang;
+  version: string;
+}
+const { lang, version } = Astro.props;
+const t = ui[lang].news;
+const versions = await changelog();
+const at = versions.findIndex(({ data }) => data.version === version);
+const { data } = versions[at];
+const { Content } = await render(versions[at]);
+const [newer, older] = [versions[at - 1], versions[at + 1]];
+const link = (one: string) => to(lang, `/novedades/${one}/`);
+---
+
+<Base
+  lang={lang}
+  title={fill(t.one, { version })}
+  description={fill(t.oneDescription, { version })}
+  indexed={lang === "es"}
+>
+  <article class="wrap page version">
+    <p><a href={to(lang, "/novedades/")}>{t.all}</a></p>
+    <h1>{fill(t.one, { version })}</h1>
+    <p class="lead"><time datetime={data.date}>{day(data.date, lang)}</time> {t.spanish}</p>
+    <div class="prose" lang="es"><Content /></div>
+    <nav aria-label={t.all}>
+      {
+        newer && (
+          <a href={link(newer.data.version)}>
+            {t.newer}: {newer.data.version}
+          </a>
+        )
+      }
+      {
+        older && (
+          <a href={link(older.data.version)}>
+            {t.older}: {older.data.version}
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>

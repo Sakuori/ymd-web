@@ -1,0 +1,33 @@
+---
+import Base from "../components/Base.astro";
+import { changelog } from "../lib/changelog";
+import { day, type Lang, to } from "../lib/site";
+import { ui } from "../lib/ui";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].news;
+const versions = await changelog();
+---
+
+<Base lang={lang} title={t.title} description={t.description}>
+  <section class="wrap page news">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead} {t.spanish}</p>
+    <ol>
+      {
+        versions.map(({ data }, i) => (
+          <li>
+            <a class="card" href={to(lang, `/novedades/${data.version}/`)}>
+              <strong>{data.version}</strong>
+              <span lang="es">{data.highlights.join(", ")}</span>
+              {i === 0 && <em>{t.latest}</em>}
+              <time datetime={data.date}>{day(data.date, lang)}</time>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>

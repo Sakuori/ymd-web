@@ -1,0 +1,19 @@
+---
+import type { Lang } from "../lib/site";
+import { ui } from "../lib/ui";
+import Icon from "./Icon.astro";
+interface Props {
+  lang: Lang;
+}
+const { nav } = ui[Astro.props.lang];
+---
+
+<button class="round" type="button" data-theme-toggle>
+  <span class="on-light"><Icon name="moon" /><span class="hidden">{nav.dark}</span></span>
+  <span class="on-dark"><Icon name="sun" /><span class="hidden">{nav.light}</span></span>
+</button>
+
+<script>
+  for (const button of document.querySelectorAll("[data-theme-toggle]"))
+    button.addEventListener("click", () => window.dispatchEvent(new Event("ymd:theme")));
+</script>

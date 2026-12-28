@@ -1,0 +1,30 @@
+---
+// Before the first paint: the theme chosen here, or the system's. Same key as Starlight's.
+---
+
+<script is:inline>
+  (() => {
+    let chosen = "";
+    try {
+      chosen = localStorage.getItem("starlight-theme") || "";
+    } catch {
+      // storage is blocked: the system decides
+    }
+    const dark = matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      const theme = chosen || (dark.matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+    };
+    apply();
+    dark.addEventListener("change", () => chosen || apply());
+    window.addEventListener("ymd:theme", () => {
+      chosen = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      apply();
+      try {
+        localStorage.setItem("starlight-theme", chosen);
+      } catch {
+        // it lasts until the page is closed
+      }
+    });
+  })();
+</script>

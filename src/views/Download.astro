@@ -1,0 +1,55 @@
+---
+import Base from "../components/Base.astro";
+import DownloadPanel from "../components/DownloadPanel.astro";
+import { type Lang, REPO, SYSTEMS, to } from "../lib/site";
+import { ui } from "../lib/ui";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { download: t, systems } = ui[lang];
+---
+
+<Base lang={lang} title={t.title} description={t.description} indexed>
+  <section class="wrap page">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <p class="phone">{t.phone}</p>
+    <DownloadPanel lang={lang} level="h2" full />
+  </section>
+  <section class="wrap columns">
+    <div>
+      <h2>{t.first}</h2>
+      <dl class="plain">
+        {
+          SYSTEMS.map((system) => (
+            <div>
+              <dt>{systems[system]}</dt>
+              <dd>{t.steps[system]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p><a href={to(lang, "/guia/instalacion/")}>{t.guide}</a></p>
+    </div>
+    <div>
+      <h2>{t.check}</h2>
+      <p>{t.checkText}</p>
+      <dl class="plain">
+        <div>
+          <dt>Windows (PowerShell)</dt>
+          <dd><code>Get-FileHash .\ymd_x64-setup.exe</code></dd>
+        </div>
+        <div>
+          <dt>Linux</dt>
+          <dd><code>sha256sum ymd_amd64.AppImage</code></dd>
+        </div>
+        <div>
+          <dt>Mac</dt>
+          <dd><code>shasum -a 256 ymd_universal.dmg</code></dd>
+        </div>
+      </dl>
+      <p><a href={`${REPO}/releases`}>{t.all}</a></p>
+    </div>
+  </section>
+</Base>

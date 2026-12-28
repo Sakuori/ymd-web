@@ -1,0 +1,19 @@
+---
+import AddonShelf from "../components/AddonShelf.astro";
+import Base from "../components/Base.astro";
+import type { Lang } from "../lib/site";
+import { ui } from "../lib/ui";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].addons;
+---
+
+<Base lang={lang} title={t.title} description={t.description}>
+  <section class="wrap page">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <AddonShelf lang={lang} />
+  </section>
+</Base>

@@ -1,0 +1,8 @@
+---
+import { ADDONS } from "../../lib/site";
+import Addon from "../../views/Addon.astro";
+export const getStaticPaths = () =>
+  ADDONS.map(({ id, slug }) => ({ params: { slug }, props: { id } }));
+---
+
+<Addon lang="es" id={Astro.props.id} />

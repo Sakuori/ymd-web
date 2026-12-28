@@ -1,0 +1,36 @@
+---
+// A real capture of the app, in the language and the theme of the page. The one of the other
+// theme is never downloaded. They are taken by scripts/pictures.mjs.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import type { Lang } from "../lib/site";
+interface Props {
+  name: "receive" | "catalog";
+  lang: Lang;
+  alt: string;
+  sizes?: string;
+}
+const { name, lang, alt, sizes = "(max-width: 75rem) 92vw, 68rem" } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/captures/*.webp", {
+  eager: true,
+});
+const captures = ["light", "dark"].map((theme) => {
+  const { default: src } = files[`../assets/captures/${name}-${lang}-${theme}.webp`];
+  return { src, theme, widths: [640, 1100, 1600, 2020].filter((width) => width <= src.width) };
+});
+---
+
+<div class="capture">
+  {
+    captures.map(({ src, theme, widths }) => (
+      <Image
+        src={src}
+        alt={alt}
+        class={`on-${theme}`}
+        widths={widths}
+        sizes={sizes}
+        loading="lazy"
+      />
+    ))
+  }
+</div>

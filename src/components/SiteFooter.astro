@@ -1,0 +1,20 @@
+---
+import { type Lang, REPO, to } from "../lib/site";
+import { ui } from "../lib/ui";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].footer;
+const links = [
+  [to(lang, "/solucion-de-problemas/"), t.help],
+  [to(lang, "/desarrollo/contribuir/"), t.develop],
+  [to(lang, "/cookies/privacidad-extension/"), t.privacy],
+  [REPO, t.code],
+];
+---
+
+<footer class="site-footer">
+  <nav aria-label={t.label}>{links.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
+  <p>{t.note}</p>
+</footer>

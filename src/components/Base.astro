@@ -1,0 +1,62 @@
+---
+import "../styles/site.css";
+import { type Lang, other } from "../lib/site";
+import { ui } from "../lib/ui";
+import SiteFooter from "./SiteFooter.astro";
+import SiteHeader from "./SiteHeader.astro";
+import ThemeScript from "./ThemeScript.astro";
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Without a twin in the other language, and out of the search engines. */
+  lost?: boolean;
+  /** Found by the search of the guide. */
+  indexed?: boolean;
+}
+const { lang, title, description, lost = false, indexed = false } = Astro.props;
+const url = (path: string) => new URL(path, Astro.site).href;
+const here = Astro.url.pathname;
+const twin = other(lang, here);
+const [es, en] = lang === "es" ? [here, twin] : [twin, here];
+const name = here === "/" || here === "/en/" ? title : `${title} | ymd`;
+---
+
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeScript />
+    <title>{name}</title>
+    <meta name="description" content={description} />
+    {
+      lost ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={url(here)} />
+          <link rel="alternate" hreflang="es" href={url(es)} />
+          <link rel="alternate" hreflang="en" href={url(en)} />
+        </>
+      )
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ymd" />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(here)} />
+    <meta property="og:locale" content={lang === "es" ? "es_HN" : "en_US"} />
+    <meta property="og:image" content={url(`/share-${lang}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui[lang].nav.skip}</a>
+    <header class="site-header"><SiteHeader lang={lang} /></header>
+    <main id="main" data-pagefind-body={indexed || undefined}><slot /></main>
+    <SiteFooter lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,237 @@
+/*
+ * The guide in the app's look. Glass only in the header and the menu: the article sits on a still
+ * surface. Starlight's own styles are in layers, so these win without tricks.
+ */
+@import "./chrome.css";
+
+:root,
+:root[data-theme="light"] {
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
+  --sl-content-width: 44rem;
+  --sl-nav-height: 4.5rem;
+  --sl-sidebar-width: 18.5rem;
+
+  --sl-color-accent-low: var(--accent-soft);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: var(--accent);
+  --sl-color-text-accent: var(--accent);
+  --sl-color-text-invert: var(--on-accent);
+  --sl-color-text: var(--text);
+  --sl-color-white: var(--text);
+  --sl-color-gray-1: var(--text);
+  --sl-color-gray-2: var(--text);
+  --sl-color-gray-3: var(--text-muted);
+  --sl-color-gray-4: var(--text-muted);
+  --sl-color-gray-5: var(--rule);
+  --sl-color-gray-6: var(--surface-2);
+  --sl-color-gray-7: var(--surface-sunken);
+  --sl-color-black: var(--surface);
+
+  --sl-color-bg: var(--ground-base);
+  --sl-color-bg-nav: transparent;
+  --sl-color-bg-sidebar: transparent;
+  --sl-color-bg-inline-code: var(--surface-2);
+  --sl-color-hairline-light: var(--rule);
+  --sl-color-hairline: var(--rule);
+  --sl-color-hairline-shade: transparent;
+  --sl-color-backdrop-overlay: var(--scrim);
+
+  --sl-color-red: var(--danger);
+  --sl-color-red-high: var(--danger);
+  --sl-color-red-low: var(--danger-soft);
+  --sl-color-orange: var(--warning);
+  --sl-color-orange-high: var(--warning);
+  --sl-color-orange-low: var(--warning-soft);
+  --sl-color-blue: var(--text-muted);
+  --sl-color-blue-high: var(--text);
+  --sl-color-blue-low: var(--surface-2);
+  --sl-color-purple: var(--accent);
+  --sl-color-purple-high: var(--accent);
+  --sl-color-purple-low: var(--accent-soft);
+  --sl-color-green: var(--accent);
+  --sl-color-green-high: var(--accent);
+  --sl-color-green-low: var(--accent-soft);
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: var(--ground);
+  content: "";
+}
+body {
+  background-color: var(--ground-base);
+}
+.page {
+  background: none;
+}
+
+/* ───────── header and menu ───────── */
+.page > .header {
+  padding-inline: max(1.25rem, calc((100vw - 90rem) / 2));
+  border: 0;
+  background: var(--glass-bar);
+  backdrop-filter: var(--glass-blur);
+}
+.site-bar site-search {
+  flex: none;
+}
+@media (max-width: 61.99rem) {
+  /* site-search has no box of its own: its button is what the bar lays out */
+  .site-bar site-search > button {
+    margin-inline-start: auto;
+  }
+  .site-bar .tools {
+    margin-inline-start: 0;
+  }
+}
+@media (max-width: 49.99rem) {
+  /* Starlight's menu button sits at the end of the bar */
+  [data-has-sidebar] .page > .header {
+    padding-inline-end: calc(var(--sl-menu-button-size) + 1.75rem);
+  }
+  .site-bar {
+    gap: 0.5rem;
+  }
+}
+.site-bar site-search > button {
+  border-color: var(--control-border);
+  border-radius: var(--radius-full);
+  background: var(--control);
+  color: var(--text-muted);
+}
+site-search dialog {
+  border-color: var(--rule);
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-overlay);
+}
+.sidebar-content a {
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+.sidebar-content a:hover {
+  background: var(--control-hover);
+  color: var(--text);
+}
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:is(:hover, :focus) {
+  background: var(--tint);
+  color: var(--text);
+  font-weight: 600;
+}
+.site-links {
+  display: grid;
+  padding-block: 0.8rem 1.2rem;
+  border-top: 1px solid var(--rule);
+}
+.site-links a {
+  padding: 0.6rem 0.5rem;
+}
+
+/* ───────── article ───────── */
+.sl-markdown-content :is(h1, h2, h3, h4),
+h1#_top {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.sl-markdown-content :is(p, li) {
+  text-wrap: pretty;
+}
+.sl-markdown-content code:not(pre code) {
+  border-radius: var(--radius-xs);
+}
+.sl-markdown-content table {
+  display: table;
+  overflow: hidden;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--card-border),
+    var(--card-shadow);
+  font-size: var(--sl-text-sm);
+}
+.sl-markdown-content :is(th, td),
+.sl-markdown-content :is(th, td):is(:first-child, :last-child) {
+  padding: 0.7rem 1rem;
+  border-color: var(--line);
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content :is(th, td) code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 49.99rem) {
+  /* a table too wide for the phone scrolls inside its card instead of breaking its words */
+  .sl-markdown-content table {
+    display: block;
+    overflow-x: auto;
+  }
+  .sl-markdown-content :is(th, td),
+  .sl-markdown-content :is(th, td) code {
+    min-width: 7rem;
+    overflow-wrap: break-word;
+  }
+}
+.sl-markdown-content th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.sl-markdown-content tr:last-child td {
+  border-bottom: 0;
+}
+.starlight-aside {
+  border-inline-start: 0;
+  border-radius: var(--radius-lg);
+}
+.pagination-links a {
+  border-color: var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+.pagination-links a:hover {
+  border-color: var(--accent);
+}
+.main-pane .site-footer {
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+/*
+ * Archify diagrams (<figure class="archify-figure">): the iframe holds the interactive diagram,
+ * public/diagramas/embed.js themes it with the site and sizes it to its content. Pages with a
+ * diagram turn the table of contents off so the figure can use the full content width (about
+ * 1080px on a 1440px screen, the size the diagrams are drawn for); prose keeps its measure.
+ */
+.archify-figure {
+  margin-block: 1.5rem;
+}
+.archify-figure iframe {
+  display: block;
+  width: 100%;
+  height: 32rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.archify-figure figcaption {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: var(--sl-text-sm);
+}
+@media (min-width: 72rem) {
+  html:not([data-has-toc]):has(.archify-figure) {
+    --sl-content-width: 67.5rem;
+  }
+  html:has(.archify-figure) .sl-markdown-content > :not(.archify-figure) {
+    max-width: 45rem;
+  }
+}

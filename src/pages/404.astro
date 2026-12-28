@@ -1,0 +1,38 @@
+---
+// GitHub Pages has one page for every lost address, so it speaks both languages.
+import { Image } from "astro:assets";
+import empty from "../assets/pictures/tray-empty.webp";
+import Base from "../components/Base.astro";
+import { type Lang, to } from "../lib/site";
+import { ui } from "../lib/ui";
+const { title, text } = ui.es.missing;
+const langs: Lang[] = ["es", "en"];
+---
+
+<Base lang="es" title={title} description={text} lost>
+  <section class="hero lost">
+    {
+      langs.map((lang) => (
+        <div lang={lang} data-lost={lang} hidden={lang === "en"}>
+          <h1>{ui[lang].missing.title}</h1>
+          <p class="lead">{ui[lang].missing.text}</p>
+          <p class="actions">
+            <a class="pill" href={to(lang, "/")}>
+              {ui[lang].missing.home}
+            </a>
+            <a class="pill quiet" href={to(lang, "/guia/instalacion/")}>
+              {ui[lang].missing.guide}
+            </a>
+          </p>
+        </div>
+      ))
+    }
+    <Image class="tray" src={empty} alt="" widths={[560, 1131]} sizes="(max-width: 40rem) 88vw, 33rem" />
+  </section>
+</Base>
+
+<script>
+  if (location.pathname.startsWith("/en/"))
+    for (const box of document.querySelectorAll<HTMLElement>("[data-lost]"))
+      box.hidden = box.dataset.lost !== "en";
+</script>

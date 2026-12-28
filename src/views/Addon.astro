@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import Base from "../components/Base.astro";
+import { cover } from "../lib/covers";
+import {
+  ADDONS,
+  type AddonId,
+  installers,
+  type Lang,
+  size,
+  sizes,
+  systemsWith,
+  texts,
+  to,
+} from "../lib/site";
+import { fill, ui } from "../lib/ui";
+interface Props {
+  lang: Lang;
+  id: AddonId;
+}
+const { lang, id } = Astro.props;
+const t = ui[lang].addons;
+const addon = ADDONS.find((one) => one.id === id)!;
+const words = texts[lang].addons[id];
+const name = texts[lang].names[id];
+const systems = systemsWith(addon.since);
+const bytes = size(Math.max(sizes[id].windows, sizes[id].linux), lang);
+const download = {
+  transcriber: bytes,
+  translator: fill(t.perLanguage, { size: bytes }),
+  separator: fill(t.best, { size: bytes, best: size(sizes.separator.best, lang) }),
+}[id];
+const list = new Intl.ListFormat(lang, { type: "conjunction" });
+const facts = [
+  [t.size, download],
+  ...("languages" in words ? [[t.languages, words.languages]] : []),
+  [t.model, words.madeWith],
+  [t.systems, list.format(systems.map((s) => ui[lang].systems[s]))],
+];
+const features = [
+  { ...words.features.captions, image: addon.captions },
+  { ...words.features.offline, image: `${id}-private` },
+];
+---
+
+<Base lang={lang} title={name} description={words.tagline} indexed>
+  <article class="wrap page addon">
+    <header>
+      <Image
+        src={cover(id)}
+        alt=""
+        widths={[640, 1120]}
+        sizes="(max-width: 60rem) 92vw, 36rem"
+        loading="eager"
+      />
+      <div>
+        <h1>{name}</h1>
+        <p class="lead">{words.tagline}</p>
+        <p>{words.about}</p>
+      </div>
+    </header>
+    <ul class="features">
+      {
+        features.map(({ title, body, image }) => (
+          <li>
+            <Image src={cover(image)} alt="" widths={[320, 640]} sizes="12rem" loading="lazy" />
+            <div>
+              <h2>{title}</h2>
+              <p>{body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="columns">
+      <section>
+        <h2>{t.how}</h2>
+        <p>{words.how}</p>
+        <p><a href={to(lang, addon.guide)}>{t.guide}</a></p>
+      </section>
+      <section>
+        <h2>{t.facts}</h2>
+        <dl class="rows">
+          {
+            facts.map(([label, value]) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        {
+          !systems.includes("macos") && (
+            <p class="note">{fill(t.noMac, { version: installers.macos[0].version })}</p>
+          )
+        }
+      </section>
+    </div>
+    <p><a href={to(lang, "/add-ons/")}>{t.all}</a></p>
+  </article>
+</Base>

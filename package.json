@@ -1,20 +1,32 @@
 {
-  "name": "ymd-website",
+  "name": "ymd-web",
   "private": true,
   "version": "0.0.0",
   "license": "MIT",
   "type": "module",
-  "description": "ymd documentation site (Astro Starlight), published to GitHub Pages.",
+  "description": "Website and documentation of ymd, published at https://ymd.galexbh.dev",
   "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "pictures": "node scripts/pictures.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "test": "node --test scripts/lib/*.test.mjs",
+    "e2e": "playwright test",
+    "check:published": "node scripts/check-published.mjs",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.4",
     "astro": "7.5.3",
     "sharp": "0.35.6",
     "starlight-links-validator": "0.27.2"
-  }
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "oxfmt": "0.84.0",
+    "typescript": "7.1.2"
+  },
+  "packageManager": "pnpm@10.10.0+sha512.d615db246fe70f25dcfea6d8d73dee782ce23e2245e3c4f6f888249fb568149318637dca73c2c5c8ef2a4ca0d5657fb9567188bfab47f566d1ee6ce987815c39"
 }

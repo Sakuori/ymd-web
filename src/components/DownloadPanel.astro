@@ -1,0 +1,87 @@
+---
+// Every system is in the page, so it works without scripts. With them, the panel shows one at a
+// time and starts on the visitor's own.
+import { Image } from "astro:assets";
+import tray from "../assets/pictures/tray.webp";
+import { day, installers, type Lang, size, SYSTEMS, version } from "../lib/site";
+import { fill, ui } from "../lib/ui";
+import Icon from "./Icon.astro";
+interface Props {
+  lang: Lang;
+  /** With the SHA-256 of every file. */
+  full?: boolean;
+  level?: "h2" | "h3";
+}
+const { lang, full = false, level: Name = "h3" } = Astro.props;
+const t = ui[lang].download;
+const names = ui[lang].systems;
+const kind = (file: string) => t.kind[file.split(".").pop() as keyof typeof t.kind];
+---
+
+<div class="get glass" data-systems>
+  <div class="choose" role="group" aria-label={t.choose} hidden>
+    {
+      SYSTEMS.map((system) => (
+        <button type="button" data-pick={system} aria-pressed="false">
+          {names[system]}
+        </button>
+      ))
+    }
+  </div>
+  {
+    SYSTEMS.map((system) => {
+      const [main] = installers[system];
+      return (
+        <article data-system={system}>
+          <div class="picture">
+            <Image src={tray} alt="" width={260} loading="lazy" />
+          </div>
+          <div class="about">
+            <Name>
+              {`ymd ${main.version} ${t.for} ${names[system]}`}
+            </Name>
+            <p>{ui[lang].runsOn[system]}</p>
+            <p>
+              {t.published} {day(main.date, lang)}
+            </p>
+            {main.version !== version && <p>{fill(t.older, { version })}</p>}
+          </div>
+          <ul class="files">
+            {installers[system].map((file, i) => (
+              <li>
+                <a class:list={["pill", i > 0 && "quiet"]} href={file.url}>
+                  <Icon name="download" />
+                  {`${installers[system].length > 1 ? kind(file.name) : t.file} (${size(file.size, lang)})`}
+                </a>
+                {full && (
+                  <dl>
+                    <dt>{file.name}</dt>
+                    <dd>
+                      <span class="hidden">{t.sum}: </span>
+                      <code>{file.sha256}</code>
+                    </dd>
+                  </dl>
+                )}
+              </li>
+            ))}
+          </ul>
+        </article>
+      );
+    })
+  }
+</div>
+
+<script>
+  import { visitorSystem } from "../lib/visitor";
+  for (const panel of document.querySelectorAll<HTMLElement>("[data-systems]")) {
+    const picks = [...panel.querySelectorAll<HTMLButtonElement>("[data-pick]")];
+    const show = (system: string) => {
+      for (const pick of picks) pick.setAttribute("aria-pressed", `${pick.dataset.pick === system}`);
+      for (const one of panel.querySelectorAll<HTMLElement>("[data-system]"))
+        one.hidden = one.dataset.system !== system;
+    };
+    for (const pick of picks) pick.addEventListener("click", () => show(pick.dataset.pick ?? ""));
+    panel.querySelector<HTMLElement>(".choose")?.removeAttribute("hidden");
+    show(visitorSystem() ?? "windows");
+  }
+</script>
