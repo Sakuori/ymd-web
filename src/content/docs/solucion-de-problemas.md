@@ -191,6 +191,44 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 **Arreglo:** pulsa **Reintentar**. Si usabas **Mejor**, **Usar Rápida** no necesita la tarjeta gráfica; actualizar su controlador también puede arreglarlo. Con poca memoria libre, cierra otros programas. Si falla de nuevo, quita el Separador en **Add-ons** e instálalo otra vez. En Windows, el **Control inteligente de aplicaciones** puede bloquearlo, porque el programa no está firmado.
 
+## Telegram
+
+### Telegram no acepta la clave de tu bot
+
+`telegram_key`. La clave cambió en BotFather, el bot se borró o ymd ya no la tiene.
+
+**Arreglo:** en **Add-ons → Telegram**, pulsa **Desactivar** y vuelve a [activarlo](/guia/telegram/#activarlo). En BotFather puedes copiar la clave de un bot que ya tienes.
+
+### Este bot ya lo usa otro programa
+
+`telegram_busy`. Otro programa, o ymd en otra PC, recibe los mensajes de ese bot, y Telegram solo admite uno.
+
+**Arreglo:** crea un bot nuevo para ymd.
+
+### Tu bot no puede escribirte
+
+`telegram_blocked`. Bloqueaste el bot o borraste su chat.
+
+**Arreglo:** pulsa **Abrir el chat** y, en Telegram, **Iniciar** o **Desbloquear**. Luego, **Reintentar**.
+
+### El archivo es muy grande para tu bot
+
+`telegram_too_large`. Un bot puede enviar [hasta 50 MB por archivo](/guia/telegram/#hasta-50-mb-por-archivo). Un audio más grande va en partes; un video, no.
+
+**Arreglo:** descarga el video otra vez con un preajuste más ligero, como MP4 720p.
+
+### No se pudo conectar con Telegram
+
+`telegram_unreachable`. No hay conexión, o tu red bloquea Telegram. También sale si la conexión se cortó con el archivo ya entregado: ymd no lo repite solo, para que no te llegue dos veces.
+
+**Arreglo:** mira si el archivo está en el chat. Si no, pulsa **Reintentar**.
+
+### Algo falló con Telegram
+
+`telegram_failed`. Telegram respondió algo que ymd no reconoce, o falló la preparación del archivo.
+
+**Arreglo:** pulsa **Reintentar**. Si falla de nuevo, copia el detalle técnico si necesitas reportarlo.
+
 ## Otros
 
 ### La descarga falló por un motivo inesperado

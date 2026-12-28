@@ -236,6 +236,27 @@ Real failures found while developing ymd, their cause and where the fix lives. E
 - **Fix:** the yes keeps the names in the question. If there is another file in the way when saving, none is touched and it asks again. And a separation canceled at the last moment replaces nothing either.
 - **Where:** `put` in `src-tauri/src/addon/files.rs`.
 
+## The bot key travels inside the address
+
+- **Symptom:** none; it was avoided when designing the **Telegram** add-on.
+- **Cause:** Telegram asks for the key in the path (`/bot<key>/method`), and `reqwest` puts the address in the text of its errors. A network failure would have left it in the logs and on the screen.
+- **Fix:** every error goes through `without_url` and the key is also taken out of its text. `Key` can't be printed even with `{:?}`, and the log filter has a rule for anything that looks like one.
+- **Where:** `explain` and `hide` in `src-tauri/src/telegram/api.rs`, `key.rs` and `src-tauri/src/diagnostics/redact.rs`.
+
+## Trying a send again could deliver it twice
+
+- **Symptom:** none; it was avoided when designing **Send to Telegram**.
+- **Cause:** if the connection drops after the file is delivered and before the answer, or Telegram answers with an error of its own (5xx), ymd doesn't know whether it took it.
+- **Fix:** ymd tries again by itself what was not delivered whole. In the other case, the notice asks to look at the chat before repeating.
+- **Where:** `whole` in `src-tauri/src/telegram/api.rs` and `deliver` in `src-tauri/src/telegram/sends.rs`.
+
+## An MP3 reached Telegram without its cover
+
+- **Symptom:** none in a published version; a test with the real FFmpeg found it. The fake one couldn't.
+- **Cause:** in an MP3, `-ss` goes past the cover, even `-ss 0`. FFmpeg leaves an empty file and ends without an error.
+- **Fix:** `-ss` is only used with videos. The test `real_ffmpeg_finds_the_cover` goes through every format with a cover and is run by hand, with `YMD_TEST_FFMPEG`.
+- **Where:** `picture` in `src-tauri/src/telegram/media.rs`.
+
 ## Two videos with the same title ended up as one
 
 - **Symptom:** none; it was avoided when the identifier left the default name.

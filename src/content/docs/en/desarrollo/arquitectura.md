@@ -43,6 +43,9 @@ ymd is a [Tauri 2](https://v2.tauri.app/) app: a Rust backend (`src-tauri/`) and
 - **`separate/`**: the voice and the music of a file in the catalog, taking turns with the transcripts.
   - `engine.rs`: runs [ymd-separate](https://github.com/Sakuori/ymd-separate) and checks what it gives back. Its `PROTOCOL.md` describes the conversation.
   - `media.rs`: makes the files with ffmpeg, with the tags and the cover of the original. `names.rs` names them, and that is how it knows what a file has already.
+- **`telegram/`**: sends files of the catalog to the person, through their own bot. It is the only add-on without a separate program, and the only one that uses the network. Off, it doesn't connect; on, it opens no port.
+  - `mod.rs`: turning on, linking and turning off. `key.rs`: the key, which only lives in the keychain. `link.rs`: the one-use code and who it accepts it from.
+  - `api.rs`: talks to `api.telegram.org`, with no redirects and answers of up to 1 MiB, and takes the key out of every error. `sends.rs`: the sends, one at a time and apart from the download queue. `media.rs`: cover, length and the parts of long audio.
 - **`settings.rs`**: JSON settings, sanitized on read.
 - **`auth/`**: browsers and profiles, cookies, system keychain, the `--netrc-cmd` helper, and the [cookie bridge](/en/desarrollo/puente-de-cookies/) native host with its browser registration.
 - **`diagnostics/`**: local JSON logs without sensitive data, their retention and the **Export diagnostics** zip. Nothing is sent over the network.

@@ -236,6 +236,27 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 - **Solución:** el sí guarda los nombres de la pregunta. Si al guardar hay otro archivo en medio, no se toca ninguno y se vuelve a preguntar. Y una separación cancelada en el último momento tampoco reemplaza nada.
 - **Dónde está:** `put` en `src-tauri/src/addon/files.rs`.
 
+## La clave del bot viaja dentro de la dirección
+
+- **Síntoma:** ninguno; se evitó al diseñar el add-on **Telegram**.
+- **Causa:** Telegram pide la clave en la ruta (`/bot<clave>/método`), y `reqwest` pone la dirección en el texto de sus errores. Un fallo de red la habría dejado en los registros y en la pantalla.
+- **Solución:** cada error pasa por `without_url` y, además, se borra la clave de su texto. `Key` no se puede imprimir ni con `{:?}`, y el filtro de los registros tiene una regla para lo que parezca una.
+- **Dónde está:** `explain` y `hide` en `src-tauri/src/telegram/api.rs`, `key.rs` y `src-tauri/src/diagnostics/redact.rs`.
+
+## Reintentar un envío podía entregarlo dos veces
+
+- **Síntoma:** ninguno; se evitó al diseñar **Enviar a Telegram**.
+- **Causa:** si la conexión se corta después de entregar el archivo y antes de la respuesta, o Telegram contesta con un error suyo (5xx), ymd no sabe si lo aceptó.
+- **Solución:** ymd reintenta por su cuenta lo que no se entregó entero. En el otro caso, el aviso pide mirar el chat antes de repetir.
+- **Dónde está:** `whole` en `src-tauri/src/telegram/api.rs` y `deliver` en `src-tauri/src/telegram/sends.rs`.
+
+## Un MP3 llegaba a Telegram sin su portada
+
+- **Síntoma:** ninguno en una versión publicada; lo encontró una prueba con el FFmpeg real. El falso no podía verlo.
+- **Causa:** en un MP3, `-ss` pasa de largo la portada, aunque sea `-ss 0`. FFmpeg deja un archivo vacío y termina sin error.
+- **Solución:** `-ss` solo se usa con los videos. La prueba `real_ffmpeg_finds_the_cover` recorre todos los formatos con portada y se ejecuta a mano, con `YMD_TEST_FFMPEG`.
+- **Dónde está:** `picture` en `src-tauri/src/telegram/media.rs`.
+
 ## Dos videos con el mismo título se quedaban en uno
 
 - **Síntoma:** ninguno; se evitó al quitar el identificador del nombre predeterminado.
