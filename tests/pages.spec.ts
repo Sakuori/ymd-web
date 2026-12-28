@@ -75,7 +75,7 @@ test("every internal link leads somewhere, with its anchor", () => {
 
 test("nothing links to the old addresses of the site", () => {
   const old = /(?:href|src)="?(?:https:\/\/(?:galexbh|veynd)\.github\.io)?\/ymd\//;
-  const found = pages.filter((path) => !/\/novedades\/\d/.test(path) && old.test(html(path)));
+  const found = pages.filter((path) => old.test(html(path)));
   expect(found).toEqual([]);
 });
 
