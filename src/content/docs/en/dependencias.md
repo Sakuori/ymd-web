@@ -3,7 +3,7 @@ title: Dependencies
 description: The tools ymd installs, where they're stored and how they're verified.
 ---
 
-ymd installs the tools it needs in your user folder, checks their SHA-256 checksum when the author publishes one, and keeps them up to date. It installs nothing system-wide. The **Dependencies** screen lists each tool with its level, status (**Installed**, **System**, **Missing**), version and verification. The [**Transcriber**](/ymd/en/guia/transcribir/#on-your-computer-with-the-transcriber), the [**Translator**](/ymd/en/guia/transcribir/#in-another-language-with-the-translator) and the [**Separator**](/ymd/en/guia/separar/) have their own section, **Add-ons**.
+ymd installs the tools it needs in your user folder, checks their SHA-256 checksum when the author publishes one, and keeps them up to date. It installs nothing system-wide. The **Dependencies** screen lists each tool with its level, status (**Installed**, **System**, **Missing**), version and verification. The [**Transcriber**](/en/guia/transcribir/#on-your-computer-with-the-transcriber), the [**Translator**](/en/guia/transcribir/#in-another-language-with-the-translator) and the [**Separator**](/en/guia/separar/) have their own section, **Add-ons**.
 
 ## Tools
 
@@ -27,7 +27,7 @@ Actions: **Install everything recommended**, **Check for updates**, and per tool
 | macOS   | `~/Library/Application Support/com.ymd.app/bin`             |
 | Linux   | `$XDG_DATA_HOME/com.ymd.app/bin` (usually `~/.local/share`) |
 
-The tools are stored here, outside ymd's installation; removing them doesn't affect your downloads. Change the location in **Settings → Advanced → Tools folder** (**Back to the default** restores it). It has to be a folder on your computer: since ymd runs the programs in it, a network location (`\\server\share`) isn't accepted and the default is used instead; a mapped drive (`Z:\`) does work. **Open data folder** opens the folder where ymd keeps its history, its cookie copy and its [logs](/ymd/en/solucion-de-problemas/#ymds-logs).
+The tools are stored here, outside ymd's installation; removing them doesn't affect your downloads. Change the location in **Settings → Advanced → Tools folder** (**Back to the default** restores it). It has to be a folder on your computer: since ymd runs the programs in it, a network location (`\\server\share`) isn't accepted and the default is used instead; a mapped drive (`Z:\`) does work. **Open data folder** opens the folder where ymd keeps its history, its cookie copy and its [logs](/en/solucion-de-problemas/#ymds-logs).
 
 ## Verification
 

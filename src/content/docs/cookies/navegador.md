@@ -17,11 +17,11 @@ Firefox puede estar abierto mientras descargas: ymd lee una copia de sus cookies
 
 ## Navegadores Chromium
 
-Brave, Chrome, Edge y los demás navegadores Chromium no se leen directamente; para ellos está la [extensión ymd Cookies](/ymd/cookies/extension/) (origen **Extensión**). Por dos motivos:
+Brave, Chrome, Edge y los demás navegadores Chromium no se leen directamente; para ellos está la [extensión ymd Cookies](/cookies/extension/) (origen **Extensión**). Por dos motivos:
 
 - En Windows cifran sus cookies con cifrado ligado a la aplicación (_app-bound encryption_): solo el propio navegador puede descifrarlas, así que ningún otro programa puede leerlas.
 - Mantienen bloqueada la base de cookies mientras se ejecutan, y muchos siguen ejecutándose en segundo plano después de cerrar la última ventana (por ejemplo, el «Inicio rápido» de Edge).
 
 La extensión resuelve ambos problemas: lee las cookies desde dentro del navegador y funciona con el navegador abierto, en Windows, macOS y Linux.
 
-Más en [Solución de problemas](/ymd/solucion-de-problemas/).
+Más en [Solución de problemas](/solucion-de-problemas/).

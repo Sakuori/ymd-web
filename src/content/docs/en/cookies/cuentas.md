@@ -13,13 +13,13 @@ Some sites, such as Vimeo, accept a username and password in yt-dlp. ymd keeps t
 
 If the site isn't listed, **Other (advanced)** lets you type the **Site key** yourself: yt-dlp's netrc key, for example `vimeo`. Only lowercase letters, digits, dot, hyphen and underscore are allowed, not starting with a hyphen or underscore.
 
-YouTube doesn't accept a username and password. For YouTube, use [cookies](/ymd/en/cookies/por-que/).
+YouTube doesn't accept a username and password. For YouTube, use [cookies](/en/cookies/por-que/).
 
 ## How they're stored
 
 - The password goes to the system keychain: Credential Manager on Windows, Keychain on macOS and Secret Service on Linux. ymd never shows it again.
 - ymd only keeps an index of site and username on disk, with no passwords, to list the accounts.
-- When downloading, ymd hands the account to yt-dlp straight from the keychain: the password never touches the disk or any process's arguments. Technical details in [Architecture](/ymd/en/desarrollo/arquitectura/).
+- When downloading, ymd hands the account to yt-dlp straight from the keychain: the password never touches the disk or any process's arguments. Technical details in [Architecture](/en/desarrollo/arquitectura/).
 
 ## Supported sites
 

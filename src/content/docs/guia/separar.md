@@ -15,7 +15,7 @@ Al quitarlo se borran el programa y sus modelos, no los archivos que ya guardast
 
 ## Cómo se hace
 
-1. En el [**Catálogo**](/ymd/guia/catalogo/), abre el menú **⋯** (**Más acciones**) de la fila y elige **Separar voz**. No sale si el archivo se movió o se borró.
+1. En el [**Catálogo**](/guia/catalogo/), abre el menú **⋯** (**Más acciones**) de la fila y elige **Separar voz**. No sale si el archivo se movió o se borró.
 2. Marca **Qué guardar**: uno o varios.
 3. Elige **Cómo separar** y pulsa **Separar**.
 
@@ -37,7 +37,7 @@ El diálogo dice cuáles **Ya está guardado** y deja abrirlos. Si lo pides otra
 
 ## Rápida o Mejor
 
-|                          | **Rápida**                            | **Mejor**                                   |
+| Qué cambia               | **Rápida**                            | **Mejor**                                   |
 | ------------------------ | ------------------------------------- | ------------------------------------------- |
 | Resultado                | Puede quedar algo de voz en la música | Separa más limpio                           |
 | Una canción de 4 minutos | Alrededor de 1 minuto                 | Unos 4 minutos, según tu tarjeta gráfica    |
@@ -54,7 +54,7 @@ Con coros, mucho eco o una voz muy procesada queda más voz en el instrumental. 
 
 ## Requisitos
 
-- **ffmpeg**, que ymd ya usa para casi todo. Está en [**Dependencias**](/ymd/dependencias/).
+- **ffmpeg**, que ymd ya usa para casi todo. Está en [**Dependencias**](/dependencias/).
 - Espacio libre mientras trabaja: unos 40 MB por minuto de audio, y lo que pesa el video si pides el karaoke. Se liberan al acabar. ymd lo comprueba antes de empezar.
 - Memoria: hasta 1 GB con **Rápida** y 1,5 GB con **Mejor**.
 - El Separador no está disponible en los equipos con Windows o Linux y procesador ARM.

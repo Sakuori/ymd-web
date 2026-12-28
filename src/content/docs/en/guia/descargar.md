@@ -18,7 +18,7 @@ For protected videos, **Options for this download** takes a **Video password** a
 
 ### What you already have
 
-If the video is already in the [Catalog](/ymd/en/guia/catalogo/) and its file is still in place, the card says so with **Already in your Catalog**: number, preset and date, with **Open file** and **Show in folder**. It is only a notice, and **Download** stays available. If you type the link and press <kbd>Enter</kbd>, ymd stops at the card so you can see it; another <kbd>Enter</kbd> downloads it.
+If the video is already in the [Catalog](/en/guia/catalogo/) and its file is still in place, the card says so with **Already in your Catalog**: number, preset and date, with **Open file** and **Show in folder**. It is only a notice, and **Download** stays available. If you type the link and press <kbd>Enter</kbd>, ymd stops at the card so you can see it; another <kbd>Enter</kbd> downloads it.
 
 Video and audio count separately: having the MP3 isn't having the video. A [section](#download-only-a-section) doesn't count as the whole video either.
 
@@ -107,7 +107,7 @@ Several downloads run at once. Change the number in **Settings → Downloads →
 - **Use aria2c**: downloads each file over several connections (install aria2c in Dependencies first).
 - **Notify me when a download ends**: see [Notifications](#notifications).
 
-The **Speed limit**, the proxy and the other connection options are in [**Settings → Network**](/ymd/en/guia/red/).
+The **Speed limit**, the proxy and the other connection options are in [**Settings → Network**](/en/guia/red/).
 
 ### Scheduling the start
 
@@ -172,16 +172,16 @@ Each download has its actions: **Pause**, **Resume**, **Cancel**, **Retry**, **O
 
 Each download shows its status as an icon and a word:
 
-| Status      | Meaning                                                                                                           |
-| ----------- | ----------------------------------------------------------------------------------------------------------------- |
-| Queued      | Waiting for its turn.                                                                                             |
-| Downloading | yt-dlp is fetching the file.                                                                                      |
-| Merging     | ffmpeg joins the video and audio tracks.                                                                          |
-| Processing  | Post-processing: thumbnail, metadata, subtitles, SponsorBlock or conversion.                                      |
-| Paused      | You stopped it. It keeps what it had and goes on when you press **Resume**.                                       |
-| Archived    | Done. The file is noted in the [Catalog](/ymd/en/guia/catalogo/).                                                 |
-| Failed      | The download didn't complete. The message says what to do; see [Troubleshooting](/ymd/en/solucion-de-problemas/). |
-| Canceled    | You canceled it.                                                                                                  |
+| Status      | Meaning                                                                                                       |
+| ----------- | ------------------------------------------------------------------------------------------------------------- |
+| Queued      | Waiting for its turn.                                                                                         |
+| Downloading | yt-dlp is fetching the file.                                                                                  |
+| Merging     | ffmpeg joins the video and audio tracks.                                                                      |
+| Processing  | Post-processing: thumbnail, metadata, subtitles, SponsorBlock or conversion.                                  |
+| Paused      | You stopped it. It keeps what it had and goes on when you press **Resume**.                                   |
+| Archived    | Done. The file is noted in the [Catalog](/en/guia/catalogo/).                                                 |
+| Failed      | The download didn't complete. The message says what to do; see [Troubleshooting](/en/solucion-de-problemas/). |
+| Canceled    | You canceled it.                                                                                              |
 
 A failed download shows the reason and a button with the direct fix. **Show the error detail** expands yt-dlp's last line, useful for reporting a problem.
 

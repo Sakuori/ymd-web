@@ -11,7 +11,7 @@ Cuando una descarga falla, ymd traduce el error de yt-dlp en un mensaje con su a
 
 `bot_check`. YouTube bloqueó la petición hasta que confirmes que eres una persona, algo que exige una sesión iniciada.
 
-**Arreglo:** activa las cookies de tu navegador en **Ajustes → Cuentas** y vuelve a intentarlo. El botón **Abrir Ajustes → Cuentas** lleva ahí. Con Brave, Chrome, Edge u otro navegador Chromium, usa la [extensión ymd Cookies](/ymd/cookies/extension/) en cualquier sistema; con Firefox (o Safari en macOS), ymd [lee las cookies directamente](/ymd/cookies/navegador/).
+**Arreglo:** activa las cookies de tu navegador en **Ajustes → Cuentas** y vuelve a intentarlo. El botón **Abrir Ajustes → Cuentas** lleva ahí. Con Brave, Chrome, Edge u otro navegador Chromium, usa la [extensión ymd Cookies](/cookies/extension/) en cualquier sistema; con Firefox (o Safari en macOS), ymd [lee las cookies directamente](/cookies/navegador/).
 
 Si ya las tienes activas, pulsa **Probar cookies** en esa misma pantalla: te dice si YouTube las acepta.
 
@@ -25,7 +25,7 @@ Si ya las tienes activas, pulsa **Probar cookies** en esa misma pantalla: te dic
 
 `login_required`. El sitio exige una sesión para este contenido.
 
-**Arreglo:** activa las cookies de tu navegador o agrega tu cuenta del sitio en **Ajustes → Cuentas** (ver [Cuentas por sitio](/ymd/cookies/cuentas/)).
+**Arreglo:** activa las cookies de tu navegador o agrega tu cuenta del sitio en **Ajustes → Cuentas** (ver [Cuentas por sitio](/cookies/cuentas/)).
 
 ### El video es privado
 
@@ -51,13 +51,13 @@ Si ya las tienes activas, pulsa **Probar cookies** en esa misma pantalla: te dic
 
 `cookies_locked`. El navegador está abierto y mantiene bloqueada su base de cookies, así que yt-dlp no puede leerla.
 
-**Arreglo:** ocurre con navegadores Chromium, que ymd no lee directamente. Elige **Extensión** como origen en **Ajustes → Cuentas** y usa la [extensión ymd Cookies](/ymd/cookies/extension/), que funciona con el navegador abierto.
+**Arreglo:** ocurre con navegadores Chromium, que ymd no lee directamente. Elige **Extensión** como origen en **Ajustes → Cuentas** y usa la [extensión ymd Cookies](/cookies/extension/), que funciona con el navegador abierto.
 
 ### No se pudieron leer las cookies del navegador
 
-`cookies_decrypt`. yt-dlp encontró las cookies pero no pudo descifrarlas. En Windows, Brave, Chrome y Edge las cifran de forma que ningún otro programa puede leerlas (ver [Navegadores Chromium](/ymd/cookies/navegador/#navegadores-chromium)).
+`cookies_decrypt`. yt-dlp encontró las cookies pero no pudo descifrarlas. En Windows, Brave, Chrome y Edge las cifran de forma que ningún otro programa puede leerlas (ver [Navegadores Chromium](/cookies/navegador/#navegadores-chromium)).
 
-**Arreglo:** elige **Extensión** como origen en **Ajustes → Cuentas** y usa la [extensión ymd Cookies](/ymd/cookies/extension/). Como alternativa, usa las [cookies de Firefox](/ymd/cookies/navegador/).
+**Arreglo:** elige **Extensión** como origen en **Ajustes → Cuentas** y usa la [extensión ymd Cookies](/cookies/extension/). Como alternativa, usa las [cookies de Firefox](/cookies/navegador/).
 
 ## Herramientas
 
@@ -71,7 +71,7 @@ Si ya las tienes activas, pulsa **Probar cookies** en esa misma pantalla: te dic
 
 `js_runtime_missing`. YouTube exige ejecutar JavaScript para entregar los formatos, y no hay un entorno compatible.
 
-**Arreglo:** instala Node.js en **Dependencias** (botón **Instalar Node.js**). Ver [Entorno JavaScript](/ymd/dependencias/#entorno-javascript).
+**Arreglo:** instala Node.js en **Dependencias** (botón **Instalar Node.js**). Ver [Entorno JavaScript](/dependencias/#entorno-javascript).
 
 ### Falta una herramienta necesaria
 
@@ -85,13 +85,13 @@ Si ya las tienes activas, pulsa **Probar cookies** en esa misma pantalla: te dic
 
 `unsupported_url`. yt-dlp no reconoce la dirección.
 
-**Arreglo:** comprueba que sea la dirección de un video o una lista. Si el sitio es nuevo, actualiza yt-dlp en **Dependencias** (botón **Revisar yt-dlp en Dependencias**). Ver también [Sitios compatibles](/ymd/cookies/cuentas/#sitios-compatibles).
+**Arreglo:** comprueba que sea la dirección de un video o una lista. Si el sitio es nuevo, actualiza yt-dlp en **Dependencias** (botón **Revisar yt-dlp en Dependencias**). Ver también [Sitios compatibles](/cookies/cuentas/#sitios-compatibles).
 
 ### Se perdió la conexión
 
 `network`. La conexión se cortó o el servidor no respondió.
 
-**Arreglo:** revisa tu conexión a internet y vuelve a intentarlo. Si usas un proxy en [**Ajustes → Red**](/ymd/guia/red/), comprueba que esté en marcha y que la dirección sea la correcta; un proxy que no responde produce este mismo error.
+**Arreglo:** revisa tu conexión a internet y vuelve a intentarlo. Si usas un proxy en [**Ajustes → Red**](/guia/red/), comprueba que esté en marcha y que la dirección sea la correcta; un proxy que no responde produce este mismo error.
 
 ### El sitio limitó tu conexión
 
@@ -119,7 +119,7 @@ Si ya las tienes activas, pulsa **Probar cookies** en esa misma pantalla: te dic
 
 `no_captions`. ymd no encontró subtítulos en el idioma hablado, o los que hay no encajan con tu archivo porque es un tramo o no dura lo mismo que el original.
 
-**Arreglo:** si el video está doblado, o si sabes en qué idioma hablan, usa **Elegir el idioma**. Solo verás este aviso donde el [Transcriptor](/ymd/guia/transcribir/#en-tu-equipo-con-el-transcriptor) no está disponible; en los demás sistemas, el texto lo hace él.
+**Arreglo:** si el video está doblado, o si sabes en qué idioma hablan, usa **Elegir el idioma**. Solo verás este aviso donde el [Transcriptor](/guia/transcribir/#en-tu-equipo-con-el-transcriptor) no está disponible; en los demás sistemas, el texto lo hace él.
 
 ### Falta el Transcriptor
 
@@ -129,7 +129,7 @@ Si ya las tienes activas, pulsa **Probar cookies** en esa misma pantalla: te dic
 
 ### El Transcriptor no entiende ese idioma
 
-`language_unsupported`. Elegiste un idioma que el [modelo no cubre](/ymd/guia/transcribir/#en-tu-equipo-con-el-transcriptor), o es el que el sitio dice que se habla.
+`language_unsupported`. Elegiste un idioma que el [modelo no cubre](/guia/transcribir/#en-tu-equipo-con-el-transcriptor), o es el que el sitio dice que se habla.
 
 **Arreglo:** si en el archivo hablan otro idioma, usa **Elegir el idioma**.
 
@@ -161,7 +161,7 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 `translator_missing`. Falta el programa que traduce, o el idioma que pediste. El texto original ya está guardado.
 
-**Arreglo:** pulsa **Instalar y seguir**. ymd descarga solo lo que falta y sigue con la [traducción](/ymd/guia/transcribir/#en-otro-idioma-con-el-traductor).
+**Arreglo:** pulsa **Instalar y seguir**. ymd descarga solo lo que falta y sigue con la [traducción](/guia/transcribir/#en-otro-idioma-con-el-traductor).
 
 ### El texto ya está en ese idioma
 
@@ -179,7 +179,7 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 `separator_missing`. Falta el programa que separa la voz, o el modelo de **Mejor**.
 
-**Arreglo:** pulsa **Instalar y seguir**. ymd descarga solo lo que falta y sigue con la [separación](/ymd/guia/separar/).
+**Arreglo:** pulsa **Instalar y seguir**. ymd descarga solo lo que falta y sigue con la [separación](/guia/separar/).
 
 ### El archivo no tiene sonido
 
@@ -197,13 +197,13 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 `unknown`. yt-dlp falló con un error que ymd no reconoce.
 
-**Arreglo:** vuelve a intentarlo. Si falla de nuevo, actualiza yt-dlp en **Dependencias** y copia el detalle técnico si necesitas reportarlo. Los sitios cambian a menudo; el canal [Nightly](/ymd/guia/actualizaciones/#canal-de-actualización) suele traer el arreglo antes.
+**Arreglo:** vuelve a intentarlo. Si falla de nuevo, actualiza yt-dlp en **Dependencias** y copia el detalle técnico si necesitas reportarlo. Los sitios cambian a menudo; el canal [Nightly](/guia/actualizaciones/#canal-de-actualización) suele traer el arreglo antes.
 
 ### Windows protegió su PC (SmartScreen)
 
 Al instalar ymd en Windows, SmartScreen puede mostrar este aviso porque el instalador no tiene firma de código (Authenticode).
 
-**Arreglo:** selecciona **Más información** y luego **Ejecutar de todas formas**. Ver [Instalación](/ymd/guia/instalacion/#aviso-de-smartscreen).
+**Arreglo:** selecciona **Más información** y luego **Ejecutar de todas formas**. Ver [Instalación](/guia/instalacion/#aviso-de-smartscreen).
 
 ## Reportar un problema
 

@@ -17,11 +17,11 @@ Firefox can stay open while you download: ymd reads a copy of its cookies.
 
 ## Chromium browsers
 
-Brave, Chrome, Edge and other Chromium browsers aren't read directly; they use the [ymd Cookies extension](/ymd/en/cookies/extension/) (source **Extension**). There are two reasons:
+Brave, Chrome, Edge and other Chromium browsers aren't read directly; they use the [ymd Cookies extension](/en/cookies/extension/) (source **Extension**). There are two reasons:
 
 - On Windows they encrypt their cookies with app-bound encryption: only the browser itself can decrypt them, so no other program can read them.
 - They keep the cookie database locked while they run, and many keep running in the background after the last window closes (Edge's “Startup boost”, for example).
 
 The extension solves both problems: it reads the cookies from inside the browser and works with the browser open, on Windows, macOS and Linux.
 
-More in [Troubleshooting](/ymd/en/solucion-de-problemas/).
+More in [Troubleshooting](/en/solucion-de-problemas/).

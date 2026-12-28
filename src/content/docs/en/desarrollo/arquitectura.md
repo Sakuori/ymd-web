@@ -7,8 +7,8 @@ tableOfContents: false
 ymd is a [Tauri 2](https://v2.tauri.app/) app: a Rust backend (`src-tauri/`) and a React 19 + TypeScript UI (`src/`) talking over IPC.
 
 <figure class="archify-figure">
-  <iframe data-archify="/ymd/diagramas/en/architecture.html" title="ymd architecture diagram" loading="lazy"></iframe>
-  <figcaption>How a link travels from the interface to yt-dlp, and where ymd keeps each thing. <a href="/ymd/diagramas/en/architecture.html" target="_blank" rel="noopener">Open the interactive diagram</a></figcaption>
+  <iframe data-archify="/diagramas/en/architecture.html" title="ymd architecture diagram" loading="lazy"></iframe>
+  <figcaption>How a link travels from the interface to yt-dlp, and where ymd keeps each thing. <a href="/diagramas/en/architecture.html" target="_blank" rel="noopener">Open the interactive diagram</a></figcaption>
 </figure>
 
 | Path         | Contents                                                              |
@@ -17,7 +17,6 @@ ymd is a [Tauri 2](https://v2.tauri.app/) app: a Rust backend (`src-tauri/`) and
 | `src-tauri/` | Backend (Rust, Tauri 2): queue, dependencies, authentication, history |
 | `extension/` | ymd Cookies extension (Manifest V3)                                   |
 | `e2e/`       | End-to-end tests (Playwright)                                         |
-| `website/`   | This documentation site (Astro Starlight)                             |
 
 ## Backend (`src-tauri/src/`)
 
@@ -31,7 +30,7 @@ ymd is a [Tauri 2](https://v2.tauri.app/) app: a Rust backend (`src-tauri/`) and
 - **`ytdlp/`**: yt-dlp integration.
   - `args.rs`: builds the argv list (a pure function, with `insta` snapshots).
   - `progress.rs`: parses the progress markers on standard output.
-  - `errors.rs`: maps stderr to an `ErrorCode` (see [Troubleshooting](/ymd/en/solucion-de-problemas/)).
+  - `errors.rs`: maps stderr to an `ErrorCode` (see [Troubleshooting](/en/solucion-de-problemas/)).
   - `probe.rs`: turns `-J` output into the link's card. `run.rs`: one short run, with a time limit and cancellation.
 - **`jobs.rs`**: the FIFO queue, with a limit on simultaneous downloads (1 to 8); cancel kills the process tree. `jobs/run.rs` runs each download and `jobs/names.rs` gives it its final name. See the [download lifecycle](#download-lifecycle).
 - **`history.rs`**: the catalog, in SQLite.
@@ -45,7 +44,7 @@ ymd is a [Tauri 2](https://v2.tauri.app/) app: a Rust backend (`src-tauri/`) and
   - `engine.rs`: runs [ymd-separate](https://github.com/Veynd/ymd-separate) and checks what it gives back. Its `PROTOCOL.md` describes the conversation.
   - `media.rs`: makes the files with ffmpeg, with the tags and the cover of the original. `names.rs` names them, and that is how it knows what a file has already.
 - **`settings.rs`**: JSON settings, sanitized on read.
-- **`auth/`**: browsers and profiles, cookies, system keychain, the `--netrc-cmd` helper, and the [cookie bridge](/ymd/en/desarrollo/puente-de-cookies/) native host with its browser registration.
+- **`auth/`**: browsers and profiles, cookies, system keychain, the `--netrc-cmd` helper, and the [cookie bridge](/en/desarrollo/puente-de-cookies/) native host with its browser registration.
 - **`diagnostics/`**: local JSON logs without sensitive data, their retention and the **Export diagnostics** zip. Nothing is sent over the network.
 - **`tray.rs`** (tray icon), **`open_url.rs`** (links arriving from **Download with ymd**) and **`timers.rs`** (periodic tasks that cope with the computer sleeping).
 - **`paths.rs`**, **`process.rs`** (console-less processes in their own group), **`state.rs`**.
@@ -55,8 +54,8 @@ ymd is a [Tauri 2](https://v2.tauri.app/) app: a Rust backend (`src-tauri/`) and
 Every queued job goes through these stages (`JobStage` in `model.rs`). Merging and Processing only show up when needed. Pausing works at any unfinished stage; resuming puts the job back at the front of the queue.
 
 <figure class="archify-figure">
-  <iframe data-archify="/ymd/diagramas/en/download-lifecycle.html" title="Download state diagram" loading="lazy"></iframe>
-  <figcaption>Retry doesn't revive the job: it enqueues a new one with the same request. <a href="/ymd/diagramas/en/download-lifecycle.html" target="_blank" rel="noopener">Open the interactive diagram</a></figcaption>
+  <iframe data-archify="/diagramas/en/download-lifecycle.html" title="Download state diagram" loading="lazy"></iframe>
+  <figcaption>Retry doesn't revive the job: it enqueues a new one with the same request. <a href="/diagramas/en/download-lifecycle.html" target="_blank" rel="noopener">Open the interactive diagram</a></figcaption>
 </figure>
 
 ## Frontend (`src/`)
@@ -89,4 +88,4 @@ const be = installMockBackend({ scenario: "first-run", clock: "manual" });
 await be.manualClock.advanceAsync(2000);
 ```
 
-`src/test/setup.ts` resets the DOM and the backend after every test. The scenarios and the URLs that simulate errors are in [Mock mode](/ymd/en/desarrollo/contribuir/#mock-mode). On the Rust side, integration tests use [a fake yt-dlp](/ymd/en/desarrollo/tests-y-ci/#the-fake-yt-dlp).
+`src/test/setup.ts` resets the DOM and the backend after every test. The scenarios and the URLs that simulate errors are in [Mock mode](/en/desarrollo/contribuir/#mock-mode). On the Rust side, integration tests use [a fake yt-dlp](/en/desarrollo/tests-y-ci/#the-fake-yt-dlp).

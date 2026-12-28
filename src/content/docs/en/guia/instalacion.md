@@ -11,7 +11,7 @@ Download the latest version from the repository's [releases page](https://github
 | macOS 11+           | `ymd_<version>_universal.dmg`           | Universal: Apple Silicon and Intel.               |
 | Linux (x64)         | `ymd_<version>_amd64.AppImage` / `.deb` |                                                   |
 
-The installer doesn't include yt-dlp or FFmpeg. ymd downloads them from their official sources the first time you open it (see [First run](/ymd/en/guia/primer-uso/)).
+The installer doesn't include yt-dlp or FFmpeg. ymd downloads them from their official sources the first time you open it (see [First run](/en/guia/primer-uso/)).
 
 ## Windows
 
@@ -23,7 +23,7 @@ The installer doesn't include yt-dlp or FFmpeg. ymd downloads them from their of
 
 The installer isn't code-signed (Authenticode), so Windows SmartScreen may show “Windows protected your PC” the first time. Select **More info**, then **Run anyway**.
 
-Later updates of ymd are signed for the built-in updater (see [Updates](/ymd/en/guia/actualizaciones/)); SmartScreen only steps in for the manual install.
+Later updates of ymd are signed for the built-in updater (see [Updates](/en/guia/actualizaciones/)); SmartScreen only steps in for the manual install.
 
 ## macOS
 
@@ -43,4 +43,4 @@ There is no FFmpeg build ymd can download for macOS. The **Dependencies** screen
 - **macOS:** drag ymd from **Applications** to the Trash.
 - **Linux:** delete the AppImage or uninstall the package.
 
-Downloaded tools are stored in the [tools folder](/ymd/en/dependencias/#tools-folder), outside ymd's installation. You can delete them manually if you no longer need them.
+Downloaded tools are stored in the [tools folder](/en/dependencias/#tools-folder), outside ymd's installation. You can delete them manually if you no longer need them.

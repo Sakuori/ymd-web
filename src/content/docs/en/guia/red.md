@@ -33,7 +33,7 @@ With `socks5://` (and `socks4://`), your computer resolves the site's name with 
 - **Timeout**: how long to wait for the server to answer before giving the connection up: **yt-dlp default** (currently 20 s), 10, 20, 30 or 60 s.
 - **Retries**: how many times to retry a download or fragment that fails: **yt-dlp default** (currently 10), 3, 10, 20 or 50.
 
-With a proxy that doesn't answer, a short timeout and few retries make the error show up sooner. ymd shows it as [The connection dropped](/ymd/en/solucion-de-problemas/#the-connection-dropped).
+With a proxy that doesn't answer, a short timeout and few retries make the error show up sooner. ymd shows it as [The connection dropped](/en/solucion-de-problemas/#the-connection-dropped).
 
 ## Speed
 

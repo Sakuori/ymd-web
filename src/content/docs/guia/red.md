@@ -33,7 +33,7 @@ Con `socks5://` (y `socks4://`), tu equipo resuelve el nombre del sitio con tu s
 - **Tiempo de espera**: cuánto esperar a que el servidor responda antes de dar la conexión por perdida: **Predeterminado de yt-dlp** (hoy, 20 s), 10, 20, 30 o 60 s.
 - **Reintentos**: cuántas veces repetir una descarga o un fragmento que falla: **Predeterminado de yt-dlp** (hoy, 10), 3, 10, 20 o 50.
 
-Con un proxy que no responde, un tiempo de espera corto y pocos reintentos hacen que el error aparezca antes. ymd lo muestra como [Se perdió la conexión](/ymd/solucion-de-problemas/#se-perdió-la-conexión).
+Con un proxy que no responde, un tiempo de espera corto y pocos reintentos hacen que el error aparezca antes. ymd lo muestra como [Se perdió la conexión](/solucion-de-problemas/#se-perdió-la-conexión).
 
 ## Velocidad
 

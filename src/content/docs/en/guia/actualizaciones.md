@@ -30,4 +30,4 @@ Sites change often and yt-dlp publishes fixes frequently, so keeping it up to da
 
 **Update yt-dlp automatically** checks when ymd opens and updates when nothing is downloading. yt-dlp can't be updated while downloads are running or queued.
 
-You can also update manually from [Dependencies](/ymd/en/dependencias/) with **Check for updates**. If the system's yt-dlp is out of date, ymd offers to install its own copy, which takes precedence; the system file is left untouched.
+You can also update manually from [Dependencies](/en/dependencias/) with **Check for updates**. If the system's yt-dlp is out of date, ymd offers to install its own copy, which takes precedence; the system file is left untouched.

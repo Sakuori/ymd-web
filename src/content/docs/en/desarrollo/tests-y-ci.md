@@ -5,16 +5,16 @@ description: Which tests exist, where they live and what each workflow runs.
 
 ## Where tests live
 
-| Layer             | Where                                                 | Tooling                                                                             |
-| ----------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Rust, unit        | next to the code (`mod tests` or `<module>/tests.rs`) | `cargo test`, `insta` for argv snapshots                                            |
-| Rust, integration | `src-tauri/tests/*.rs`                                | fake yt-dlp, `httpmock`, `tempfile`                                                 |
-| Rust, real smoke  | `#[ignore]` tests named `smoke_*`                     | only in `nightly-smoke.yml`                                                         |
-| Frontend          | `src/**/__tests__/*.test.ts(x)` or next to the module | Vitest + Testing Library + mock backend                                             |
-| Invariants        | `src/i18n`, `src/theme`                               | Vitest: identical es/en keys, AA contrast, tokens                                   |
-| UI end-to-end     | `e2e/*.spec.ts`                                       | Playwright + mock backend                                                           |
-| Extension         | `extension/src/**/__tests__`, `extension/e2e`         | Vitest with a fake `chrome.*`; Playwright with real Chromium and a fake native host |
-| Documentation     | `website/`                                            | `pnpm docs:build` with internal link validation                                     |
+| Layer             | Where                                                    | Tooling                                                                                            |
+| ----------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Rust, unit        | next to the code (`mod tests` or `<module>/tests.rs`)    | `cargo test`, `insta` for argv snapshots                                                           |
+| Rust, integration | `src-tauri/tests/*.rs`                                   | fake yt-dlp, `httpmock`, `tempfile`                                                                |
+| Rust, real smoke  | `#[ignore]` tests named `smoke_*`                        | only in `nightly-smoke.yml`                                                                        |
+| Frontend          | `src/**/__tests__/*.test.ts(x)` or next to the module    | Vitest + Testing Library + mock backend                                                            |
+| Invariants        | `src/i18n`, `src/theme`                                  | Vitest: identical es/en keys, AA contrast, tokens                                                  |
+| UI end-to-end     | `e2e/*.spec.ts`                                          | Playwright + mock backend                                                                          |
+| Extension         | `extension/src/**/__tests__`, `extension/e2e`            | Vitest with a fake `chrome.*`; Playwright with real Chromium and a fake native host                |
+| This site         | [`ymd-web`](https://github.com/Veynd/ymd-web) repository | Internal links and Playwright against the built site: security, accessibility, weight and the demo |
 
 ## The fake yt-dlp
 
@@ -38,7 +38,6 @@ Copied under the name `ffprobe`, `ffmpeg`, `ymd-transcribe`, `ymd-translate` or 
 | `frontend`  | `src/**`, `e2e/**`, `public/**`, Vite, TypeScript and Oxlint config | `frontend` (lint, types, unit with coverage, build, e2e) |
 | `extension` | `extension/**`, `src/styles/**`                                     | `extension` (lint, unit, build, zip, e2e)                |
 | `deps`      | `package.json`, `pnpm-lock.yaml`, `Cargo.toml`, `Cargo.lock`        | `audit` (pnpm audit and cargo audit)                     |
-| `website`   | `website/**`, `CHANGELOG.md`, `docs/assets/**`                      | `docs` (builds the site and validates links)             |
 
 - A change to `ci.yml` turns on every filter.
 - `format` (oxfmt) always runs, since it covers the documentation too.
@@ -58,11 +57,10 @@ A cache saved from a tag can only be read by that tag, so `release.yml` does not
 
 ## Other workflows
 
-| Workflow                 | When                                                                       | What it does                                                                                                           |
-| ------------------------ | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `release.yml`            | `v*` tags                                                                  | Signed installers and a draft release (see [Releases](/ymd/en/desarrollo/releases/))                                   |
-| `docs.yml`               | pushes to `main` touching `website/**`, `CHANGELOG.md` or `docs/assets/**` | Publishes this site to GitHub Pages                                                                                    |
-| `nightly-smoke.yml`      | daily                                                                      | A real download with the nightly yt-dlp; opens an issue on failure (a YouTube “not a bot” check only leaves a warning) |
-| `supported-sites.yml`    | weekly                                                                     | Refreshes the supported-sites list and opens a PR when it changed                                                      |
-| `warm-release-cache.yml` | pushes to `main` touching `Cargo.lock` or `Cargo.toml`, weekly, manual     | Builds the release binaries without installers and saves the cache `release.yml` reads                                 |
-| `cache-cleanup.yml`      | when a PR closes; daily; manual                                            | Deletes the closed PR's caches; on `main` keeps only the newest cache of each key group                                |
+| Workflow                 | When                                                                   | What it does                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `release.yml`            | `v*` tags                                                              | Signed installers and a draft release (see [Releases](/en/desarrollo/releases/))                                       |
+| `nightly-smoke.yml`      | daily                                                                  | A real download with the nightly yt-dlp; opens an issue on failure (a YouTube “not a bot” check only leaves a warning) |
+| `supported-sites.yml`    | weekly                                                                 | Refreshes the supported-sites list and opens a PR when it changed                                                      |
+| `warm-release-cache.yml` | pushes to `main` touching `Cargo.lock` or `Cargo.toml`, weekly, manual | Builds the release binaries without installers and saves the cache `release.yml` reads                                 |
+| `cache-cleanup.yml`      | when a PR closes; daily; manual                                        | Deletes the closed PR's caches; on `main` keeps only the newest cache of each key group                                |

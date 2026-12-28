@@ -11,7 +11,7 @@ When a download fails, ymd turns the yt-dlp error into a message with its fix an
 
 `bot_check`. YouTube blocked the request until you prove you're a person, which needs a signed-in session.
 
-**Fix:** turn on your browser cookies in **Settings → Accounts**, then try again. The **Open Settings → Accounts** button takes you there. With Brave, Chrome, Edge or another Chromium browser, use the [ymd Cookies extension](/ymd/en/cookies/extension/) on any system; with Firefox (or Safari on macOS), ymd [reads the cookies directly](/ymd/en/cookies/navegador/).
+**Fix:** turn on your browser cookies in **Settings → Accounts**, then try again. The **Open Settings → Accounts** button takes you there. With Brave, Chrome, Edge or another Chromium browser, use the [ymd Cookies extension](/en/cookies/extension/) on any system; with Firefox (or Safari on macOS), ymd [reads the cookies directly](/en/cookies/navegador/).
 
 If they're already on, click **Test cookies** on that same screen: it tells you whether YouTube accepts them.
 
@@ -25,7 +25,7 @@ If they're already on, click **Test cookies** on that same screen: it tells you 
 
 `login_required`. The site requires a session for this content.
 
-**Fix:** turn on your browser cookies or add your site account in **Settings → Accounts** (see [Site accounts](/ymd/en/cookies/cuentas/)).
+**Fix:** turn on your browser cookies or add your site account in **Settings → Accounts** (see [Site accounts](/en/cookies/cuentas/)).
 
 ### The video is private
 
@@ -51,13 +51,13 @@ If they're already on, click **Test cookies** on that same screen: it tells you 
 
 `cookies_locked`. The browser is open and keeps its cookie database locked, so yt-dlp can't read it.
 
-**Fix:** it happens with Chromium browsers, which ymd doesn't read directly. Choose **Extension** as the source in **Settings → Accounts** and use the [ymd Cookies extension](/ymd/en/cookies/extension/), which works with the browser open.
+**Fix:** it happens with Chromium browsers, which ymd doesn't read directly. Choose **Extension** as the source in **Settings → Accounts** and use the [ymd Cookies extension](/en/cookies/extension/), which works with the browser open.
 
 ### Couldn't read the browser's cookies
 
-`cookies_decrypt`. yt-dlp found the cookies but couldn't decrypt them. On Windows, Brave, Chrome and Edge encrypt them so no other program can read them (see [Chromium browsers](/ymd/en/cookies/navegador/#chromium-browsers)).
+`cookies_decrypt`. yt-dlp found the cookies but couldn't decrypt them. On Windows, Brave, Chrome and Edge encrypt them so no other program can read them (see [Chromium browsers](/en/cookies/navegador/#chromium-browsers)).
 
-**Fix:** choose **Extension** as the source in **Settings → Accounts** and use the [ymd Cookies extension](/ymd/en/cookies/extension/). As an alternative, use [Firefox cookies](/ymd/en/cookies/navegador/).
+**Fix:** choose **Extension** as the source in **Settings → Accounts** and use the [ymd Cookies extension](/en/cookies/extension/). As an alternative, use [Firefox cookies](/en/cookies/navegador/).
 
 ## Tools
 
@@ -71,7 +71,7 @@ If they're already on, click **Test cookies** on that same screen: it tells you 
 
 `js_runtime_missing`. YouTube requires running JavaScript to list formats, and there's no supported runtime.
 
-**Fix:** install Node.js in **Dependencies** (the **Install Node.js** button). See [JavaScript runtime](/ymd/en/dependencias/#javascript-runtime).
+**Fix:** install Node.js in **Dependencies** (the **Install Node.js** button). See [JavaScript runtime](/en/dependencias/#javascript-runtime).
 
 ### A required tool is missing
 
@@ -85,13 +85,13 @@ If they're already on, click **Test cookies** on that same screen: it tells you 
 
 `unsupported_url`. yt-dlp doesn't recognize the address.
 
-**Fix:** check that it points to a video or a playlist. If the site is new, update yt-dlp in **Dependencies** (the **Check yt-dlp in Dependencies** button). See also [Supported sites](/ymd/en/cookies/cuentas/#supported-sites).
+**Fix:** check that it points to a video or a playlist. If the site is new, update yt-dlp in **Dependencies** (the **Check yt-dlp in Dependencies** button). See also [Supported sites](/en/cookies/cuentas/#supported-sites).
 
 ### The connection dropped
 
 `network`. The connection dropped or the server didn't answer.
 
-**Fix:** check your internet connection and try again. If you use a proxy in [**Settings → Network**](/ymd/en/guia/red/), check that it is running and that the address is right; a proxy that doesn't answer causes this same error.
+**Fix:** check your internet connection and try again. If you use a proxy in [**Settings → Network**](/en/guia/red/), check that it is running and that the address is right; a proxy that doesn't answer causes this same error.
 
 ### The site limited your connection
 
@@ -119,7 +119,7 @@ If they're already on, click **Test cookies** on that same screen: it tells you 
 
 `no_captions`. ymd found no captions in the spoken language, or the ones there are don't fit your file because it is a section or isn't as long as the original.
 
-**Fix:** if the video is dubbed, or if you know which language they speak, use **Choose the language**. You will only see this notice where the [Transcriber](/ymd/en/guia/transcribir/#on-your-computer-with-the-transcriber) isn't available; on the other systems, it makes the text.
+**Fix:** if the video is dubbed, or if you know which language they speak, use **Choose the language**. You will only see this notice where the [Transcriber](/en/guia/transcribir/#on-your-computer-with-the-transcriber) isn't available; on the other systems, it makes the text.
 
 ### The Transcriber is missing
 
@@ -129,7 +129,7 @@ If they're already on, click **Test cookies** on that same screen: it tells you 
 
 ### The Transcriber doesn't understand that language
 
-`language_unsupported`. You chose a language the [model doesn't cover](/ymd/en/guia/transcribir/#on-your-computer-with-the-transcriber), or it is the one the site says is spoken.
+`language_unsupported`. You chose a language the [model doesn't cover](/en/guia/transcribir/#on-your-computer-with-the-transcriber), or it is the one the site says is spoken.
 
 **Fix:** if the file is in another language, use **Choose the language**.
 
@@ -161,7 +161,7 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 `translator_missing`. The program that translates, or the language you asked for, is missing. The original text is already saved.
 
-**Fix:** press **Install and continue**. ymd downloads only what is missing and goes on with the [translation](/ymd/en/guia/transcribir/#in-another-language-with-the-translator).
+**Fix:** press **Install and continue**. ymd downloads only what is missing and goes on with the [translation](/en/guia/transcribir/#in-another-language-with-the-translator).
 
 ### The text is already in that language
 
@@ -179,7 +179,7 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 `separator_missing`. The program that separates the voice, or the model for **Best**, is missing.
 
-**Fix:** press **Install and continue**. ymd downloads only what is missing and goes on with the [separation](/ymd/en/guia/separar/).
+**Fix:** press **Install and continue**. ymd downloads only what is missing and goes on with the [separation](/en/guia/separar/).
 
 ### The file has no sound
 
@@ -197,13 +197,13 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 `unknown`. yt-dlp failed with an error ymd doesn't recognize.
 
-**Fix:** try again. If it fails again, update yt-dlp in **Dependencies** and copy the technical detail if you need to report it. Sites change often; the [Nightly](/ymd/en/guia/actualizaciones/#update-channel) channel usually gets the fix first.
+**Fix:** try again. If it fails again, update yt-dlp in **Dependencies** and copy the technical detail if you need to report it. Sites change often; the [Nightly](/en/guia/actualizaciones/#update-channel) channel usually gets the fix first.
 
 ### Windows protected your PC (SmartScreen)
 
 When installing ymd on Windows, SmartScreen may show this warning because the installer isn't code-signed (Authenticode).
 
-**Fix:** select **More info**, then **Run anyway**. See [Installation](/ymd/en/guia/instalacion/#smartscreen-warning).
+**Fix:** select **More info**, then **Run anyway**. See [Installation](/en/guia/instalacion/#smartscreen-warning).
 
 ## Reporting a problem
 

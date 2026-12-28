@@ -15,7 +15,7 @@ Removing it deletes the program and its models, not the files you already saved.
 
 ## How to do it
 
-1. In the [**Catalog**](/ymd/en/guia/catalogo/), open the **⋯** menu (**More actions**) of the row and choose **Separate voice**. It isn't there if the file was moved or deleted.
+1. In the [**Catalog**](/en/guia/catalogo/), open the **⋯** menu (**More actions**) of the row and choose **Separate voice**. It isn't there if the file was moved or deleted.
 2. Tick **What to save**: one or several.
 3. Choose **How to separate** and press **Separate**.
 
@@ -37,7 +37,7 @@ The dialog says which ones are **Already saved** and lets you open them. If you 
 
 ## Fast or Best
 
-|                  | **Fast**                         | **Best**                                         |
+| What changes     | **Fast**                         | **Best**                                         |
 | ---------------- | -------------------------------- | ------------------------------------------------ |
 | Result           | Some voice may stay in the music | Separates more cleanly                           |
 | A 4-minute song  | About 1 minute                   | About 4 minutes, depending on your graphics card |
@@ -54,7 +54,7 @@ With choirs, a lot of echo or a heavily processed voice, more voice stays in the
 
 ## Requirements
 
-- **ffmpeg**, which ymd already uses for almost everything. It is in [**Dependencies**](/ymd/en/dependencias/).
+- **ffmpeg**, which ymd already uses for almost everything. It is in [**Dependencies**](/en/dependencias/).
 - Free space while it works: about 40 MB per minute of audio, plus the size of the video if you ask for the karaoke. It is freed when it ends. ymd checks it before it starts.
 - Memory: up to 1 GB with **Fast** and 1.5 GB with **Best**.
 - The Separator isn't available on Windows or Linux computers with an ARM processor.

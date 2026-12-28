@@ -11,7 +11,7 @@ Descarga la última versión desde la [página de releases](https://github.com/V
 | macOS 11+           | `ymd_<versión>_universal.dmg`           | Universal: Apple Silicon e Intel.                       |
 | Linux (x64)         | `ymd_<versión>_amd64.AppImage` / `.deb` |                                                         |
 
-El instalador no incluye yt-dlp ni FFmpeg. ymd los descarga desde sus fuentes oficiales la primera vez que lo abres (ver [Primer uso](/ymd/guia/primer-uso/)).
+El instalador no incluye yt-dlp ni FFmpeg. ymd los descarga desde sus fuentes oficiales la primera vez que lo abres (ver [Primer uso](/guia/primer-uso/)).
 
 ## Windows
 
@@ -23,7 +23,7 @@ El instalador no incluye yt-dlp ni FFmpeg. ymd los descarga desde sus fuentes of
 
 El instalador no tiene firma de código (Authenticode), así que Windows SmartScreen puede mostrar «Windows protegió su PC» la primera vez. Selecciona **Más información** y luego **Ejecutar de todas formas**.
 
-Las actualizaciones posteriores de ymd sí van firmadas para el actualizador integrado (ver [Actualizaciones](/ymd/guia/actualizaciones/)); SmartScreen solo interviene en la instalación manual.
+Las actualizaciones posteriores de ymd sí van firmadas para el actualizador integrado (ver [Actualizaciones](/guia/actualizaciones/)); SmartScreen solo interviene en la instalación manual.
 
 ## macOS
 
@@ -43,4 +43,4 @@ En macOS no hay una compilación de FFmpeg que ymd pueda descargar. La pantalla 
 - **macOS:** arrastra ymd desde **Aplicaciones** a la papelera.
 - **Linux:** borra el AppImage o desinstala el paquete.
 
-Las herramientas descargadas se guardan en la [carpeta de herramientas](/ymd/dependencias/#carpeta-de-herramientas), fuera de la instalación de ymd. Puedes borrarlas manualmente si ya no las necesitas.
+Las herramientas descargadas se guardan en la [carpeta de herramientas](/dependencias/#carpeta-de-herramientas), fuera de la instalación de ymd. Puedes borrarlas manualmente si ya no las necesitas.

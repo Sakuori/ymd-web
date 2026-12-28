@@ -11,11 +11,11 @@ Some videos only download while you're signed in:
 
 yt-dlp has no access to your session by default. ymd can give it one in several ways, all optional and set up in **Settings → Accounts**:
 
-| Option                                              | What for                                                                                        |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| [ymd Cookies extension](/ymd/en/cookies/extension/) | Brave, Chrome, Edge and other Chromium browsers. Sends the cookies to ymd whenever they change. |
-| [Firefox cookies](/ymd/en/cookies/navegador/)       | ymd reads Firefox's cookies directly (and Safari's on macOS).                                   |
-| [Site accounts](/ymd/en/cookies/cuentas/)           | Username and password for sites that accept them in yt-dlp, stored in the system keychain.      |
+| Option                                          | What for                                                                                        |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [ymd Cookies extension](/en/cookies/extension/) | Brave, Chrome, Edge and other Chromium browsers. Sends the cookies to ymd whenever they change. |
+| [Firefox cookies](/en/cookies/navegador/)       | ymd reads Firefox's cookies directly (and Safari's on macOS).                                   |
+| [Site accounts](/en/cookies/cuentas/)           | Username and password for sites that accept them in yt-dlp, stored in the system keychain.      |
 
 ## Cookie source
 

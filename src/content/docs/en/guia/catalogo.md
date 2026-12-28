@@ -3,9 +3,9 @@ title: Catalog
 description: The history of everything ymd has archived.
 ---
 
-The **Catalog** screen keeps everything ymd has archived, with its date, title, preset, size and location. Unlike the [Ledger](/ymd/en/guia/descargar/#the-ledger), which shows the current session, the catalog persists across sessions.
+The **Catalog** screen keeps everything ymd has archived, with its date, title, preset, size and location. Unlike the [Ledger](/en/guia/descargar/#the-ledger), which shows the current session, the catalog persists across sessions.
 
-Each file has its entry. Files from the same playlist share the **No.**: search for it to see them together. If you download something again to the same file, its entry is replaced. When you paste a link that is already here, [Receive tells you](/ymd/en/guia/descargar/#what-you-already-have).
+Each file has its entry. Files from the same playlist share the **No.**: search for it to see them together. If you download something again to the same file, its entry is replaced. When you paste a link that is already here, [Receive tells you](/en/guia/descargar/#what-you-already-have).
 
 :::note
 Up to version 0.11.0, a playlist left only the entry of its last file. The others can't be recovered.
@@ -19,8 +19,8 @@ Up to version 0.11.0, a playlist left only the entry of its last file. The other
 
 Each entry has **Open file** and **Show in folder** in sight. The **⋯** menu (**More actions**) has the rest:
 
-- [**Transcribe**](/ymd/en/guia/transcribir/): saves the captions and the text of what is said. **Open text** appears afterwards.
-- [**Separate voice**](/ymd/en/guia/separar/): saves the instrumental, the voice or a karaoke video. It appears with the **Separator** add-on installed.
+- [**Transcribe**](/en/guia/transcribir/): saves the captions and the text of what is said. **Open text** appears afterwards.
+- [**Separate voice**](/en/guia/separar/): saves the instrumental, the voice or a karaoke video. It appears with the **Separator** add-on installed.
 - **Download again**, with the same link. For a playlist, only that video.
 - **Delete from catalog**: removes the entry, not the file.
 

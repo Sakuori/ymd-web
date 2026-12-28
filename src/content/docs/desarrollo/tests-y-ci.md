@@ -5,16 +5,16 @@ description: Qué tests hay, dónde viven y qué ejecuta cada workflow.
 
 ## Dónde viven los tests
 
-| Capa               | Dónde                                               | Herramienta                                                                         |
-| ------------------ | --------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Rust, unitarios    | junto al código (`mod tests` o `<módulo>/tests.rs`) | `cargo test`, `insta` para snapshots de argv                                        |
-| Rust, integración  | `src-tauri/tests/*.rs`                              | yt-dlp falso, `httpmock`, `tempfile`                                                |
-| Rust, smoke real   | tests `#[ignore]` llamados `smoke_*`                | solo en `nightly-smoke.yml`                                                         |
-| Frontend           | `src/**/__tests__/*.test.ts(x)` o junto al módulo   | Vitest + Testing Library + backend simulado                                         |
-| Invariantes        | `src/i18n`, `src/theme`                             | Vitest: claves es/en idénticas, contraste AA, tokens                                |
-| E2E de la interfaz | `e2e/*.spec.ts`                                     | Playwright + backend simulado                                                       |
-| Extensión          | `extension/src/**/__tests__`, `extension/e2e`       | Vitest con un `chrome.*` falso; Playwright con Chromium real y un host nativo falso |
-| Documentación      | `website/`                                          | `pnpm docs:build` con validación de enlaces internos                                |
+| Capa               | Dónde                                                     | Herramienta                                                                                              |
+| ------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Rust, unitarios    | junto al código (`mod tests` o `<módulo>/tests.rs`)       | `cargo test`, `insta` para snapshots de argv                                                             |
+| Rust, integración  | `src-tauri/tests/*.rs`                                    | yt-dlp falso, `httpmock`, `tempfile`                                                                     |
+| Rust, smoke real   | tests `#[ignore]` llamados `smoke_*`                      | solo en `nightly-smoke.yml`                                                                              |
+| Frontend           | `src/**/__tests__/*.test.ts(x)` o junto al módulo         | Vitest + Testing Library + backend simulado                                                              |
+| Invariantes        | `src/i18n`, `src/theme`                                   | Vitest: claves es/en idénticas, contraste AA, tokens                                                     |
+| E2E de la interfaz | `e2e/*.spec.ts`                                           | Playwright + backend simulado                                                                            |
+| Extensión          | `extension/src/**/__tests__`, `extension/e2e`             | Vitest con un `chrome.*` falso; Playwright con Chromium real y un host nativo falso                      |
+| Este sitio         | repositorio [`ymd-web`](https://github.com/Veynd/ymd-web) | Enlaces internos y Playwright sobre el sitio compilado: seguridad, accesibilidad, peso y la demostración |
 
 ## El yt-dlp falso
 
@@ -38,7 +38,6 @@ Copiado con el nombre `ffprobe`, `ffmpeg`, `ymd-transcribe`, `ymd-translate` o `
 | `frontend`  | `src/**`, `e2e/**`, `public/**`, configuración de Vite, TypeScript y Oxlint | `frontend` (lint, tipos, unitarios con cobertura, build, e2e) |
 | `extension` | `extension/**`, `src/styles/**`                                             | `extension` (lint, unitarios, build, zip, e2e)                |
 | `deps`      | `package.json`, `pnpm-lock.yaml`, `Cargo.toml`, `Cargo.lock`                | `audit` (pnpm audit y cargo audit)                            |
-| `website`   | `website/**`, `CHANGELOG.md`, `docs/assets/**`                              | `docs` (compila el sitio y valida enlaces)                    |
 
 - Un cambio en `ci.yml` activa todos los filtros.
 - `format` (oxfmt) corre siempre, porque cubre también la documentación.
@@ -60,8 +59,7 @@ Una caché guardada desde un tag solo la puede leer ese tag, así que `release.y
 
 | Workflow                 | Cuándo                                                                  | Qué hace                                                                                                                     |
 | ------------------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `release.yml`            | tags `v*`                                                               | Instaladores firmados y release en borrador (ver [Releases](/ymd/desarrollo/releases/))                                      |
-| `docs.yml`               | push a `main` que toca `website/**`, `CHANGELOG.md` o `docs/assets/**`  | Publica este sitio en GitHub Pages                                                                                           |
+| `release.yml`            | tags `v*`                                                               | Instaladores firmados y release en borrador (ver [Releases](/desarrollo/releases/))                                          |
 | `nightly-smoke.yml`      | cada día                                                                | Descarga real con el yt-dlp nightly; abre un issue si falla (si YouTube pide confirmar que no es un bot, solo deja un aviso) |
 | `supported-sites.yml`    | cada semana                                                             | Actualiza la lista de sitios compatibles y abre un PR si cambió                                                              |
 | `warm-release-cache.yml` | push a `main` que toca `Cargo.lock` o `Cargo.toml`, cada semana, a mano | Compila los binarios de release sin instaladores y guarda la caché que lee `release.yml`                                     |

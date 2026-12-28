@@ -16,7 +16,7 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 
 - **Síntoma:** con Chrome, Brave o Edge en Windows, yt-dlp falla al descifrar las cookies («Failed to decrypt with DPAPI»).
 - **Causa:** el cifrado app-bound de Chromium solo deja descifrar las cookies al propio navegador.
-- **Solución:** la extensión ymd Cookies lee las cookies desde dentro del navegador y se las pasa a ymd por Native Messaging, sin red. Ver [Protocolo del puente de cookies](/ymd/desarrollo/puente-de-cookies/).
+- **Solución:** la extensión ymd Cookies lee las cookies desde dentro del navegador y se las pasa a ymd por Native Messaging, sin red. Ver [Protocolo del puente de cookies](/desarrollo/puente-de-cookies/).
 - **Dónde está:** `src-tauri/src/auth/native_host.rs`, `extension/src/lib/sync.ts`.
 
 ## yt-dlp sobrescribía las cookies recién sincronizadas

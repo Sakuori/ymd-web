@@ -7,8 +7,8 @@ tableOfContents: false
 Contract between the extension (`extension/`) and ymd's native host (`src-tauri/src/auth/native_host.rs`).
 
 <figure class="archify-figure">
-  <iframe data-archify="/ymd/diagramas/en/cookie-bridge.html" title="Cookie bridge sequence diagram" loading="lazy"></iframe>
-  <figcaption>One full send, from a cookie change to yt-dlp using it. <a href="/ymd/diagramas/en/cookie-bridge.html" target="_blank" rel="noopener">Open the interactive diagram, with the sources of each step</a></figcaption>
+  <iframe data-archify="/diagramas/en/cookie-bridge.html" title="Cookie bridge sequence diagram" loading="lazy"></iframe>
+  <figcaption>One full send, from a cookie change to yt-dlp using it. <a href="/diagramas/en/cookie-bridge.html" target="_blank" rel="noopener">Open the interactive diagram, with the sources of each step</a></figcaption>
 </figure>
 
 ## Identity

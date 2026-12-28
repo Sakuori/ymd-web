@@ -13,4 +13,4 @@ description: Privacy policy of the “ymd Cookies” extension.
 - **Analytics and tracking:** none.
 - **Contact:** open an issue in the [ymd repository](https://github.com/Veynd/ymd/issues) or a private report on GitHub ([Security → Report a vulnerability](https://github.com/Veynd/ymd/security)).
 
-More technical detail in [Cookie bridge protocol](/ymd/en/desarrollo/puente-de-cookies/).
+More technical detail in [Cookie bridge protocol](/en/desarrollo/puente-de-cookies/).

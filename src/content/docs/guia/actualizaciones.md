@@ -30,4 +30,4 @@ Los sitios cambian a menudo y yt-dlp publica correcciones con frecuencia, así q
 
 **Actualizar yt-dlp automáticamente** revisa al abrir ymd y actualiza cuando no hay descargas en curso. yt-dlp no se puede actualizar mientras haya descargas en curso o en cola.
 
-También puedes actualizar manualmente desde [Dependencias](/ymd/dependencias/) con **Buscar actualizaciones**. Si la copia de yt-dlp del sistema está desactualizada, ymd ofrece instalar la suya, que tendrá prioridad; el archivo del sistema no se toca.
+También puedes actualizar manualmente desde [Dependencias](/dependencias/) con **Buscar actualizaciones**. Si la copia de yt-dlp del sistema está desactualizada, ymd ofrece instalar la suya, que tendrá prioridad; el archivo del sistema no se toca.

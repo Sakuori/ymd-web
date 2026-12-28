@@ -42,8 +42,6 @@ In the console, `window.__YMD_MOCK__` gives access to the backend, for example `
 | `pnpm test:rust`     | `cargo test --features test-support`             |
 | `pnpm lint:rust`     | `cargo fmt --check` + `cargo clippy -D warnings` |
 | `pnpm ext:test`      | ymd Cookies extension tests                      |
-| `pnpm docs:dev`      | This documentation site, in development mode     |
-| `pnpm docs:build`    | Builds the site and validates its internal links |
 
 Full local check: `pnpm check && pnpm test:rust && pnpm lint:rust`.
 
@@ -55,17 +53,18 @@ Development and test builds carry little debug information, so that they link so
 
 A PR is merged when it meets these requirements:
 
-- **Tests and CI:** the change includes tests for new or modified behavior, and every CI job passes (see [Tests and CI](/ymd/en/desarrollo/tests-y-ci/)). A failing test is fixed or reported, never disabled.
-- **IPC contract:** commands and events stay in sync across `model.rs`, the Rust command, `src/ipc/types.ts`, `commands.ts` or `events.ts`, the mock backend and their tests (see [Architecture](/ymd/en/desarrollo/arquitectura/#ipc-contract)).
+- **Tests and CI:** the change includes tests for new or modified behavior, and every CI job passes (see [Tests and CI](/en/desarrollo/tests-y-ci/)). A failing test is fixed or reported, never disabled.
+- **IPC contract:** commands and events stay in sync across `model.rs`, the Rust command, `src/ipc/types.ts`, `commands.ts` or `events.ts`, the mock backend and their tests (see [Architecture](/en/desarrollo/arquitectura/#ipc-contract)).
 - **i18n:** Spanish and English with identical keys; components contain no hard-coded strings.
 - **Design:** components use tokens only (theme CSS variables), and visual changes are checked in light and dark themes. Respect `prefers-reduced-motion` and visible focus.
 - **Security:** yt-dlp and the other tools run with an argv list, never through a shell. No secret is stored on disk in plain text. Account passwords go from the keychain to yt-dlp through `--netrc-cmd`, never in arguments; a video password and a 2FA code are only passed to that one run and are never stored. Downloaded binaries and authentication material are never committed.
-- **Documentation:** user-visible changes are reflected in the Spanish and English pages, using the app's real UI labels (`src/i18n/*.json`).
+- **Documentation:** user-visible changes come with another PR in `ymd-web`, with the Spanish and English pages and the app's real UI labels (`src/i18n/*.json`).
 
 ## Documentation
 
-This site lives in `website/` (Astro Starlight) and is published to GitHub Pages on every merge to `main`. Spanish pages are at the root and English pages under `en/`, with the same file names.
+This site has its own repository, [`ymd-web`](https://github.com/Veynd/ymd-web) (Astro Starlight). Spanish pages are at the root and English pages under `en/`, with the same file names.
 
-- The Changelog page renders the root `CHANGELOG.md`; it isn't copied.
-- The [cookie bridge](/ymd/en/desarrollo/puente-de-cookies/) contract changes together with the extension and `native_host.rs`, in the same PR. An extension test reads the `key` block and the "Extension ID" line from both pages: keep their format.
-- `docs/assets/` holds only the README images.
+- A user-visible change in ymd takes one PR in each repository, linked to each other. The `ymd-web` one is merged when the version is published, so the site never gets ahead of what can be downloaded.
+- The site takes the colors, the brand, the texts and sizes of the add-ons, `CHANGELOG.md` and the demo from the latest published version: none of it is copied by hand.
+- The [cookie bridge](/en/desarrollo/puente-de-cookies/) contract changes together with the extension and `native_host.rs`. A test in `ymd-web` reads the `key` block and the "Extension ID" line from both pages and compares them with the extension: keep their format.
+- In `ymd`, `docs/assets/` holds only the README images.

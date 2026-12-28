@@ -9,7 +9,7 @@ description: Subtítulos y texto de lo que ya descargaste, también en otro idio
 
 ## Cómo se hace
 
-1. En el [**Catálogo**](/ymd/guia/catalogo/), abre el menú **⋯** (**Más acciones**) de la fila y elige **Transcribir**. No sale si el archivo se movió o se borró.
+1. En el [**Catálogo**](/guia/catalogo/), abre el menú **⋯** (**Más acciones**) de la fila y elige **Transcribir**. No sale si el archivo se movió o se borró.
 2. Deja **Idioma hablado** en **Detectar** y pulsa **Transcribir**.
 
 La fila muestra cómo va, con el porcentaje cuando el texto se hace en tu equipo, y la **X** lo cancela. Si pides varios, se hacen uno por uno, sin ocupar el turno de una descarga. Al terminar, ymd avisa y el menú de la fila gana **Abrir texto**.
@@ -40,7 +40,7 @@ Elige el **Idioma hablado** cuando el video esté doblado a varios idiomas o cua
 Los subtítulos del sitio no sirven en estos casos:
 
 - No los hay en el idioma hablado. Es lo normal fuera de YouTube y en la música.
-- El archivo es un [tramo](/ymd/guia/descargar/#descargar-solo-un-tramo).
+- El archivo es un [tramo](/guia/descargar/#descargar-solo-un-tramo).
 - El archivo no dura lo mismo que el video del sitio, con un margen de un segundo. Pasa si quitaste segmentos con SponsorBlock: los subtítulos quedarían desfasados.
 
 Entonces, el texto se hace en tu equipo. También puedes pedirlo así desde el principio: desmarca **Usar los subtítulos del sitio si los hay**.

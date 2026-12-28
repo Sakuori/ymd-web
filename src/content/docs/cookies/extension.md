@@ -5,7 +5,7 @@ description: La extensión para navegadores Chromium que entrega tus cookies a y
 
 **ymd Cookies** es una extensión (Manifest V3) para navegadores Chromium: Brave, Chrome, Edge, Opera, Vivaldi y otros. Entrega a ymd, en el mismo equipo, las cookies de los sitios que elijas, cada vez que cambian. Funciona con el navegador abierto y sin exportar archivos.
 
-Es la forma de usar las cookies de un navegador Chromium: ymd no las lee directamente (ver [Navegadores Chromium](/ymd/cookies/navegador/#navegadores-chromium)). Elige **Extensión** como **Origen de las cookies** y la tarjeta muestra los pasos.
+Es la forma de usar las cookies de un navegador Chromium: ymd no las lee directamente (ver [Navegadores Chromium](/cookies/navegador/#navegadores-chromium)). Elige **Extensión** como **Origen de las cookies** y la tarjeta muestra los pasos.
 
 ## Instalar
 
@@ -48,7 +48,7 @@ La extensión de la tienda se actualiza sola. La de la carpeta no: cuando ymd se
 | Vivaldi                        | `vivaldi://extensions` |
 | Yandex                         | `browser://extensions` |
 
-ymd registra el puente para los navegadores Chromium más comunes. Si tu navegador no detecta la extensión, puedes usar como alternativa las [cookies de Firefox](/ymd/cookies/navegador/).
+ymd registra el puente para los navegadores Chromium más comunes. Si tu navegador no detecta la extensión, puedes usar como alternativa las [cookies de Firefox](/cookies/navegador/).
 
 ### Estados de la tarjeta
 
@@ -95,13 +95,13 @@ El icono de la extensión muestra **!** en ámbar cuando tu sesión de YouTube e
 - **Si un envío falla:** la extensión no reenvía las cookies con cada cambio. Vuelve a intentarlo con la sincronización de cada 30 min; si ymd rechazó el envío o no respondió, espera cada vez más entre intentos (30 min, 1 h, 2 h… hasta 6 h). **Enviar ahora** lo intenta en el momento. Un envío sin respuesta de ymd en 30 s cuenta como fallido. Con más de 10.000 cookies, el máximo que acepta ymd, no se envía nada.
 - **Qué hace ymd:** escribe `cookies.txt` (formato Netscape) en su carpeta de datos, cifrado con una clave del llavero del sistema y con permisos solo para tu usuario, y lo usa con yt-dlp.
 
-El protocolo completo está en [Protocolo del puente de cookies](/ymd/desarrollo/puente-de-cookies/).
+El protocolo completo está en [Protocolo del puente de cookies](/desarrollo/puente-de-cookies/).
 
 ## Privacidad
 
 - La extensión guarda la lista de sitios, el estado (última sincronización, número de cookies, dominios y el último error), el hash y, tras un fallo, el hash del intento fallido con su código de error. Nunca guarda el valor de una cookie.
 - Las cookies se envían solo a ymd en este equipo. No se envían por red ni al desarrollador.
-- Ninguna otra extensión ni página web puede comunicarse con «ymd Cookies», y ymd nunca devuelve cookies a nadie. Detalles en [Seguridad](/ymd/desarrollo/puente-de-cookies/#seguridad).
+- Ninguna otra extensión ni página web puede comunicarse con «ymd Cookies», y ymd nunca devuelve cookies a nadie. Detalles en [Seguridad](/desarrollo/puente-de-cookies/#seguridad).
 - Para dejar de compartir: quita el sitio de la lista o desinstala la extensión. **Borrar copia**, en **Ajustes → Cuentas**, borra el `cookies.txt` de ymd.
 
 ## Solución de problemas

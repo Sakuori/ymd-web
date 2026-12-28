@@ -11,11 +11,11 @@ Algunos videos solo se descargan con una sesión iniciada:
 
 yt-dlp no tiene acceso a tu sesión de forma predeterminada. ymd se la puede dar de varias formas, todas opcionales y configuradas en **Ajustes → Cuentas**:
 
-| Opción                                           | Para qué                                                                                         |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| [Extensión ymd Cookies](/ymd/cookies/extension/) | Brave, Chrome, Edge y otros navegadores Chromium. Envía las cookies a ymd cuando cambian.        |
-| [Cookies de Firefox](/ymd/cookies/navegador/)    | ymd lee las cookies de Firefox directamente (y de Safari en macOS).                              |
-| [Cuentas por sitio](/ymd/cookies/cuentas/)       | Usuario y contraseña para sitios que los admiten en yt-dlp, guardados en el llavero del sistema. |
+| Opción                                       | Para qué                                                                                         |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [Extensión ymd Cookies](/cookies/extension/) | Brave, Chrome, Edge y otros navegadores Chromium. Envía las cookies a ymd cuando cambian.        |
+| [Cookies de Firefox](/cookies/navegador/)    | ymd lee las cookies de Firefox directamente (y de Safari en macOS).                              |
+| [Cuentas por sitio](/cookies/cuentas/)       | Usuario y contraseña para sitios que los admiten en yt-dlp, guardados en el llavero del sistema. |
 
 ## Origen de las cookies
 

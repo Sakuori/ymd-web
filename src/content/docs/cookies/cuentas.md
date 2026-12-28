@@ -13,13 +13,13 @@ Algunos sitios, como Vimeo, aceptan usuario y contraseña en yt-dlp. ymd los gua
 
 Si el sitio no aparece, **Otro (avanzado)** permite escribir manualmente la **Clave del sitio**: la clave netrc de yt-dlp, por ejemplo `vimeo`. Solo admite minúsculas, números, punto, guion y guion bajo, sin empezar por guion ni guion bajo.
 
-YouTube no acepta usuario y contraseña. Para YouTube usa las [cookies](/ymd/cookies/por-que/).
+YouTube no acepta usuario y contraseña. Para YouTube usa las [cookies](/cookies/por-que/).
 
 ## Cómo se guardan
 
 - La contraseña va al llavero del sistema: Administrador de credenciales en Windows, Llavero en macOS y Secret Service en Linux. ymd nunca la vuelve a mostrar.
 - ymd solo guarda en disco un índice de sitio y usuario, sin contraseñas, para listar las cuentas.
-- Al descargar, ymd entrega la cuenta a yt-dlp directamente desde el llavero: la contraseña no pasa por el disco ni por los argumentos de ningún proceso. Detalles técnicos en [Arquitectura](/ymd/desarrollo/arquitectura/).
+- Al descargar, ymd entrega la cuenta a yt-dlp directamente desde el llavero: la contraseña no pasa por el disco ni por los argumentos de ningún proceso. Detalles técnicos en [Arquitectura](/desarrollo/arquitectura/).
 
 ## Sitios compatibles
 

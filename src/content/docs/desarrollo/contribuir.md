@@ -42,8 +42,6 @@ En la consola, `window.__YMD_MOCK__` da acceso al backend, por ejemplo `__YMD_MO
 | `pnpm test:rust`     | `cargo test --features test-support`             |
 | `pnpm lint:rust`     | `cargo fmt --check` + `cargo clippy -D warnings` |
 | `pnpm ext:test`      | Tests de la extensión ymd Cookies                |
-| `pnpm docs:dev`      | Este sitio de documentación, en modo desarrollo  |
-| `pnpm docs:build`    | Compila el sitio y valida sus enlaces internos   |
 
 Comprobación local completa: `pnpm check && pnpm test:rust && pnpm lint:rust`.
 
@@ -55,17 +53,18 @@ Las compilaciones de desarrollo y de tests llevan poca información de depuraci�
 
 Un PR se fusiona cuando cumple estos requisitos:
 
-- **Tests y CI:** el cambio incluye tests para el comportamiento nuevo o modificado, y todos los jobs de CI pasan (ver [Tests y CI](/ymd/desarrollo/tests-y-ci/)). Un test que falla se arregla o se reporta; no se desactiva.
-- **Contrato IPC:** los comandos y eventos se mantienen sincronizados entre `model.rs`, el comando Rust, `src/ipc/types.ts`, `commands.ts` o `events.ts`, el backend simulado y sus tests (ver [Arquitectura](/ymd/desarrollo/arquitectura/#contrato-ipc)).
+- **Tests y CI:** el cambio incluye tests para el comportamiento nuevo o modificado, y todos los jobs de CI pasan (ver [Tests y CI](/desarrollo/tests-y-ci/)). Un test que falla se arregla o se reporta; no se desactiva.
+- **Contrato IPC:** los comandos y eventos se mantienen sincronizados entre `model.rs`, el comando Rust, `src/ipc/types.ts`, `commands.ts` o `events.ts`, el backend simulado y sus tests (ver [Arquitectura](/desarrollo/arquitectura/#contrato-ipc)).
 - **i18n:** español e inglés con claves idénticas; los componentes no contienen textos fijos.
 - **Diseño:** los componentes solo usan tokens (variables CSS del tema), y los cambios visuales se revisan en tema claro y oscuro. Respeta `prefers-reduced-motion` y el foco visible.
 - **Seguridad:** yt-dlp y las demás herramientas se ejecutan con una lista argv, nunca con una shell. Ningún secreto se guarda en disco en texto plano. Las contraseñas de cuentas van del llavero a yt-dlp con `--netrc-cmd`, nunca por argumentos; la contraseña de un video y el código 2FA solo se pasan a esa ejecución y no se guardan. No se suben al repositorio binarios descargados ni material de autenticación.
-- **Documentación:** los cambios visibles para el usuario se reflejan en las páginas en español y en inglés, con los textos reales de la interfaz (`src/i18n/*.json`).
+- **Documentación:** los cambios visibles para el usuario llevan otro PR en `ymd-web`, con las páginas en español y en inglés y los textos reales de la interfaz (`src/i18n/*.json`).
 
 ## Documentación
 
-Este sitio está en `website/` (Astro Starlight) y se publica en GitHub Pages con cada fusión en `main`. Las páginas en español están en la raíz y las inglesas en `en/`, con los mismos nombres de archivo.
+Este sitio tiene su propio repositorio, [`ymd-web`](https://github.com/Veynd/ymd-web) (Astro Starlight). Las páginas en español están en la raíz y las inglesas en `en/`, con los mismos nombres de archivo.
 
-- La página Changelog muestra el `CHANGELOG.md` de la raíz; no se copia.
-- El contrato del [puente de cookies](/ymd/desarrollo/puente-de-cookies/) cambia junto con la extensión y `native_host.rs`, en el mismo PR. Un test de la extensión lee de sus dos páginas el bloque de la `key` y la línea «ID de la extensión»: no cambies su formato.
-- `docs/assets/` guarda solo las imágenes del README.
+- Un cambio visible en ymd lleva un PR en cada repositorio, enlazados. El de `ymd-web` se fusiona al publicar la versión, para que la web no se adelante a lo que se puede descargar.
+- El sitio toma de la última versión publicada los colores, la marca, los textos y tamaños de los add-ons, el `CHANGELOG.md` y la demostración: nada de eso se copia a mano.
+- El contrato del [puente de cookies](/desarrollo/puente-de-cookies/) cambia junto con la extensión y `native_host.rs`. Un test de `ymd-web` lee de sus dos páginas el bloque de la `key` y la línea «ID de la extensión», y los compara con la extensión: no cambies su formato.
+- En `ymd`, `docs/assets/` guarda solo las imágenes del README.

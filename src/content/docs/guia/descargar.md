@@ -18,7 +18,7 @@ Para videos protegidos, **Opciones de esta descarga** acepta una **Contraseña d
 
 ### Lo que ya tienes
 
-Si el video ya está en el [Catálogo](/ymd/guia/catalogo/) y su archivo sigue en su sitio, la ficha lo avisa con **Ya está en tu Catálogo**: número, preajuste y fecha, con **Abrir archivo** y **Mostrar en la carpeta**. Es solo un aviso y **Descargar** sigue disponible. Si escribes el enlace y pulsas <kbd>Enter</kbd>, ymd se detiene en la ficha para que lo veas; otro <kbd>Enter</kbd> lo descarga.
+Si el video ya está en el [Catálogo](/guia/catalogo/) y su archivo sigue en su sitio, la ficha lo avisa con **Ya está en tu Catálogo**: número, preajuste y fecha, con **Abrir archivo** y **Mostrar en la carpeta**. Es solo un aviso y **Descargar** sigue disponible. Si escribes el enlace y pulsas <kbd>Enter</kbd>, ymd se detiene en la ficha para que lo veas; otro <kbd>Enter</kbd> lo descarga.
 
 Video y audio se cuentan por separado: tener el MP3 no es tener el video. Un [tramo](#descargar-solo-un-tramo) tampoco cuenta como el video completo.
 
@@ -107,7 +107,7 @@ Varias descargas avanzan a la vez. El número se cambia en **Ajustes → Descarg
 - **Usar aria2c**: descarga cada archivo por varias conexiones (requiere instalar aria2c en Dependencias).
 - **Avisar cuando termine una descarga**: ver [Avisos](#avisos).
 
-El **Límite de velocidad**, el proxy y las demás opciones de conexión están en [**Ajustes → Red**](/ymd/guia/red/).
+El **Límite de velocidad**, el proxy y las demás opciones de conexión están en [**Ajustes → Red**](/guia/red/).
 
 ### Programar el inicio
 
@@ -172,16 +172,16 @@ Cada descarga tiene sus acciones: **Pausar**, **Reanudar**, **Cancelar**, **Rein
 
 Cada descarga muestra su estado con un icono y una palabra:
 
-| Estado      | Significado                                                                                                         |
-| ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| En cola     | Espera su turno.                                                                                                    |
-| Descargando | yt-dlp está bajando el archivo.                                                                                     |
-| Uniendo     | ffmpeg une las pistas de video y audio.                                                                             |
-| Procesando  | Post-proceso: miniatura, metadatos, subtítulos, SponsorBlock o conversión.                                          |
-| En pausa    | Detenida por ti. Conserva lo que ya bajó y sigue al pulsar **Reanudar**.                                            |
-| Archivado   | Terminado. El archivo queda anotado en el [Catálogo](/ymd/guia/catalogo/).                                          |
-| Fallido     | La descarga no se completó. El mensaje explica qué hacer; ver [Solución de problemas](/ymd/solucion-de-problemas/). |
-| Anulado     | Cancelado por ti.                                                                                                   |
+| Estado      | Significado                                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------------------------------- |
+| En cola     | Espera su turno.                                                                                                |
+| Descargando | yt-dlp está bajando el archivo.                                                                                 |
+| Uniendo     | ffmpeg une las pistas de video y audio.                                                                         |
+| Procesando  | Post-proceso: miniatura, metadatos, subtítulos, SponsorBlock o conversión.                                      |
+| En pausa    | Detenida por ti. Conserva lo que ya bajó y sigue al pulsar **Reanudar**.                                        |
+| Archivado   | Terminado. El archivo queda anotado en el [Catálogo](/guia/catalogo/).                                          |
+| Fallido     | La descarga no se completó. El mensaje explica qué hacer; ver [Solución de problemas](/solucion-de-problemas/). |
+| Anulado     | Cancelado por ti.                                                                                               |
 
 Una descarga fallida muestra el motivo y un botón con el arreglo directo. **Mostrar el detalle del error** despliega la última línea de yt-dlp, útil para reportar un problema.
 

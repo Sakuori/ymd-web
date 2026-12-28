@@ -5,7 +5,7 @@ description: The Chromium-browser extension that hands your cookies to ymd witho
 
 **ymd Cookies** is a Manifest V3 extension for Chromium browsers: Brave, Chrome, Edge, Opera, Vivaldi and others. It hands ymd, on the same computer, the cookies of the sites you choose, whenever they change. It works with the browser open and without exporting files.
 
-It's how ymd uses a Chromium browser's cookies: ymd doesn't read them directly (see [Chromium browsers](/ymd/en/cookies/navegador/#chromium-browsers)). Choose **Extension** as the **Cookie source** and the card shows the steps.
+It's how ymd uses a Chromium browser's cookies: ymd doesn't read them directly (see [Chromium browsers](/en/cookies/navegador/#chromium-browsers)). Choose **Extension** as the **Cookie source** and the card shows the steps.
 
 ## Install
 
@@ -48,7 +48,7 @@ The store extension updates itself. The folder one doesn't: when ymd updates, th
 | Vivaldi                        | `vivaldi://extensions` |
 | Yandex                         | `browser://extensions` |
 
-ymd registers the bridge for the most common Chromium browsers. If your browser doesn't detect the extension, you can use [Firefox cookies](/ymd/en/cookies/navegador/) as an alternative.
+ymd registers the bridge for the most common Chromium browsers. If your browser doesn't detect the extension, you can use [Firefox cookies](/en/cookies/navegador/) as an alternative.
 
 ### Card states
 
@@ -95,13 +95,13 @@ The extension icon shows an amber **!** when you're signed out of YouTube, and a
 - **If a send fails:** the extension doesn't resend the cookies on every change. It tries again with the 30-min sync; if ymd rejected the send or didn't answer, it waits longer each time (30 min, 1 h, 2 h… up to 6 h). **Send now** tries right away. A send that gets no answer from ymd within 30 s counts as failed. With more than 10,000 cookies, the most ymd accepts, nothing is sent.
 - **What ymd does:** writes `cookies.txt` (Netscape format) in its data folder, encrypted with a key from the system keychain and readable only by your user, and uses it with yt-dlp.
 
-The full protocol is in [Cookie bridge protocol](/ymd/en/desarrollo/puente-de-cookies/).
+The full protocol is in [Cookie bridge protocol](/en/desarrollo/puente-de-cookies/).
 
 ## Privacy
 
 - The extension stores the site list, the status (last sync, cookie count, domains and the last error), the hash and, after a failure, the hash of the failed attempt with its error code. It never stores a cookie value.
 - Cookies are sent only to ymd on this computer. They're never sent over the network or to the developer.
-- No other extension or web page can communicate with “ymd Cookies”, and ymd never hands cookies back to anyone. Details in [Security](/ymd/en/desarrollo/puente-de-cookies/#security).
+- No other extension or web page can communicate with “ymd Cookies”, and ymd never hands cookies back to anyone. Details in [Security](/en/desarrollo/puente-de-cookies/#security).
 - To stop sharing: remove the site from the list or uninstall the extension. **Delete copy**, in **Settings → Accounts**, deletes ymd's `cookies.txt`.
 
 ## Troubleshooting

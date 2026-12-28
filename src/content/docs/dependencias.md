@@ -3,7 +3,7 @@ title: Dependencias
 description: Las herramientas que ymd instala, dónde se guardan y cómo se verifican.
 ---
 
-ymd instala las herramientas que necesita en tu carpeta de usuario, comprueba su suma SHA-256 cuando el autor la publica y las mantiene actualizadas. No instala nada a nivel de sistema. La pantalla **Dependencias** muestra cada herramienta con su nivel, estado (**Instalado**, **Del sistema**, **Falta**), versión y verificación. El [**Transcriptor**](/ymd/guia/transcribir/#en-tu-equipo-con-el-transcriptor), el [**Traductor**](/ymd/guia/transcribir/#en-otro-idioma-con-el-traductor) y el [**Separador**](/ymd/guia/separar/) están en su propia sección, **Add-ons**.
+ymd instala las herramientas que necesita en tu carpeta de usuario, comprueba su suma SHA-256 cuando el autor la publica y las mantiene actualizadas. No instala nada a nivel de sistema. La pantalla **Dependencias** muestra cada herramienta con su nivel, estado (**Instalado**, **Del sistema**, **Falta**), versión y verificación. El [**Transcriptor**](/guia/transcribir/#en-tu-equipo-con-el-transcriptor), el [**Traductor**](/guia/transcribir/#en-otro-idioma-con-el-traductor) y el [**Separador**](/guia/separar/) están en su propia sección, **Add-ons**.
 
 ## Herramientas
 
@@ -27,7 +27,7 @@ Acciones: **Instalar todo lo recomendado**, **Buscar actualizaciones**, y por he
 | macOS   | `~/Library/Application Support/com.ymd.app/bin`                 |
 | Linux   | `$XDG_DATA_HOME/com.ymd.app/bin` (normalmente `~/.local/share`) |
 
-Las herramientas se guardan aquí, fuera de la instalación de ymd; borrarlas no afecta tus descargas. La ubicación se cambia en **Ajustes → Avanzado → Carpeta de herramientas** (**Volver a la predeterminada** la restablece). Tiene que ser una carpeta de tu equipo: como ymd ejecuta los programas que hay en ella, una ubicación de red (`\\equipo\carpeta`) no se acepta y se usa la predeterminada; una unidad asignada (`Z:\`) sí sirve. **Abrir carpeta de datos** abre la carpeta donde ymd guarda su historial, su copia de cookies y sus [registros](/ymd/solucion-de-problemas/#registros-de-ymd).
+Las herramientas se guardan aquí, fuera de la instalación de ymd; borrarlas no afecta tus descargas. La ubicación se cambia en **Ajustes → Avanzado → Carpeta de herramientas** (**Volver a la predeterminada** la restablece). Tiene que ser una carpeta de tu equipo: como ymd ejecuta los programas que hay en ella, una ubicación de red (`\\equipo\carpeta`) no se acepta y se usa la predeterminada; una unidad asignada (`Z:\`) sí sirve. **Abrir carpeta de datos** abre la carpeta donde ymd guarda su historial, su copia de cookies y sus [registros](/solucion-de-problemas/#registros-de-ymd).
 
 ## Verificación
 

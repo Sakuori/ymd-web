@@ -9,7 +9,7 @@ description: Captions and text for what you already downloaded, also in another 
 
 ## How to do it
 
-1. In the [**Catalog**](/ymd/en/guia/catalogo/), open the **⋯** menu (**More actions**) of the row and choose **Transcribe**. It isn't there if the file was moved or deleted.
+1. In the [**Catalog**](/en/guia/catalogo/), open the **⋯** menu (**More actions**) of the row and choose **Transcribe**. It isn't there if the file was moved or deleted.
 2. Leave **Spoken language** on **Detect** and press **Transcribe**.
 
 The row shows its progress, with a percentage when the text is made on your computer, and the **X** cancels it. If you ask for several, they are done one by one, without taking up a download slot. When it finishes, ymd tells you and the menu of the row gains **Open text**.
@@ -40,7 +40,7 @@ Choose the **Spoken language** when the video is dubbed into several languages, 
 The site's captions can't be used in these cases:
 
 - There are none in the spoken language. That is usual outside YouTube, and with music.
-- The file is a [section](/ymd/en/guia/descargar/#download-only-a-section).
+- The file is a [section](/en/guia/descargar/#download-only-a-section).
 - The file isn't as long as the site's video, give or take a second. It happens if you removed segments with SponsorBlock: the captions would be out of step.
 
 The text is then made on your computer. You can also ask for that from the start: uncheck **Use the site’s captions if there are any**.

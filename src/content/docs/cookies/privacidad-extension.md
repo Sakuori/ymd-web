@@ -13,4 +13,4 @@ description: Política de privacidad de la extensión «ymd Cookies».
 - **Analítica y rastreo:** ninguno.
 - **Contacto:** abre un issue en el [repositorio de ymd](https://github.com/Veynd/ymd/issues) o un aviso privado en GitHub ([Security → Report a vulnerability](https://github.com/Veynd/ymd/security)).
 
-Más detalles técnicos en [Protocolo del puente de cookies](/ymd/desarrollo/puente-de-cookies/).
+Más detalles técnicos en [Protocolo del puente de cookies](/desarrollo/puente-de-cookies/).

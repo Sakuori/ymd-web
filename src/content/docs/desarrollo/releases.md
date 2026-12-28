@@ -5,11 +5,12 @@ description: Cómo se publica una versión de ymd y cómo se firman las actualiz
 
 ## Publicar una versión
 
-1. **Changelog:** añade la sección de la versión en [`CHANGELOG.md`](/ymd/changelog/). El cuerpo del release se genera a partir de esa sección (`scripts/release-notes.mjs`).
+1. **Changelog:** añade la sección de la versión en [`CHANGELOG.md`](/novedades/). El cuerpo del release se genera a partir de esa sección (`scripts/release-notes.mjs`).
 2. **Versión:** súbela en `package.json`, `src-tauri/Cargo.toml` y `src-tauri/tauri.conf.json`.
 3. **Tag:** crea el tag `vX.Y.Z` y haz push.
 4. **Borrador:** `release.yml` compila en Windows (NSIS), macOS (universal, `.dmg`) y Linux (`.AppImage` y `.deb`) y crea un release en borrador con los instaladores, sus `.sig`, `latest.json` y el zip de la extensión.
 5. **Publicar:** revisa el borrador y publícalo. Las copias instaladas solo ven releases publicados.
+6. **Web:** fusiona en `ymd-web` los PR de esa versión y lanza a mano su workflow `site.yml`, que publica este sitio con la versión nueva. Si se olvida, una revisión diaria lo hace.
 
 ## Actualizaciones firmadas
 
@@ -25,7 +26,7 @@ ymd y sus add-ons estaban en la cuenta `galexbh` y ahora están en `Veynd`. Hast
 
 En `galexbh` no puede volver a haber un repositorio ni un fork llamado `ymd`, `ymd-transcribe`, `ymd-translate` o `ymd-separate`: GitHub borraría la redirección para siempre, y esas copias se quedarían sin actualizaciones ni add-ons.
 
-GitHub no redirige los sitios de GitHub Pages. De eso se encarga [`galexbh.github.io`](https://github.com/galexbh/galexbh.github.io), con una página por cada una de las antiguas.
+Este sitio estuvo en `galexbh.github.io/ymd` y en `veynd.github.io/ymd`. GitHub no redirige los sitios de GitHub Pages: lo hacen [`galexbh.github.io`](https://github.com/galexbh/galexbh.github.io) y [`veynd.github.io`](https://github.com/Veynd/veynd.github.io), con una página por cada una de las antiguas.
 
 ## Firma de código
 
