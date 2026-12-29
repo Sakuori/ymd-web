@@ -203,7 +203,7 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 `no_lyrics`. El sitio no tiene subtítulos que sirvan, el texto que pegaste no tiene palabras, o no se oyó a nadie cantar.
 
-**Arreglo:** pulsa **Elegir otra letra** y usa **Pegar la letra**.
+**Arreglo:** pulsa **Elegir otra letra** y usa **Buscar la letra** o **Pegar la letra**.
 
 ### La letra es muy larga
 

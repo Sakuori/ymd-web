@@ -203,7 +203,7 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 `no_lyrics`. The site has no captions that can be used, the text you pasted has no words, or nobody was heard singing.
 
-**Fix:** press **Choose other lyrics** and use **Paste the lyrics**.
+**Fix:** press **Choose other lyrics** and use **Find the lyrics** or **Paste the lyrics**.
 
 ### The lyrics are too long
 
