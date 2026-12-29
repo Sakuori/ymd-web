@@ -46,14 +46,32 @@ You can put several links in one message: each one is a download. They all go th
 
 ### Asking for it in another format
 
-Below each file there are two buttons:
+Below each file there are buttons:
 
 - **Video** shows the qualities that video has on the site, from 360p up, and how much each one would weigh. The size is an estimate, and it isn't shown if the site doesn't say it. Only the ones that fit through Telegram appear: with [the API](#files-of-up-to-2-gb) there are more.
 - **Music** shows your audio presets: the ones that come with ymd and [your own](/en/guia/descargar/#presets).
+- **Other formats** opens what ymd can make from that file: [take the voice out or get what it says](#no-voice-lyrics-and-captions).
 
-What you choose arrives as another file, with the format in its name, like `Concert (480p).mp4`. The first one isn't touched. If your PC already had it in that format, the bot sends it without downloading it again. With a preset of your own it downloads it again, in case you changed it.
+What you choose in the first two arrives as another file, with the format in its name, like `Concert (480p).mp4`. The first one isn't touched. If your PC already had it in that format, the bot sends it without downloading it again. With a preset of your own it downloads it again, in case you changed it.
 
 The buttons also come with what you send from the **Catalog**, and they keep working after you close ymd. They work for the last 200 files: on an older one, the bot asks you for the link again. A section of a video doesn't have them.
+
+### No voice, lyrics and captions
+
+They are in **Other formats**, and the add-ons of your PC make them:
+
+| Button        | What arrives                                                                                                  | What it uses                                                                                                                   |
+| ------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **No voice**  | From a song, the music alone. From a video, the same video without the voice                                  | The [Separator](/en/guia/separar/), always in **Fast**. Without it, the button doesn't show                                    |
+| **Lyrics**    | What the song says, in a message. If it is very long, in a `.txt` file                                        | The captions of the site or, if there are none, the [Transcriber](/en/guia/transcribir/#on-your-computer-with-the-transcriber) |
+| **Captions**  | The video with its captions in the picture, so any phone shows them                                           | The same as **Lyrics**, and FFmpeg                                                                                             |
+| **Translate** | The same in the language of ymd. If it already was in it, Spanish goes to English and English goes to Spanish | The [Translator](/en/guia/transcribir/#in-another-language-with-the-translator). It is below the lyrics or the captioned video |
+
+A message says how it is going, with its **Cancel** button, and goes away when the result arrives. It is the same work you would see in the **Catalog**: if you had already done it on your PC, the bot only sends it. What is half done when you close ymd begins again when you open it.
+
+The video with captions arrives in 720p at most, or in 480p if that is what fits through Telegram. Adding them takes several minutes for each hour of video. Without [the API](#files-of-up-to-2-gb) a video of about 20 minutes fits, and with it, one of 2 hours. If it is longer, the captions come separately, in an `.srt` file, and the bot tells you.
+
+Nothing is installed or replaced from the chat. If an add-on is missing, the bot says which one, and you install it in **Add-ons**, on your PC. If the folder already has a file with that name, ymd asks you what to do in its window.
 
 ### Changing the usual format
 

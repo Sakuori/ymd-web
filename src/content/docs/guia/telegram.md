@@ -46,14 +46,32 @@ Puedes poner varios enlaces en un mismo mensaje: cada uno es una descarga. Todas
 
 ### Pedirlo en otro formato
 
-Debajo de cada archivo hay dos botones:
+Debajo de cada archivo hay botones:
 
 - **Video** muestra las calidades que ese video tiene en el sitio, de 360p para arriba, y cuánto pesaría cada una. El peso es aproximado, y si el sitio no lo dice, no sale. Solo aparecen las que caben por Telegram: con [la API](#archivos-de-hasta-2-gb) hay más.
 - **Música** muestra tus preajustes de audio: los de ymd y [los tuyos](/guia/descargar/#preajustes).
+- **Otros formatos** abre lo que ymd puede hacer con ese archivo: [quitarle la voz o sacar lo que dice](#sin-voz-letra-y-subtítulos).
 
-Lo que elijas llega como otro archivo, con el formato en el nombre, como `Concierto (480p).mp4`. El primero no se toca. Si ya lo tenías en tu PC en ese formato, el bot te lo envía sin descargarlo otra vez. Con un preajuste tuyo lo descarga de nuevo, por si lo cambiaste.
+Lo que elijas en los dos primeros llega como otro archivo, con el formato en el nombre, como `Concierto (480p).mp4`. El primero no se toca. Si ya lo tenías en tu PC en ese formato, el bot te lo envía sin descargarlo otra vez. Con un preajuste tuyo lo descarga de nuevo, por si lo cambiaste.
 
 Los botones también salen en lo que envías desde el **Catálogo**, y siguen sirviendo aunque cierres ymd. Valen para los últimos 200 archivos: en uno más viejo, el bot te pide el enlace otra vez. Un tramo de un video no los trae.
+
+### Sin voz, letra y subtítulos
+
+Están en **Otros formatos**, y salen de los add-ons de tu PC:
+
+| Botón          | Qué llega                                                                                                    | Qué usa                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| **Sin voz**    | De una canción, la música sola. De un video, el mismo video sin la voz                                       | El [Separador](/guia/separar/), siempre en **Rápida**. Sin él, el botón no sale                                        |
+| **Letra**      | Lo que dice la canción, en un mensaje. Si es muy larga, en un archivo `.txt`                                 | Los subtítulos del sitio o, si no tiene, el [Transcriptor](/guia/transcribir/#en-tu-equipo-con-el-transcriptor)        |
+| **Subtítulos** | El video con los subtítulos puestos en la imagen, así que se ven en cualquier teléfono                       | Lo mismo que **Letra**, y FFmpeg                                                                                       |
+| **Traducir**   | Lo mismo en el idioma de ymd. Si ya estaba en ese idioma, del español pasa al inglés y del inglés al español | El [Traductor](/guia/transcribir/#en-otro-idioma-con-el-traductor). Sale debajo de la letra o del video con subtítulos |
+
+Un mensaje dice cómo va, con su botón **Cancelar**, y desaparece cuando llega el resultado. Es el mismo trabajo que verías en el **Catálogo**: si ya lo habías hecho en tu PC, el bot solo lo envía. Lo que se queda a medias al cerrar ymd empieza de nuevo cuando lo abres.
+
+El video con subtítulos llega en 720p como mucho, o en 480p si así cabe por Telegram. Ponerlos toma varios minutos por cada hora de video. Sin [la API](#archivos-de-hasta-2-gb) cabe un video de unos 20 minutos, y con ella, uno de 2 horas. Si dura más, los subtítulos llegan aparte, en un archivo `.srt`, y el bot te lo dice.
+
+Desde el chat no se instala nada ni se reemplaza ningún archivo. Si falta un add-on, el bot te dice cuál, y se instala en **Add-ons**, en tu PC. Si en la carpeta ya hay un archivo con ese nombre, ymd te pregunta en su ventana qué hacer.
 
 ### Cambiar el formato de siempre
 
