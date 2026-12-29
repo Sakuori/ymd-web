@@ -269,8 +269,15 @@ Real failures found while developing ymd, their cause and where the fix lives. E
 
 - **Symptom:** when asking for several separations in a row, the second one sometimes began first. It showed mostly in a test that failed now and then.
 - **Cause:** each run asked for its turn from its own task, and nothing says in which order tasks start.
-- **Fix:** the turn is asked for before spawning the task, and the three add-ons share it. While ymd takes its first look at a file, the ones asked for after it wait.
+- **Fix:** the turn is asked for before spawning the task, and the add-ons share it. While ymd takes its first look at a file, the ones asked for after it wait.
 - **Where:** `take_ticket` and `Runs` in `src-tauri/core/src/addon/runs.rs`.
+
+## With the window hidden, the song went on
+
+- **Symptom:** none; it was seen when trying **Karaoke** in a real window, before it was published. When ymd was hidden in the tray, nothing told the core that it was out of view.
+- **Cause:** on Windows, minimizing a Tauri window gives events, but hiding it doesn't. And the page can't be trusted to notice and stop giving orders.
+- **Fix:** whoever hides the window says so, and each order also looks at whether it can be seen. With the window out of view, the core pauses the song and lets neither **Continue** nor `alive` through. If the program doesn't take the pause, it is closed.
+- **Where:** `on_window_event` in `src-tauri/src/shell.rs`, `src-tauri/src/tray.rs` and `in_view` in `src-tauri/core/src/karaoke/sing.rs`.
 
 ## The bot key travels inside the address
 

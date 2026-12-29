@@ -25,14 +25,14 @@ There are two crates:
 - **`ymd-core`** (`src-tauri/core/`) knows everything ymd does and no window at all: it doesn't depend on Tauri.
 - **`ymd`** (`src-tauri/`) is the app. It takes what the interface asks for, calls the core and answers. It has `lib.rs` (start-up and quitting), `commands/`, `tray.rs` (tray icon) and `shell.rs`.
 
-It is a hexagonal architecture: the rules are in the center and reach the outside through interfaces, which the tests replace. They are `app::Shell` (the window: events, language and clipboard), `JobEnv`, `TranscriptEnv`, `SeparateEnv`, `TelegramEnv`, `SecretStore` and `KeyStore`.
+It is a hexagonal architecture: the rules are in the center and reach the outside through interfaces, which the tests replace. They are `app::Shell` (the window: events, language and clipboard), `JobEnv`, `TranscriptEnv`, `SeparateEnv`, `KaraokeEnv`, `TelegramEnv`, `SecretStore` and `KeyStore`.
 
 Each module of the core uses those of its own layer or of the ones below it, never in a circle. `modules_only_use_the_layers_below` checks it:
 
 | Layer            | Modules                                                  |
 | ---------------- | -------------------------------------------------------- |
 | 6. Use cases     | `app`                                                    |
-| 5. Jobs          | `jobs`, `transcribe`, `separate`, `telegram`             |
+| 5. Jobs          | `jobs`, `transcribe`, `separate`, `karaoke`, `telegram`  |
 | 4. Services      | `auth`, `history`, `addon`                               |
 | 3. Tools         | `ytdlp`, `deps`                                          |
 | 2. Configuration | `settings`, `diagnostics`                                |
@@ -47,7 +47,7 @@ The interface never passes a path to open: `open_item` takes an id or a known fo
 - **`deps/`**: managed tools.
   - `catalog.rs`: pure data; which asset to download per OS and architecture, and how to verify it.
   - `manager.rs`: download, SHA-256 verification, atomic swap and cancellation. `download.rs` cuts off a download that brings more bytes than expected.
-  - `transcriber.rs`, `translator.rs` and `separator.rs`: the programs and models of the add-ons, with their size and checksum pinned.
+  - `transcriber.rs`, `translator.rs`, `separator.rs` and `karaoke.rs`: the programs and models of the add-ons, with their size and checksum pinned.
   - `jsruntime.rs`: Node (managed first), Deno, Bun and QuickJS detection; `nodejs.rs`: the latest Node LTS from `nodejs.org/dist/index.json`.
 - **`ytdlp/`**: yt-dlp integration.
   - `args.rs`: builds the argv list (a pure function, with `insta` snapshots).
@@ -55,16 +55,21 @@ The interface never passes a path to open: `open_item` takes an id or a known fo
   - `errors.rs`: maps stderr to an `ErrorCode` (see [Troubleshooting](/en/solucion-de-problemas/)).
   - `probe.rs`: turns `-J` output into the link's card.
 - **`jobs.rs`**: the FIFO queue, with a limit on simultaneous downloads (1 to 8); cancel kills the process tree. `jobs/run.rs` runs each download and `jobs/names.rs` gives it its final name. See the [download lifecycle](#download-lifecycle).
-- **`history.rs`**: the catalog, in SQLite.
+- **`history.rs`**: the catalog, in SQLite. `history/songs.rs` keeps the songs of Karaoke there with their lyrics (migration 7): each one belongs to its entry and leaves with it.
 - **`addon/`**: what the add-ons share. `runs.rs` is the list of what each one does: by turns, in the order they were asked for, with cancel, resolve and forget. `program.rs` runs their program with low priority, reads it line by line, with limits, and closes it; `media.rs` measures the length with ffprobe and takes the audio out with ffmpeg; `files.rs` saves the result next to the original without overwriting anything.
 - **`transcribe/`**: captions and text of a file in the catalog, one at a time and outside the download queue.
   - `captions.rs`: picks the track and asks yt-dlp for it, without retries.
   - `engine.rs`: without captions, runs [ymd-transcribe](https://github.com/Sakuori/ymd-transcribe) and reads what it hears. Its `PROTOCOL.md` describes the conversation.
   - `translate.rs`: the same with [ymd-translate](https://github.com/Sakuori/ymd-translate), sentence by sentence. `sentences.rs` joins the captions into sentences and spreads the translation over the same stretch.
   - `cues.rs`: turns `json3`, VTT, SRT or the words that were heard into the two files; `files.rs` names them.
-- **`separate/`**: the voice and the music of a file in the catalog, taking turns with the transcripts.
+- **`separate/`**: the voice and the music of a file in the catalog, taking turns with the transcripts and the songs of Karaoke.
   - `engine.rs`: runs [ymd-separate](https://github.com/Sakuori/ymd-separate) and checks what it gives back. Its `PROTOCOL.md` describes the conversation.
   - `media.rs`: makes the files with ffmpeg, with the tags and the cover of the original. `names.rs` names them, and that is how it knows what a file has already.
+- **`karaoke/`**: prepares songs of the catalog and plays them with the lyrics in time. It tells with `karaoke://prep` (how each preparation goes), `karaoke://songs` (the list changed) and `karaoke://sing` (where the one that plays is).
+  - `prepare.rs`: the stages, one at a time: lyrics, audio, separating the voice with `separate::engine`, melody and times. It works in `tmp/`, and the folder goes whole to its place at the end, which `library.rs` knows.
+  - `lyrics.rs`: turns captions, pasted text or what was heard into lines. `timing.rs`: finds each word in the song from what the Transcriber hears, with no other model.
+  - `engine.rs` and `sing.rs`: run [ymd-karaoke](https://github.com/Sakuori/ymd-karaoke) to prepare and to sing. Its `PROTOCOL.md` describes the conversation. While singing, only the interface says that it is still there (`alive`); without that, the program pauses after 2 s and closes after 30.
+  - With the window hidden or minimized, `Karaoke::in_view` pauses it and keeps it paused: see [With the window hidden, the song went on](/en/desarrollo/casos-de-borde/#with-the-window-hidden-the-song-went-on). The requirements are in [`docs/specs/karaoke.md`](https://github.com/Sakuori/ymd/blob/main/docs/specs/karaoke.md) (in Spanish).
 - **`telegram/`**: downloads what the person asks for from their phone and sends them files of the catalog, through their own bot. It is the only add-on without a separate program, and the only one that uses the network. Off, it doesn't connect; on, it listens to the chat without opening any port.
   - `mod.rs`: turning on, linking and turning off. `key.rs`: the key, which only lives in the keychain, like the details of the person's own app (`app.rs`). `link.rs`: the one-use code and who it accepts it from.
   - `api.rs`: talks to `api.telegram.org`, with no redirects and answers of up to 1 MiB, and takes the key out of every error. `sends.rs`: the sends, one at a time and apart from the download queue. `media.rs`: cover, length and the parts of long audio.
@@ -89,7 +94,7 @@ Every queued job goes through these stages (`JobStage` in `model.rs`). Merging a
 ## Frontend (`src/`)
 
 - **`ipc/`**: `types.ts` (mirror of `model.rs`), `commands.ts` (the only place that calls `invoke`), `events.ts` (typed `listen`) and `mock/` (fake backend).
-- **`screens/`**: Receive, Ledger, Catalog, Dependencies, Add-ons, Settings and the welcome screen.
+- **`screens/`**: Receive, Ledger, Catalog, Karaoke (with its add-on), Dependencies, Add-ons, Settings and the welcome screen.
 - **`app/`**: main window, start-up, shortcuts and notices.
 - **`ui/`**: primitive components. **`store/`**: zustand state. **`theme/`** and **`styles/`**: design tokens and themes. **`i18n/`**: Spanish and English strings.
 - **`data/`**: the supported-sites list, generated by `scripts/gen-supported-sites.mjs`. **`shared/`**: code the extension uses too.

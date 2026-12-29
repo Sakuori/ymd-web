@@ -191,6 +191,44 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 **Fix:** press **Retry**. If you were using **Best**, **Use Fast** doesn't need the graphics card; updating its driver can fix it too. If there is little free memory, close other programs. If it fails again, remove the Separator in **Add-ons** and install it again. On Windows, **Smart App Control** can block it, because the program isn't signed.
 
+## Karaoke
+
+### Karaoke is missing
+
+`karaoke_missing`. The program that prepares and plays the songs is missing, or another add-on it needs.
+
+**Fix:** press **Install and continue**. ymd downloads only what is missing and goes on with the [song](/en/guia/karaoke/).
+
+### No lyrics to sing were found
+
+`no_lyrics`. The site has no captions that can be used, the text you pasted has no words, or nobody was heard singing.
+
+**Fix:** press **Choose other lyrics** and use **Paste the lyrics**.
+
+### The lyrics are too long
+
+`lyrics_too_long`. They can have 20,000 characters and 5,000 words.
+
+**Fix:** paste only the lyrics of that song.
+
+### The song is too long
+
+`song_too_long`. Karaoke prepares songs of up to 20 minutes.
+
+**Fix:** if it is part of a long video, [download only that section](/en/guia/descargar/) and prepare it.
+
+### The prepared song can’t be opened
+
+`song_damaged`. Something of what was saved is missing or damaged.
+
+**Fix:** use **Remove from Karaoke** and prepare it again from the **Catalog**.
+
+### Karaoke stopped because of an error
+
+`karaoke_failed`. The program failed, took too long or answered something ymd doesn't recognize.
+
+**Fix:** press **Retry**. If there is little free memory or disk space, make some room first. If it fails again, remove Karaoke in **Add-ons** and install it again: your songs are kept. On Windows, **Smart App Control** can block it, because the program isn't signed.
+
 ## Telegram
 
 ### Your bot doesn't answer

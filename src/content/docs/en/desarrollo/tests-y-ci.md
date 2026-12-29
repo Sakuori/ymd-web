@@ -26,7 +26,7 @@ Rust integration tests don't touch the network: they run `src-tauri/core/tests/s
 | `FAKE_YTDLP_SCRIPT`    | A custom script, one directive per line (`out`, `err`, `sleep`, `hang`, `touch`, `cat`, `exit`)                                                                                                                                                                                                 |
 | `FAKE_YTDLP_ARGV_FILE` | File where it records the arguments it received                                                                                                                                                                                                                                                 |
 
-Copied under the name `ffprobe`, `ffmpeg`, `ymd-transcribe`, `ymd-translate` or `ymd-separate`, it plays that program. The header of that file documents the remaining options.
+Copied under the name `ffprobe`, `ffmpeg`, `ymd-transcribe`, `ymd-translate`, `ymd-separate` or `ymd-karaoke`, it plays that program. The header of that file documents the remaining options. The one of Karaoke is apart, in `support/karaoke.rs`: it plays nothing and opens no microphone, and it can answer orders like the real one.
 
 ## CI (`ci.yml`)
 

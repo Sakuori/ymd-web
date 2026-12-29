@@ -9,7 +9,7 @@
     "repository": {
       "url": "git@github.com:Sakuori/ymd.git",
       "link_mode": "local-only",
-      "revision": "600b73052b542ac40d13234b2d045645e5d62af1"
+      "revision": "942ebd77e2026d22e8c96ee17a889cf3d4e79346"
     }
   },
   "components": [
@@ -32,7 +32,7 @@
       "sources": [
         {
           "path": "src/ipc/commands.ts",
-          "line": 46,
+          "line": 54,
           "label": "api: single invoke"
         },
         {
@@ -53,7 +53,7 @@
       "sources": [
         {
           "path": "src-tauri/src/lib.rs",
-          "line": 221,
+          "line": 231,
           "label": "generate_handler"
         }
       ]
@@ -68,8 +68,8 @@
       "sources": [
         {
           "path": "src-tauri/core/src/settings.rs",
-          "line": 164,
-          "end_line": 190,
+          "line": 291,
+          "end_line": 317,
           "label": "load / save"
         }
       ]
@@ -84,17 +84,17 @@
       "sources": [
         {
           "path": "src-tauri/core/src/deps/manager.rs",
-          "line": 1013,
+          "line": 1030,
           "label": "install"
         },
         {
           "path": "src-tauri/core/src/deps/manager.rs",
-          "line": 1225,
+          "line": 1242,
           "label": "fetch"
         },
         {
           "path": "src-tauri/core/src/deps/manager.rs",
-          "line": 612,
+          "line": 614,
           "label": "put"
         }
       ]
@@ -141,8 +141,8 @@
         },
         {
           "path": "src-tauri/core/src/jobs/run.rs",
-          "line": 217,
-          "end_line": 223,
+          "line": 232,
+          "end_line": 238,
           "label": "spawn yt-dlp"
         }
       ]
@@ -157,7 +157,7 @@
       "sources": [
         {
           "path": "src-tauri/core/src/process/mod.rs",
-          "line": 15,
+          "line": 16,
           "label": "argv, no shell"
         }
       ]
@@ -199,13 +199,13 @@
       "sources": [
         {
           "path": "src-tauri/core/src/history.rs",
-          "line": 311,
+          "line": 329,
           "label": "record"
         },
         {
           "path": "src-tauri/core/src/app/core.rs",
-          "line": 213,
-          "end_line": 217,
+          "line": 270,
+          "end_line": 274,
           "label": "per saved file"
         }
       ]
@@ -257,25 +257,25 @@
     {
       "id": "transcribe",
       "type": "backend",
-      "label": "Transcribe, separate",
+      "label": "Add-on jobs",
       "sublabel": "one task at a time",
       "pos": [160, 490],
       "size": [200, 56],
       "sources": [
         {
           "path": "src-tauri/core/src/transcribe/mod.rs",
-          "line": 790,
+          "line": 819,
           "label": "listen"
         },
         {
           "path": "src-tauri/core/src/separate/mod.rs",
-          "line": 482,
+          "line": 489,
           "label": "work"
         },
         {
-          "path": "src-tauri/core/src/transcribe/captions.rs",
-          "line": 278,
-          "label": "choose"
+          "path": "src-tauri/core/src/karaoke/prepare.rs",
+          "line": 283,
+          "label": "work"
         }
       ]
     },
@@ -283,7 +283,7 @@
       "id": "engine",
       "type": "external",
       "label": "Add-on programs",
-      "sublabel": "three programs · no network",
+      "sublabel": "four programs · no network",
       "pos": [150, 640],
       "size": [220, 60],
       "sources": [
@@ -293,14 +293,14 @@
           "label": "transcribe"
         },
         {
-          "path": "src-tauri/core/src/transcribe/translate.rs",
-          "line": 96,
-          "label": "translate"
+          "path": "src-tauri/core/src/separate/engine.rs",
+          "line": 74,
+          "label": "separate"
         },
         {
-          "path": "src-tauri/core/src/separate/engine.rs",
-          "line": 101,
-          "label": "separate"
+          "path": "src-tauri/core/src/karaoke/engine.rs",
+          "line": 31,
+          "label": "prepare"
         }
       ]
     }
