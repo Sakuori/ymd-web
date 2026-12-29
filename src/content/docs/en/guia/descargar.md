@@ -155,7 +155,7 @@ If ymd closes with downloads running, queued or paused (with **Quit**, when the 
 - **Resume** puts them back in the queue with the same number. yt-dlp picks up where it left off, without downloading again what it already had.
 - **Discard** removes them from the list and deletes their partial files.
 
-Downloads don't resume automatically. Those that used a **Video password** or a **Verification code (2FA)** are listed separately, because ymd never stores that data: paste their link again in **Receive** and enter that data again.
+Downloads don't resume automatically, except the ones you [asked for from your phone](/en/guia/telegram/#with-the-pc-off). Those that used a **Video password** or a **Verification code (2FA)** are listed separately, because ymd never stores that data: paste their link again in **Receive** and enter that data again.
 
 An unfinished download nobody resumes within 14 days is forgotten when ymd starts, along with its partial files.
 

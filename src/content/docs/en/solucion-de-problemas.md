@@ -193,6 +193,12 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 ## Telegram
 
+### Your bot doesn't answer
+
+You send a link to the chat and nothing happens. The PC may be off or ymd closed, or ymd may have stopped listening.
+
+**Fix:** open ymd and go to **Add-ons → Telegram**. If it stopped listening, it says why there; the guide explains [what to do in each case](/en/guia/telegram/#if-the-bot-doesnt-answer).
+
 ### Telegram doesn't accept your bot's key
 
 `telegram_key`. The key changed in BotFather, the bot was deleted or ymd no longer has it.
@@ -203,7 +209,7 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 `telegram_busy`. Another program, or ymd on another PC, gets the messages of that bot, and Telegram allows only one.
 
-**Fix:** create a new bot for ymd.
+**Fix:** close the other program, or create a new bot for ymd.
 
 ### Your bot can't write to you
 
@@ -215,7 +221,7 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 `telegram_too_large`. A bot can send [up to 50 MB per file](/en/guia/telegram/#up-to-50-mb-per-file). Larger audio goes in parts; a video doesn't.
 
-**Fix:** download the video again with a lighter preset, such as MP4 720p.
+**Fix:** download the video again with a lighter preset, such as MP4 720p. If you ask for it in the chat, the bot offers you a quality that fits, if there is one.
 
 ### Couldn't connect to Telegram
 

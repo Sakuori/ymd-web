@@ -40,10 +40,10 @@ const facts = [
   ...("madeWith" in words ? [[t.model, words.madeWith]] : [[t.internet, t.online]]),
   [t.systems, list.format(systems.map((s) => ui[lang].systems[s]))],
 ];
-const features = [
-  { ...words.features.captions, image: addon.pictures[0] },
-  { ...words.features.offline, image: addon.pictures[1] },
-];
+const features = Object.entries(words.features).map(([feature, about]) => ({
+  ...about,
+  image: addon.pictures[feature],
+}));
 ---
 
 <Base lang={lang} title={name} description={words.tagline} indexed>

@@ -155,7 +155,7 @@ Si ymd se cierra con descargas en curso, en cola o en pausa (con **Salir**, al a
 - **Reanudar** las vuelve a poner en la cola con el mismo número. yt-dlp sigue desde donde iba, sin bajar de nuevo lo que ya tenía.
 - **Descartar** las quita de la lista y borra sus archivos parciales.
 
-Las descargas no se reanudan automáticamente. Las que usaron una **Contraseña del video** o un **Código de verificación (2FA)** aparecen aparte, porque ymd nunca guarda esos datos: vuelve a pegar su enlace en **Recibir** y escribe esos datos otra vez.
+Las descargas no se reanudan automáticamente, salvo las que [pediste desde el teléfono](/guia/telegram/#con-la-pc-apagada). Las que usaron una **Contraseña del video** o un **Código de verificación (2FA)** aparecen aparte, porque ymd nunca guarda esos datos: vuelve a pegar su enlace en **Recibir** y escribe esos datos otra vez.
 
 Una descarga sin terminar que nadie reanuda en 14 días se olvida al abrir ymd, junto con sus archivos parciales.
 

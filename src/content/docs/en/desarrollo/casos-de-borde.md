@@ -293,6 +293,34 @@ Real failures found while developing ymd, their cause and where the fix lives. E
 - **Fix:** `-ss` is only used with videos. The test `real_ffmpeg_finds_the_cover` goes through every format with a cover and is run by hand, with `YMD_TEST_FFMPEG`.
 - **Where:** `picture` in `src-tauri/core/src/telegram/media.rs`.
 
+## Messages from a stranger could leave the chat deaf
+
+- **Symptom:** none; it was found when reviewing the chat before it was published. ymd would have stopped getting links for up to 24 hours, even with **Reconnect**.
+- **Cause:** anybody can write to a bot, and each message takes up to 256 KiB in the answer of `getUpdates`. ymd asked for ten at a time and reads 1 MiB at most: with several very long ones the answer didn't fit, and asking again brought the same ones.
+- **Fix:** it asks for three at a time, which always fit. How much is read and how much is asked for depend on each other.
+- **Where:** `UPDATES` and `ANSWER_MAX` in `src-tauri/core/src/telegram/api.rs`.
+
+## Turning Telegram off could leave its file
+
+- **Symptom:** when the add-on was turned off just as it was writing something down, `telegram.json` came back with the name of the account. The key was deleted.
+- **Cause:** canceling a Tokio task doesn't stop what already runs in `spawn_blocking`. The turn to write was let go with the task, and the write ended after the file was deleted.
+- **Fix:** the write keeps the turn until it ends (`lock_owned`), and turning it off waits.
+- **Where:** `write_down` in `src-tauri/core/src/telegram/mod.rs`.
+
+## A lighter copy took twice what was announced
+
+- **Symptom:** none; it was seen when trying the app before it was published. The bot offered a video of 26 MB and one of 42 arrived.
+- **Cause:** the sum used one format and yt-dlp chose another. YouTube sometimes offers surround sound, which takes as much as the video, and formats that don't say their size.
+- **Fix:** the copy is downloaded only from formats that say their size, in stereo, and the sum uses the largest one yt-dlp could choose. Both rules have to change together.
+- **Where:** `fit_format` in `src-tauri/core/src/ytdlp/args.rs` and `size_of` in `src-tauri/core/src/telegram/chat/fit.rs`.
+
+## The link of a playlist downloaded all of it
+
+- **Symptom:** with **Whole playlists** off, the link of a playlist downloaded all its videos.
+- **Cause:** `--no-playlist` only decides when the link is of a video and of a playlist at once. If it is only of a playlist, yt-dlp downloads it whole.
+- **Fix:** `--playlist-items 1` is added.
+- **Where:** `playlist_args` in `src-tauri/core/src/ytdlp/args.rs`.
+
 ## Two videos with the same title ended up as one
 
 - **Symptom:** none; it was avoided when the identifier left the default name.

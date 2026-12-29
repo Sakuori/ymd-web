@@ -193,6 +193,12 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 ## Telegram
 
+### Tu bot no responde
+
+Mandas un enlace al chat y no pasa nada. Puede que la PC esté apagada o ymd cerrado, o que ymd haya dejado de escuchar.
+
+**Arreglo:** abre ymd y entra en **Add-ons → Telegram**. Si dejó de escuchar, ahí dice por qué; la guía explica [qué hacer en cada caso](/guia/telegram/#si-el-bot-no-responde).
+
 ### Telegram no acepta la clave de tu bot
 
 `telegram_key`. La clave cambió en BotFather, el bot se borró o ymd ya no la tiene.
@@ -203,7 +209,7 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 `telegram_busy`. Otro programa, o ymd en otra PC, recibe los mensajes de ese bot, y Telegram solo admite uno.
 
-**Arreglo:** crea un bot nuevo para ymd.
+**Arreglo:** cierra el otro programa, o crea un bot nuevo para ymd.
 
 ### Tu bot no puede escribirte
 
@@ -215,7 +221,7 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 `telegram_too_large`. Un bot puede enviar [hasta 50 MB por archivo](/guia/telegram/#hasta-50-mb-por-archivo). Un audio más grande va en partes; un video, no.
 
-**Arreglo:** descarga el video otra vez con un preajuste más ligero, como MP4 720p.
+**Arreglo:** descarga el video otra vez con un preajuste más ligero, como MP4 720p. Si lo pides desde el chat, el bot te ofrece una calidad que quepa, si la hay.
 
 ### No se pudo conectar con Telegram
 

@@ -45,36 +45,42 @@ export const ADDONS: {
   /** Version of ymd that brought it: a system whose installer is older does not have it. */
   since: string;
   guide: string;
-  /** File names in `src/generated/addons`, by the app's own names: one for each feature. */
-  pictures: [string, string];
+  /** File names in `src/generated/addons`, by the app's own names of its features. */
+  pictures: Record<string, string>;
 }[] = [
   {
     id: "transcriber",
     slug: "transcriptor",
     since: "0.13.0",
     guide: "/guia/transcribir/",
-    pictures: ["transcriber-subtitles", "transcriber-private"],
+    pictures: { captions: "transcriber-subtitles", offline: "transcriber-private" },
   },
   {
     id: "translator",
     slug: "traductor",
     since: "0.15.0",
     guide: "/guia/transcribir/",
-    pictures: ["translator-languages", "translator-private"],
+    pictures: { captions: "translator-languages", offline: "translator-private" },
   },
   {
     id: "separator",
     slug: "separador",
     since: "0.16.0",
     guide: "/guia/separar/",
-    pictures: ["separator-outputs", "separator-private"],
+    pictures: { captions: "separator-outputs", offline: "separator-private" },
   },
   {
     id: "telegram",
     slug: "telegram",
     since: "0.17.0",
     guide: "/guia/telegram/",
-    pictures: ["telegram-catalog", "telegram-share"],
+    pictures: {
+      phone: "telegram-share",
+      catalog: "telegram-catalog",
+      // what 0.17 called them
+      captions: "telegram-catalog",
+      offline: "telegram-share",
+    },
   },
 ];
 
