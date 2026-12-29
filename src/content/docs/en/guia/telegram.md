@@ -38,17 +38,28 @@ If you would rather ymd didn't look at the clipboard, use **Paste the key by han
 
 1. On your phone, open the video or the song, press **Share** and choose Telegram and your bot. You can also paste the link in the chat.
 2. The bot answers with a message that it keeps up to date: the title, the **No.** of the download and how far it has got. Its **Cancel** button stops it. If the file was already on its way, it stays on your PC.
-3. When the file arrives in the chat, that message goes away. If something fails, it gives the reason, the same one you would see in ymd; look it up in [Troubleshooting](/en/solucion-de-problemas/).
+3. When the file arrives in the chat, that message goes away. Below the file there are buttons to [ask for it in another format](#asking-for-it-in-another-format). If something fails, it gives the reason, the same one you would see in ymd; look it up in [Troubleshooting](/en/solucion-de-problemas/).
 
 You can also forward your bot a message from another chat or from a channel, even if the link is in the text of a photo or a video.
 
 You can put several links in one message: each one is a download. They all go through the usual queue, so you see them in the [**Ledger**](/en/guia/descargar/#the-ledger) and they stay in the [**Catalog**](/en/guia/catalogo/) of your PC.
 
-### Choosing the format
+### Asking for it in another format
 
-Type `/format` in the chat. The bot shows a button for each preset in **Settings → Presets**: the six that come with ymd and [your own](/en/guia/descargar/#presets).
+Below each file there are two buttons:
 
-The one you choose applies to what you ask for in the chat from then on. Until you choose, it is **M4A (AAC)**, and it goes back to that one if you delete the preset you had chosen. The default preset of **Receive** doesn't change.
+- **Video** shows the qualities that video has on the site, from 360p up, and how much each one would weigh. The size is an estimate, and it isn't shown if the site doesn't say it. Only the ones that fit through Telegram appear: with [the API](#files-of-up-to-2-gb) there are more.
+- **Music** shows your audio presets: the ones that come with ymd and [your own](/en/guia/descargar/#presets).
+
+What you choose arrives as another file, with the format in its name, like `Concert (480p).mp4`. The first one isn't touched. If your PC already had it in that format, the bot sends it without downloading it again.
+
+The buttons also come with what you send from the **Catalog**, and they keep working after you close ymd. They work for the last 200 files: on an older one, the bot asks you for the link again. A section of a video doesn't have them.
+
+### Changing the usual format
+
+What you ask for arrives as **M4A (AAC)** until you change it. To change it, ask for a file in the format you want and tap **Always ask for this**, the button that comes with it.
+
+It applies to what you ask for in the chat from then on. If it was a preset of your own and you delete it, it goes back to **M4A (AAC)**. The default preset of **Receive** doesn't change.
 
 ### With the PC off
 

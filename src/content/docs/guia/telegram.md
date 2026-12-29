@@ -38,17 +38,28 @@ Si prefieres que ymd no mire el portapapeles, usa **Pegar la clave a mano**. Sol
 
 1. En el teléfono, abre el video o la canción, pulsa **Compartir** y elige Telegram y tu bot. También puedes pegar el enlace en el chat.
 2. El bot responde con un mensaje que se va actualizando: el título, el **N.º** de la descarga y por dónde va. Su botón **Cancelar** la detiene. Si el archivo ya iba en camino, se queda en tu PC.
-3. Cuando el archivo llega al chat, ese mensaje desaparece. Si algo falla, dice el motivo, el mismo que verías en ymd; búscalo en [Solución de problemas](/solucion-de-problemas/).
+3. Cuando el archivo llega al chat, ese mensaje desaparece. Debajo del archivo hay botones para [pedirlo en otro formato](#pedirlo-en-otro-formato). Si algo falla, dice el motivo, el mismo que verías en ymd; búscalo en [Solución de problemas](/solucion-de-problemas/).
 
 También puedes reenviarle a tu bot un mensaje de otro chat o de un canal, aunque el enlace venga en el texto de una foto o un video.
 
 Puedes poner varios enlaces en un mismo mensaje: cada uno es una descarga. Todas pasan por la cola de siempre, así que las ves en el [**Registro**](/guia/descargar/#el-registro) y quedan en el [**Catálogo**](/guia/catalogo/) de tu PC.
 
-### Elegir el formato
+### Pedirlo en otro formato
 
-Escribe `/formato` en el chat. El bot muestra un botón por cada preajuste de **Ajustes → Preajustes**: los seis de ymd y [los tuyos](/guia/descargar/#preajustes).
+Debajo de cada archivo hay dos botones:
 
-El que elijas vale para lo que pidas desde el chat a partir de ese momento. Mientras no elijas, es **M4A (AAC)**, y a ese vuelve si borras el preajuste que habías elegido. El preajuste predeterminado de **Recibir** no cambia.
+- **Video** muestra las calidades que ese video tiene en el sitio, de 360p para arriba, y cuánto pesaría cada una. El peso es aproximado, y si el sitio no lo dice, no sale. Solo aparecen las que caben por Telegram: con [la API](#archivos-de-hasta-2-gb) hay más.
+- **Música** muestra tus preajustes de audio: los de ymd y [los tuyos](/guia/descargar/#preajustes).
+
+Lo que elijas llega como otro archivo, con el formato en el nombre, como `Concierto (480p).mp4`. El primero no se toca. Si ya lo tenías en tu PC en ese formato, el bot te lo envía sin descargarlo otra vez.
+
+Los botones también salen en lo que envías desde el **Catálogo**, y siguen sirviendo aunque cierres ymd. Valen para los últimos 200 archivos: en uno más viejo, el bot te pide el enlace otra vez. Un tramo de un video no los trae.
+
+### Cambiar el formato de siempre
+
+Lo que pides llega en **M4A (AAC)** mientras no lo cambies. Para cambiarlo, pide un archivo en el formato que quieras y toca **Pedir siempre así**, el botón que llega con él.
+
+Vale para lo que pidas desde el chat a partir de ese momento. Si era un preajuste tuyo y lo borras, vuelve a **M4A (AAC)**. El preajuste predeterminado de **Recibir** no cambia.
 
 ### Con la PC apagada
 
