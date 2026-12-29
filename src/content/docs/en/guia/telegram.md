@@ -27,6 +27,8 @@ If you would rather ymd didn't look at the clipboard, use **Paste the key by han
 2. The bot answers with a message that it keeps up to date: the title, the **No.** of the download and how far it has got. Its **Cancel** button stops it. If the file was already on its way, it stays on your PC.
 3. When the file arrives in the chat, that message goes away. If something fails, it gives the reason, the same one you would see in ymd; look it up in [Troubleshooting](/en/solucion-de-problemas/).
 
+You can also forward your bot a message from another chat or from a channel, even if the link is in the text of a photo or a video.
+
 You can put several links in one message: each one is a download. They all go through the usual queue, so you see them in the [**Ledger**](/en/guia/descargar/#the-ledger) and they stay in the [**Catalog**](/en/guia/catalogo/) of your PC.
 
 ### Choosing the format
@@ -44,7 +46,7 @@ If you closed ymd with a request from the chat half done, it goes on by itself t
 ### What it doesn't do
 
 - **Whole playlists.** If the link is of a video inside a playlist, it downloads that video. If it is of the playlist, only the first one. To bring all of it, paste it in [**Receive**](/en/guia/descargar/#playlists).
-- **Forwarded messages.** They don't count as a request: the bot asks you to copy the link and send it yourself.
+- **Hidden links.** Only the ones you can see written in the message count. If it is behind a word, like “here”, copy it and send it.
 - **Passwords, folders and other options.** Ask for a video with a password, or for a section, in **Receive**.
 - **More than 50 requests at a time.** With 50 unfinished, wait for one to end and send the link again.
 

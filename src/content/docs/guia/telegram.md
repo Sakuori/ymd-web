@@ -27,6 +27,8 @@ Si prefieres que ymd no mire el portapapeles, usa **Pegar la clave a mano**. Sol
 2. El bot responde con un mensaje que se va actualizando: el título, el **N.º** de la descarga y por dónde va. Su botón **Cancelar** la detiene. Si el archivo ya iba en camino, se queda en tu PC.
 3. Cuando el archivo llega al chat, ese mensaje desaparece. Si algo falla, dice el motivo, el mismo que verías en ymd; búscalo en [Solución de problemas](/solucion-de-problemas/).
 
+También puedes reenviarle a tu bot un mensaje de otro chat o de un canal, aunque el enlace venga en el texto de una foto o un video.
+
 Puedes poner varios enlaces en un mismo mensaje: cada uno es una descarga. Todas pasan por la cola de siempre, así que las ves en el [**Registro**](/guia/descargar/#el-registro) y quedan en el [**Catálogo**](/guia/catalogo/) de tu PC.
 
 ### Elegir el formato
@@ -44,7 +46,7 @@ Si cerraste ymd con un pedido del chat a medias, sigue solo la próxima vez que 
 ### Lo que no hace
 
 - **Listas enteras.** Si el enlace es de un video dentro de una lista, descarga ese video. Si es de la lista, solo el primero. Para traerla completa, pégala en [**Recibir**](/guia/descargar/#playlists).
-- **Mensajes reenviados.** No cuentan como un pedido: el bot te pide que copies el enlace y se lo mandes tú.
+- **Enlaces escondidos.** Solo cuentan los que se ven escritos en el mensaje. Si está detrás de una palabra, como «aquí», cópialo y mándaselo.
 - **Contraseñas, carpetas y otras opciones.** Un video con contraseña o un tramo se piden en **Recibir**.
 - **Más de 50 pedidos a la vez.** Con 50 sin terminar, espera a que acabe alguno y manda el enlace otra vez.
 
