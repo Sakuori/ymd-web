@@ -51,7 +51,7 @@ Below each file there are two buttons:
 - **Video** shows the qualities that video has on the site, from 360p up, and how much each one would weigh. The size is an estimate, and it isn't shown if the site doesn't say it. Only the ones that fit through Telegram appear: with [the API](#files-of-up-to-2-gb) there are more.
 - **Music** shows your audio presets: the ones that come with ymd and [your own](/en/guia/descargar/#presets).
 
-What you choose arrives as another file, with the format in its name, like `Concert (480p).mp4`. The first one isn't touched. If your PC already had it in that format, the bot sends it without downloading it again.
+What you choose arrives as another file, with the format in its name, like `Concert (480p).mp4`. The first one isn't touched. If your PC already had it in that format, the bot sends it without downloading it again. With a preset of your own it downloads it again, in case you changed it.
 
 The buttons also come with what you send from the **Catalog**, and they keep working after you close ymd. They work for the last 200 files: on an older one, the bot asks you for the link again. A section of a video doesn't have them.
 

@@ -318,7 +318,7 @@ Real failures found while developing ymd, their cause and where the fix lives. E
 
 - **Symptom:** none; it was seen when trying the app before it was published. The bot offered a video of 26 MB and one of 42 arrived.
 - **Cause:** the sum used one format and yt-dlp chose another. YouTube sometimes offers surround sound, which takes as much as the video, and formats that don't say their size.
-- **Fix:** the copy is downloaded only from formats that say their size, in stereo, and the sum uses the largest one yt-dlp could choose. Both rules have to change together.
+- **Fix:** the copy is downloaded only from formats that say their size, in stereo, and the sum uses the largest one yt-dlp could choose. A site can give the exact size of one quality and the approximate size of a taller one, so it looks first among the ones as tall as what was asked for, however they give their size. Both rules have to change together.
 - **Where:** `fit_format` in `src-tauri/core/src/ytdlp/args.rs` and `size_of` in `src-tauri/core/src/telegram/chat/fit.rs`.
 
 ## The link of a playlist downloaded all of it

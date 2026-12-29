@@ -318,7 +318,7 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 
 - **Síntoma:** ninguno; se vio al probar la app antes de publicarla. El bot ofrecía un video de 26 MB y llegaba uno de 42.
 - **Causa:** la cuenta usaba un formato y yt-dlp elegía otro. YouTube ofrece a veces sonido envolvente, que pesa tanto como el video, y formatos que no dicen cuánto pesan.
-- **Solución:** la copia se descarga solo de formatos que dicen su tamaño, en estéreo, y la cuenta usa el más pesado que yt-dlp podría elegir. Las dos reglas tienen que cambiar juntas.
+- **Solución:** la copia se descarga solo de formatos que dicen su tamaño, en estéreo, y la cuenta usa el más pesado que yt-dlp podría elegir. Un sitio puede dar el peso exacto de una calidad y el aproximado de otra más alta, así que primero se busca entre los de la altura pedida, digan el peso como lo digan. Las dos reglas tienen que cambiar juntas.
 - **Dónde está:** `fit_format` en `src-tauri/core/src/ytdlp/args.rs` y `size_of` en `src-tauri/core/src/telegram/chat/fit.rs`.
 
 ## Un enlace de lista bajaba la lista entera
