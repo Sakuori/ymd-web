@@ -252,6 +252,21 @@ dt {
 .shelf li {
   display: grid;
 }
+/* five in one row while they fit, and then three and two: none is left alone */
+.shelf:has(> :nth-child(5):last-child) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (min-width: 44.01rem) and (max-width: 75rem) {
+  .shelf:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    > li {
+      grid-column: span 2;
+    }
+    > li:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+  }
+}
 .shelf img {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -583,7 +598,8 @@ dt {
   }
 }
 @media (max-width: 44rem) {
-  .shelf {
+  .shelf,
+  .shelf:has(> :nth-child(5):last-child) {
     grid-template-columns: minmax(0, 1fr);
   }
   .phone {

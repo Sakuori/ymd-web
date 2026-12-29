@@ -1,9 +1,16 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { addonSizes, depsDir, drawing, installers, parseChangelog } from "./release.mjs";
+import {
+  addonSizes,
+  depsDir,
+  downloadedAddons,
+  drawing,
+  installers,
+  parseChangelog,
+} from "./release.mjs";
 
 const REPO = "Sakuori/ymd";
 const asset = (tag, name, size = 10) => ({
@@ -115,6 +122,27 @@ test("the sizes come from the source of the app, and a change of shape is an err
   assert.deepEqual(sizes.translator, { windows: 315_198, linux: 412_367 });
   assert.deepEqual(sizes.separator, { windows: 53_000_000, linux: 55_000_000, best: 251_000_000 });
   assert.throws(() => addonSizes(() => "fn nothing() {}"), /no longer says/);
+  assert.equal(sizes.karaoke, undefined);
+});
+
+test("Karaoke is there from the version that brings it, and then it has to say its size", (t) => {
+  const deps = mkdtempSync(join(tmpdir(), "ymd-web-"));
+  t.after(() => rmSync(deps, { recursive: true }));
+  assert.deepEqual(downloadedAddons(deps), ["transcriber", "translator", "separator"]);
+  writeFileSync(join(deps, "karaoke.rs"), "");
+  assert.equal(downloadedAddons(deps)[3], "karaoke");
+
+  const pins = (some, close) =>
+    `(Os::Windows, Arch::X86_64) => ${some}("x.zip", ArchiveKind::Zip, 1_000_000, "aa")${close},
+     (Os::Linux, Arch::X86_64) => ${some}("x.tar.gz", ArchiveKind::TarGz, 1_100_000, "bb")${close},
+     bytes: 740_000_000, kuielab-vocals.onnx", 29_000_000, kim-vocals-q8_0.gguf", 251_000_000,`;
+  for (const text of [pins("", ""), pins("Some(", ")")])
+    assert.deepEqual(addonSizes(() => text, true).karaoke, {
+      windows: 1_000_000,
+      linux: 1_100_000,
+    });
+  const without = (name) => (name === "karaoke" ? "=> None" : pins("", ""));
+  assert.throws(() => addonSizes(without, true), /the size of the karaoke for Windows/);
 });
 
 test("the add-ons are found where each version has them", (t) => {

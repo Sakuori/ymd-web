@@ -90,6 +90,7 @@ const SAMPLE = [
   "/novedades/",
   "/novedades/0.16.0/",
   "/guia/separar/",
+  "/guia/karaoke/",
   "/guia/telegram/",
   "/en/solucion-de-problemas/",
   "/desarrollo/tests-y-ci/",

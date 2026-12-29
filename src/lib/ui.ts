@@ -111,7 +111,7 @@ const es = {
   addons: {
     title: "Add-ons",
     description:
-      "Funciones que puedes sumar a ymd: transcribir, traducir, separar la voz de la música y pedir descargas desde tu teléfono.",
+      "Funciones que puedes sumar a ymd: transcribir, traducir, separar la voz de la música, cantar y pedir descargas desde tu teléfono.",
     lead: "Funciones que puedes sumar a ymd y quitar cuando quieras. Trabajan en tu equipo, sin conexión; solo Telegram usa internet.",
     about: "Qué hace",
     how: "Cómo se usa",
@@ -124,9 +124,11 @@ const es = {
     online: "Los enlaces y los archivos pasan por los servidores de Telegram",
     languages: "Idiomas",
     model: "Modelo",
+    needs: "También necesita",
     systems: "Sistemas",
     noMac:
       "La última versión con instalador para Mac es la {version}, que todavía no trae este add-on.",
+    notForMac: "Este add-on todavía no está para Mac.",
     guide: "Leer la guía",
     all: "Todos los add-ons",
   },
@@ -268,7 +270,7 @@ const en: typeof es = {
   addons: {
     title: "Add-ons",
     description:
-      "Features you can add to ymd: transcribe, translate, split voice from music and ask for downloads from your phone.",
+      "Features you can add to ymd: transcribe, translate, split voice from music, sing and ask for downloads from your phone.",
     lead: "Features you can add to ymd and remove at any time. They work on your computer, offline; only Telegram uses the internet.",
     about: "What it does",
     how: "How to use it",
@@ -281,9 +283,11 @@ const en: typeof es = {
     online: "The links and the files go through Telegram's servers",
     languages: "Languages",
     model: "Model",
+    needs: "It also needs",
     systems: "Systems",
     noMac:
       "The last version with a Mac installer is {version}, which does not have this add-on yet.",
+    notForMac: "This add-on is not for Mac yet.",
     guide: "Read the guide",
     all: "All add-ons",
   },

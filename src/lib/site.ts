@@ -38,16 +38,19 @@ export function day(iso: string, lang: Lang): string {
   return `${get("day")} ${get("month")} ${get("year")}`;
 }
 
-export type AddonId = "transcriber" | "translator" | "separator" | "telegram";
-export const ADDONS: {
+export type AddonId = "transcriber" | "translator" | "separator" | "karaoke" | "telegram";
+interface Addon {
   id: AddonId;
   slug: string;
   /** Version of ymd that brought it: a system whose installer is older does not have it. */
-  since: string;
+  since?: string;
+  /** The systems it is made for, when they are not all. */
+  systems?: System[];
   guide: string;
   /** File names in `src/generated/addons`, by the app's own names of its features. */
   pictures: Record<string, string>;
-}[] = [
+}
+const every: Addon[] = [
   {
     id: "transcriber",
     slug: "transcriptor",
@@ -70,6 +73,13 @@ export const ADDONS: {
     pictures: { captions: "separator-outputs", offline: "separator-private" },
   },
   {
+    id: "karaoke",
+    slug: "karaoke",
+    systems: ["windows", "linux"],
+    guide: "/guia/karaoke/",
+    pictures: { captions: "karaoke-lyrics", offline: "karaoke-private" },
+  },
+  {
     id: "telegram",
     slug: "telegram",
     since: "0.17.0",
@@ -80,6 +90,8 @@ export const ADDONS: {
     },
   },
 ];
+/** Those that the published version of ymd has. */
+export const ADDONS = every.filter(({ id }) => id in texts.es.names);
 
 /** Negative when `a` is older than `b`. */
 export function compare(a: string, b: string): number {
@@ -87,6 +99,6 @@ export function compare(a: string, b: string): number {
   return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
 }
 
-/** The systems whose latest installer brings the add-on. */
-export const systemsWith = (since: string) =>
-  SYSTEMS.filter((system) => compare(installers[system][0].version, since) >= 0);
+/** The systems it is made for and whose latest installer brings it. */
+export const systemsWith = ({ since = "0.0.0", systems = SYSTEMS }: Addon) =>
+  systems.filter((system) => compare(installers[system][0].version, since) >= 0);

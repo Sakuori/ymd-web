@@ -23,21 +23,24 @@ const t = ui[lang].addons;
 const addon = ADDONS.find((one) => one.id === id)!;
 const words = texts[lang].addons[id];
 const name = texts[lang].names[id];
-const systems = systemsWith(addon.since);
+const systems = systemsWith(addon);
 const bytes = ({ windows, linux }: { windows: number; linux: number }) =>
   size(Math.max(windows, linux), lang);
-const { transcriber, translator, separator } = sizes;
+const { transcriber, translator, separator, karaoke } = sizes;
 const download = {
   transcriber: bytes(transcriber),
   translator: fill(t.perLanguage, { size: bytes(translator) }),
   separator: fill(t.best, { size: bytes(separator), best: size(separator.best, lang) }),
+  karaoke: karaoke && bytes(karaoke),
   telegram: t.builtIn,
 }[id];
 const list = new Intl.ListFormat(lang, { type: "conjunction" });
 const facts = [
   [t.size, download],
   ...("languages" in words ? [[t.languages, words.languages]] : []),
-  ...("madeWith" in words ? [[t.model, words.madeWith]] : [[t.internet, t.online]]),
+  ...("needs" in words ? [[t.needs, words.needs]] : []),
+  ...("madeWith" in words ? [[t.model, words.madeWith]] : []),
+  ...(id === "telegram" ? [[t.internet, t.online]] : []),
   [t.systems, list.format(systems.map((s) => ui[lang].systems[s]))],
 ];
 const features = Object.entries(words.features).map(([feature, about]) => ({
@@ -95,7 +98,9 @@ const features = Object.entries(words.features).map(([feature, about]) => ({
         </dl>
         {
           !systems.includes("macos") && (
-            <p class="note">{fill(t.noMac, { version: installers.macos[0].version })}</p>
+            <p class="note">
+              {addon.systems ? t.notForMac : fill(t.noMac, { version: installers.macos[0].version })}
+            </p>
           )
         }
       </section>

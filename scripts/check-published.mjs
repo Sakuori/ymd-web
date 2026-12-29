@@ -35,7 +35,7 @@ async function assets(repo) {
 const version = (name) => /const VERSION: &str = "([^"]+)"/.exec(rust(name))[1];
 const SYSTEMS = { windows: "x86_64-pc-windows", linux: "x86_64-unknown-linux" };
 
-const [speech, transcribe, translate, separate] = await Promise.all([
+const [speech, transcribe, translate, separate, sing] = await Promise.all([
   (async () => {
     const text = rust("transcriber");
     const [, base] = /"(https:\/\/huggingface\.co\/[^"{]+)\{commit\}/.exec(text);
@@ -46,13 +46,15 @@ const [speech, transcribe, translate, separate] = await Promise.all([
   assets("ymd-transcribe"),
   assets("ymd-translate"),
   assets("ymd-separate"),
+  release.addons.karaoke && assets("ymd-karaoke"),
 ]);
-const expected = { transcriber: {}, translator: {}, separator: {} };
+const expected = { transcriber: {}, translator: {}, separator: {}, ...(sing && { karaoke: {} }) };
 for (const [system, target] of Object.entries(SYSTEMS)) {
   expected.transcriber[system] = transcribe(version("transcriber"), target) + speech;
   expected.translator[system] = translate(version("translator"), target);
   expected.separator[system] =
     separate(version("separator"), target) + separate("models-1", "kuielab-vocals");
+  if (sing) expected.karaoke[system] = sing(version("karaoke"), target);
 }
 expected.separator.best = separate("models-1", "kim-vocals");
 
