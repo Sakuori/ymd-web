@@ -337,10 +337,10 @@ Real failures found while developing ymd, their cause and where the fix lives. E
 
 ## A download that wasn't filed looked like it was in the Catalog
 
-- **Symptom:** when the database couldn't keep the entry, only the logs said so. Resuming a playlist skipped that video.
-- **Cause:** the notice of a saved file returned nothing, so the queue never knew about the failure.
-- **Fix:** it returns a `Result`. The row says so (`notFiled`), and that item isn't noted in `saved.txt`, so that resuming tries it again.
-- **Where it lives:** `saved` of `JobEnv` in `src-tauri/core/src/jobs.rs`, and `src-tauri/core/src/jobs/run.rs`.
+- **Symptom:** when the database couldn't keep the entry, only the logs said so. Resuming a playlist skipped that video. With **Skip what's already downloaded** it was always skipped, even when asked for again.
+- **Cause:** the notice of a saved file returned nothing, so the queue never knew about the failure. And yt-dlp notes what it downloads in its archive, knowing nothing of the Catalog.
+- **Fix:** it returns a `Result`. The row and the notice say so (`notFiled`), and that item isn't noted in `saved.txt`, so that resuming tries it again. With **Skip what's already downloaded**, yt-dlp gets a copy of `download-archive.txt`, and it is ymd that notes in the original what is in the Catalog.
+- **Where it lives:** `saved` of `JobEnv` in `src-tauri/core/src/jobs.rs`, `file_saved` in `src-tauri/core/src/jobs/run.rs` and `skip_list` in `src-tauri/core/src/tmp.rs`.
 
 ## A playlist with a very long name couldn't be saved on Linux
 
