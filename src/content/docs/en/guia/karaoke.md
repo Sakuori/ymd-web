@@ -28,13 +28,27 @@ When it ends, the notice says **Ready to sing** or **The lyrics need checking**.
 
 ## Where the lyrics come from
 
-| Option                         | What it is                                                                                              | When it ends     |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------- | ---------------- |
-| **Use the lyrics of the site** | The captions a person wrote. You can only choose it if the site has them and your file is not a section | Ready to sing    |
-| **Paste the lyrics**           | The text you give: one phrase per line and an empty line between verses                                 | You check them   |
-| **Start with a draft**         | What ymd hears, or the site's automatic captions. It usually has mistakes                               | You correct them |
+| Option                 | What it is                                                                                                    | When it ends     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------- |
+| **Find the lyrics**    | The ones a person wrote: the captions of the song's site or, if there are none, the ones you choose in LRCLIB | Ready to sing    |
+| **Paste the lyrics**   | The text you give: one phrase per line and an empty line between verses                                       | You check them   |
+| **Start with a draft** | What ymd hears, or the site's automatic captions. It usually has mistakes                                     | You correct them |
 
-ymd doesn't search for lyrics on the internet. It only asks the site of the song whether it has captions, and only when you open this window or prepare the song.
+### Look in LRCLIB
+
+[LRCLIB](https://lrclib.net) is an open lyrics database that people write, and it needs no account.
+
+1. Choose **Find the lyrics**. If the site of the song already has them, press **Look for others** to look in LRCLIB.
+2. Check **Title and artist**: ymd fills it with the name of the file. The shorter, the better.
+3. Press **Search**. Up to five lyrics come up, with their first lines and whether they last the same as your file.
+4. Choose the ones of your song. If the length is different, they can be of another version, with other words.
+
+If they aren't there, as with many remixes, paste the lyrics or start with a draft. If your file is a section, paste only the part that is heard: LRCLIB has the whole lyrics.
+
+### What leaves your computer
+
+- **The site of the song** is asked whether it has captions when you open this window and when you prepare the song. It isn't asked for a section: the captions are for the whole video.
+- **LRCLIB** gets what the field says when you press **Search**, and which lyrics you chose when you prepare the song. Like any site, it sees your IP address. It doesn't go through the proxy of **Settings → Network**. If you don't search, ymd doesn't connect to LRCLIB.
 
 ## Check the lyrics
 

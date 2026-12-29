@@ -28,13 +28,27 @@ Al terminar, el aviso dice **Lista para cantar** o **Falta revisar la letra**. L
 
 ## De dónde sale la letra
 
-| Opción                      | Qué es                                                                                                          | Al terminar |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------- |
-| **Usar la letra del sitio** | Los subtítulos que escribió una persona. Solo se puede elegir si el sitio los tiene y tu archivo no es un tramo | Ya se canta |
-| **Pegar la letra**          | El texto que tú pongas: una frase por línea y una línea vacía entre estrofas                                    | Se revisa   |
-| **Empezar con un borrador** | Lo que ymd oye, o los subtítulos automáticos del sitio. Suele traer errores                                     | Se corrige  |
+| Opción                      | Qué es                                                                                                        | Al terminar |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------- |
+| **Buscar la letra**         | La que escribió una persona: los subtítulos del sitio de la canción o, si no los hay, la que elijas en LRCLIB | Ya se canta |
+| **Pegar la letra**          | El texto que tú pongas: una frase por línea y una línea vacía entre estrofas                                  | Se revisa   |
+| **Empezar con un borrador** | Lo que ymd oye, o los subtítulos automáticos del sitio. Suele traer errores                                   | Se corrige  |
 
-ymd no busca letras en internet. Solo pregunta al sitio de la canción si tiene subtítulos, y solo cuando abres esta ventana o preparas la canción.
+### Buscar en LRCLIB
+
+[LRCLIB](https://lrclib.net) es una base de letras abierta, que la gente escribe y que no pide cuenta.
+
+1. Elige **Buscar la letra**. Si el sitio de la canción ya la tiene, pulsa **Buscar otra** para mirar en LRCLIB.
+2. Revisa **Título y artista**: ymd lo rellena con el nombre del archivo. Cuanto más corto, mejor.
+3. Pulsa **Buscar**. Salen hasta cinco letras, con sus primeras líneas y si duran lo mismo que tu archivo.
+4. Elige la de tu canción. Si dura otra cosa, puede ser de otra versión, con otras palabras.
+
+Si no aparece, como pasa con muchos remixes, pega la letra o empieza con un borrador. Si tu archivo es un tramo, pega solo la parte que se oye: LRCLIB tiene la letra entera.
+
+### Qué sale de tu equipo
+
+- **Al sitio de la canción**, ymd le pregunta si tiene subtítulos cuando abres esta ventana y cuando preparas la canción. De un tramo no se lo pregunta: los subtítulos son del video entero.
+- **A LRCLIB** le llega lo que diga el campo cuando pulsas **Buscar**, y qué letra elegiste al preparar la canción. Como cualquier sitio, ve tu dirección IP. No pasa por el proxy de **Ajustes → Red**. Si no buscas, ymd no se conecta a LRCLIB.
 
 ## Revisar la letra
 
