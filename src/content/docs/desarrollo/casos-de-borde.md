@@ -295,7 +295,7 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 
 ## Mensajes de un extraño podían dejar sordo al chat
 
-- **Síntoma:** ymd dejaba de recibir enlaces, y **Volver a conectar** no servía hasta pasadas 24 horas.
+- **Síntoma:** ninguno; se encontró al revisar el chat antes de publicarlo. ymd habría dejado de recibir enlaces hasta por 24 horas, aun con **Volver a conectar**.
 - **Causa:** cualquiera puede escribirle a un bot, y cada mensaje ocupa hasta 256 KiB en la respuesta de `getUpdates`. ymd pedía diez a la vez y lee como mucho 1 MiB: con varios muy largos la respuesta no cabía, y al pedirlos otra vez llegaban los mismos.
 - **Solución:** pide tres a la vez, que siempre caben. El tope de lo que se lee y el de cuánto se pide dependen uno del otro.
 - **Dónde está:** `UPDATES` y `ANSWER_MAX` en `src-tauri/core/src/telegram/api.rs`.
@@ -309,7 +309,7 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 
 ## Una copia más ligera pesaba el doble de lo anunciado
 
-- **Síntoma:** el bot ofrecía un video de 26 MB y llegaba uno de 42.
+- **Síntoma:** ninguno; se vio al probar la app antes de publicarla. El bot ofrecía un video de 26 MB y llegaba uno de 42.
 - **Causa:** la cuenta usaba un formato y yt-dlp elegía otro. YouTube ofrece a veces sonido envolvente, que pesa tanto como el video, y formatos que no dicen cuánto pesan.
 - **Solución:** la copia se descarga solo de formatos que dicen su tamaño, en estéreo, y la cuenta usa el más pesado que yt-dlp podría elegir. Las dos reglas tienen que cambiar juntas.
 - **Dónde está:** `fit_format` en `src-tauri/core/src/ytdlp/args.rs` y `size_of` en `src-tauri/core/src/telegram/chat/fit.rs`.

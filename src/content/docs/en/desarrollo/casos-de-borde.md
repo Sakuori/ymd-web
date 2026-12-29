@@ -295,7 +295,7 @@ Real failures found while developing ymd, their cause and where the fix lives. E
 
 ## Messages from a stranger could leave the chat deaf
 
-- **Symptom:** ymd stopped getting links, and **Reconnect** was of no use for 24 hours.
+- **Symptom:** none; it was found when reviewing the chat before it was published. ymd would have stopped getting links for up to 24 hours, even with **Reconnect**.
 - **Cause:** anybody can write to a bot, and each message takes up to 256 KiB in the answer of `getUpdates`. ymd asked for ten at a time and reads 1 MiB at most: with several very long ones the answer didn't fit, and asking again brought the same ones.
 - **Fix:** it asks for three at a time, which always fit. How much is read and how much is asked for depend on each other.
 - **Where:** `UPDATES` and `ANSWER_MAX` in `src-tauri/core/src/telegram/api.rs`.
@@ -309,7 +309,7 @@ Real failures found while developing ymd, their cause and where the fix lives. E
 
 ## A lighter copy took twice what was announced
 
-- **Symptom:** the bot offered a video of 26 MB and one of 42 arrived.
+- **Symptom:** none; it was seen when trying the app before it was published. The bot offered a video of 26 MB and one of 42 arrived.
 - **Cause:** the sum used one format and yt-dlp chose another. YouTube sometimes offers surround sound, which takes as much as the video, and formats that don't say their size.
 - **Fix:** the copy is downloaded only from formats that say their size, in stereo, and the sum uses the largest one yt-dlp could choose. Both rules have to change together.
 - **Where:** `fit_format` in `src-tauri/core/src/ytdlp/args.rs` and `size_of` in `src-tauri/core/src/telegram/chat/fit.rs`.
