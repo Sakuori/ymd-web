@@ -87,6 +87,7 @@ const SAMPLE = [
   "/add-ons/",
   "/add-ons/separador/",
   "/add-ons/telegram/",
+  "/add-ons/karaoke/",
   "/novedades/",
   "/novedades/0.16.0/",
   "/guia/separar/",
