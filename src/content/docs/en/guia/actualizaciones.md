@@ -12,6 +12,8 @@ ymd updates from [GitHub Releases](https://github.com/Sakuori/ymd/releases). Eve
 - If ymd is in the background, you also get a system notification, once per version.
 - **Settings → Advanced → ymd** shows the **Installed version**, a **Check for updates** button and, when a new version is out, what’s new in it.
 
+If the new version has no installer for your system, as happens sometimes on a Mac, **Check for updates** says so, and ymd will tell you when one that has it is out.
+
 If the check fails, try again later or download the latest version from the [releases page](https://github.com/Sakuori/ymd/releases/latest).
 
 ## yt-dlp
