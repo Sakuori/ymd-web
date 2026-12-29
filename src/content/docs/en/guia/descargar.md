@@ -196,6 +196,6 @@ A failed download shows the reason and a button with the direct fix. **Show the 
 | <kbd>Ctrl</kbd>+<kbd>L</kbd>              | Go to the link field                               |
 | <kbd>Ctrl</kbd>+<kbd>V</kbd>              | Paste a link and check it (with the counter empty) |
 | <kbd>Enter</kbd>                          | Download the checked link                          |
-| <kbd>Ctrl</kbd>+<kbd>1</kbd>–<kbd>6</kbd> | Switch section                                     |
+| <kbd>Ctrl</kbd>+<kbd>1</kbd>–<kbd>6</kbd> | Switch section. There are 7 with **Karaoke**       |
 | <kbd>Ctrl</kbd>+<kbd>,</kbd>              | Open Settings                                      |
 | <kbd>?</kbd>                              | Show the shortcut list                             |

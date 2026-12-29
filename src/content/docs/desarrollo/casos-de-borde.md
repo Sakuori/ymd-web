@@ -269,8 +269,15 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 
 - **Síntoma:** al pedir varias separaciones seguidas, a veces empezaba antes la segunda. Se veía sobre todo en una prueba que fallaba de vez en cuando.
 - **Causa:** cada trabajo pedía su turno desde su propia tarea, y nadie asegura en qué orden arrancan las tareas.
-- **Solución:** el turno se pide antes de lanzar la tarea, y lo comparten los tres add-ons. Mientras ymd mira un archivo por primera vez, los que se pidieron después esperan.
+- **Solución:** el turno se pide antes de lanzar la tarea, y lo comparten los add-ons. Mientras ymd mira un archivo por primera vez, los que se pidieron después esperan.
 - **Dónde está:** `take_ticket` y `Runs` en `src-tauri/core/src/addon/runs.rs`.
+
+## Con la ventana escondida, la canción seguía
+
+- **Síntoma:** ninguno; se vio al probar **Karaoke** en una ventana real, antes de publicarlo. Al esconder ymd en la bandeja, nada le decía al núcleo que ya no se veía.
+- **Causa:** en Windows, minimizar una ventana de Tauri da eventos, pero esconderla no. Y no se puede confiar en que la página se entere y deje de dar órdenes.
+- **Solución:** quien esconde la ventana lo avisa, y en cada orden se mira además si se ve. Con la ventana fuera de la vista, el núcleo pausa la canción y no deja pasar **Seguir** ni `alive`. Si el programa no acepta la pausa, se cierra.
+- **Dónde está:** `on_window_event` en `src-tauri/src/shell.rs`, `src-tauri/src/tray.rs` y `in_view` en `src-tauri/core/src/karaoke/sing.rs`.
 
 ## La clave del bot viaja dentro de la dirección
 

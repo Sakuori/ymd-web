@@ -11,7 +11,7 @@ description: The instrumental, the voice or a karaoke video of what you already 
 
 The **Separator** is a ymd add-on: an optional program with a model that tells the voice apart. Install it in the **Add-ons** section; it downloads about 55 MiB. Without it, **Separate voice** isn't there.
 
-Removing it deletes the program and its models, not the files you already saved. While separations are running or queued, it can't be updated or removed.
+Removing it deletes the program and its models, not the files you already saved. While separations or [**Karaoke**](/en/guia/karaoke/) songs are running or queued, it can't be updated or removed.
 
 ## How to do it
 
@@ -19,7 +19,7 @@ Removing it deletes the program and its models, not the files you already saved.
 2. Tick **What to save**: one or several.
 3. Choose **How to separate** and press **Separate**.
 
-The row shows the percentage and how long is left, and the **X** cancels it without leaving anything behind. If you ask for several, they are done one by one, taking turns with the transcripts and without taking up a download slot. When it finishes, the notice offers **Open** and **Open folder**.
+The row shows the percentage and how long is left, and the **X** cancels it without leaving anything behind. If you ask for several, they are done one by one, taking turns with the transcripts and the Karaoke songs, and without taking up a download slot. When it finishes, the notice offers **Open** and **Open folder**.
 
 ## What is saved
 

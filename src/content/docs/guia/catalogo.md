@@ -17,9 +17,10 @@ Cada entrada tiene a la vista **Abrir archivo** y **Mostrar en la carpeta**. El 
 
 - [**Transcribir**](/guia/transcribir/): guarda los subtítulos y el texto de lo que se dice. Después aparece **Abrir texto**.
 - [**Separar voz**](/guia/separar/): guarda el instrumental, la voz o un video de karaoke. Aparece con el add-on **Separador** instalado.
+- [**Cantar**](/guia/karaoke/): la prepara la primera vez y la abre con la letra en pantalla. Aparece con el add-on **Karaoke** instalado, y sigue ahí para una canción ya preparada aunque su archivo no esté.
 - [**Enviar a Telegram**](/guia/telegram/): lo pone en el chat de tu bot, en tu teléfono. Aparece con el add-on **Telegram** activado.
 - **Volver a descargar**, con el mismo enlace. En una lista, solo ese video.
-- **Borrar del catálogo**: quita la anotación, no el archivo.
+- **Borrar del catálogo**: quita la anotación, no el archivo. Si la canción estaba en **Karaoke**, también sale de ahí.
 
 Si moviste o borraste el archivo fuera de ymd, la entrada lo indica con **Archivo movido o borrado**. **Limpiar faltantes** quita de una vez todas esas anotaciones, también las de otras páginas; el botón solo aparece cuando hay alguna.
 

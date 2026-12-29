@@ -11,7 +11,7 @@ description: El instrumental, la voz o un video de karaoke de lo que ya descarga
 
 El **Separador** es un add-on de ymd: un programa opcional con un modelo que distingue la voz. Instálalo en la sección **Add-ons**; se descargan unos 55 MiB. Sin él, **Separar voz** no aparece.
 
-Al quitarlo se borran el programa y sus modelos, no los archivos que ya guardaste. Mientras haya separaciones en curso o en cola, no se puede actualizar ni quitar.
+Al quitarlo se borran el programa y sus modelos, no los archivos que ya guardaste. Mientras haya separaciones o canciones de [**Karaoke**](/guia/karaoke/) en curso o en cola, no se puede actualizar ni quitar.
 
 ## Cómo se hace
 
@@ -19,7 +19,7 @@ Al quitarlo se borran el programa y sus modelos, no los archivos que ya guardast
 2. Marca **Qué guardar**: uno o varios.
 3. Elige **Cómo separar** y pulsa **Separar**.
 
-La fila muestra el porcentaje y cuánto falta, y la **X** lo cancela sin dejar restos. Si pides varios, se hacen uno por uno, turnándose con las transcripciones y sin ocupar el turno de una descarga. Al terminar, el aviso ofrece **Abrir** y **Abrir carpeta**.
+La fila muestra el porcentaje y cuánto falta, y la **X** lo cancela sin dejar restos. Si pides varios, se hacen uno por uno, turnándose con las transcripciones y las canciones de Karaoke, y sin ocupar el turno de una descarga. Al terminar, el aviso ofrece **Abrir** y **Abrir carpeta**.
 
 ## Qué se guarda
 

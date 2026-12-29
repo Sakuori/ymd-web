@@ -10,11 +10,16 @@ import { execFileSync, execSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { addonSizes, depsDir, drawing, installers, parseChangelog } from "./lib/release.mjs";
+import {
+  addonSizes,
+  depsDir,
+  downloadedAddons,
+  drawing,
+  installers,
+  parseChangelog,
+} from "./lib/release.mjs";
 
 const REPO = "Sakuori/ymd";
-// the ones that download something; Telegram comes with ymd and is called that in every language
-const ADDONS = ["transcriber", "translator", "separator"];
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const app = join(root, ".ymd");
 const out = join(root, "src/generated");
@@ -67,11 +72,13 @@ cpSync(join(app, "src/assets/addons"), join(out, "addons"), { recursive: true })
 for (const name of ["isotype.svg", "logotype.svg"])
   writeFileSync(join(out, name), drawing(source(`src/assets/brand/${name}`), name));
 
+const downloaded = downloadedAddons(depsDir(app));
 const texts = {};
 for (const lang of ["es", "en"]) {
   const all = JSON.parse(source(`src/i18n/${lang}.json`));
   const names = {
-    ...Object.fromEntries(ADDONS.map((id) => [id, all.deps[id].name])),
+    ...Object.fromEntries(downloaded.map((id) => [id, all.deps[id].name])),
+    // it comes with ymd and is called that in every language
     telegram: "Telegram",
   };
   texts[lang] = { addons: all.addons, names };
@@ -92,7 +99,10 @@ const release = {
   tag,
   commit,
   installers: installers(upTo, REPO),
-  addons: addonSizes((name) => readFileSync(join(depsDir(app), `${name}.rs`), "utf8")),
+  addons: addonSizes(
+    (name) => readFileSync(join(depsDir(app), `${name}.rs`), "utf8"),
+    downloaded.includes("karaoke"),
+  ),
   texts,
 };
 writeFileSync(join(out, "release.json"), `${JSON.stringify(release, null, 2)}\n`);

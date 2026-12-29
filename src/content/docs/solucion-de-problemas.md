@@ -191,6 +191,44 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 **Arreglo:** pulsa **Reintentar**. Si usabas **Mejor**, **Usar Rápida** no necesita la tarjeta gráfica; actualizar su controlador también puede arreglarlo. Con poca memoria libre, cierra otros programas. Si falla de nuevo, quita el Separador en **Add-ons** e instálalo otra vez. En Windows, el **Control inteligente de aplicaciones** puede bloquearlo, porque el programa no está firmado.
 
+## Karaoke
+
+### Falta Karaoke
+
+`karaoke_missing`. Falta el programa que prepara y hace sonar las canciones, u otro add-on que necesita.
+
+**Arreglo:** pulsa **Instalar y seguir**. ymd descarga solo lo que falta y sigue con la [canción](/guia/karaoke/).
+
+### No se encontró una letra que cantar
+
+`no_lyrics`. El sitio no tiene subtítulos que sirvan, el texto que pegaste no tiene palabras, o no se oyó a nadie cantar.
+
+**Arreglo:** pulsa **Elegir otra letra** y usa **Pegar la letra**.
+
+### La letra es muy larga
+
+`lyrics_too_long`. Caben 20.000 caracteres y 5.000 palabras.
+
+**Arreglo:** pega solo la letra de esa canción.
+
+### La canción dura demasiado
+
+`song_too_long`. Karaoke prepara canciones de hasta 20 minutos.
+
+**Arreglo:** si es parte de un video largo, [descarga solo ese tramo](/guia/descargar/#descargar-solo-un-tramo) y prepáralo.
+
+### No se puede abrir la canción preparada
+
+`song_damaged`. Falta algo de lo que se guardó, o está dañado.
+
+**Arreglo:** usa **Quitar de Karaoke** y prepárala otra vez desde el **Catálogo**.
+
+### Karaoke se detuvo por un error
+
+`karaoke_failed`. El programa falló, tardó demasiado o respondió algo que ymd no reconoce.
+
+**Arreglo:** pulsa **Reintentar**. Con poca memoria o espacio libre, libera un poco antes. Si falla de nuevo, quita Karaoke en **Add-ons** e instálalo otra vez: tus canciones se conservan. En Windows, el **Control inteligente de aplicaciones** puede bloquearlo, porque el programa no está firmado.
+
 ## Telegram
 
 ### Tu bot no responde

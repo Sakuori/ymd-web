@@ -196,6 +196,6 @@ Una descarga fallida muestra el motivo y un botón con el arreglo directo. **Mos
 | <kbd>Ctrl</kbd>+<kbd>L</kbd>              | Ir al campo del enlace                               |
 | <kbd>Ctrl</kbd>+<kbd>V</kbd>              | Pegar un enlace y revisarlo (con el mostrador vacío) |
 | <kbd>Enter</kbd>                          | Descargar el enlace revisado                         |
-| <kbd>Ctrl</kbd>+<kbd>1</kbd>–<kbd>6</kbd> | Cambiar de sección                                   |
+| <kbd>Ctrl</kbd>+<kbd>1</kbd>–<kbd>6</kbd> | Cambiar de sección. Con **Karaoke** instalado son 7  |
 | <kbd>Ctrl</kbd>+<kbd>,</kbd>              | Abrir Ajustes                                        |
 | <kbd>?</kbd>                              | Mostrar la lista de atajos                           |

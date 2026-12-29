@@ -26,7 +26,7 @@ Los tests de integración de Rust no usan la red: ejecutan `src-tauri/core/tests
 | `FAKE_YTDLP_SCRIPT`    | Guion propio, con una instrucción por línea (`out`, `err`, `sleep`, `hang`, `touch`, `cat`, `exit`)                                                                                                                                                                                                    |
 | `FAKE_YTDLP_ARGV_FILE` | Archivo donde registra los argumentos recibidos                                                                                                                                                                                                                                                        |
 
-Copiado con el nombre `ffprobe`, `ffmpeg`, `ymd-transcribe`, `ymd-translate` o `ymd-separate`, hace de ese programa. La cabecera del archivo documenta el resto de opciones.
+Copiado con el nombre `ffprobe`, `ffmpeg`, `ymd-transcribe`, `ymd-translate`, `ymd-separate` o `ymd-karaoke`, hace de ese programa. La cabecera del archivo documenta el resto de opciones. El de Karaoke está aparte, en `support/karaoke.rs`: no suena ni abre ningún micrófono, y puede contestar a las órdenes como el de verdad.
 
 ## CI (`ci.yml`)
 

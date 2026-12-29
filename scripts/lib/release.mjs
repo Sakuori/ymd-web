@@ -80,8 +80,14 @@ function highlights(body) {
   return (short.length > 0 ? short : sections).slice(0, 3);
 }
 
+/** The add-ons of a version that download something. Karaoke is not in the first ones. */
+export function downloadedAddons(deps) {
+  const karaoke = existsSync(join(deps, "karaoke.rs")) ? ["karaoke"] : [];
+  return ["transcriber", "translator", "separator", ...karaoke];
+}
+
 /** Bytes that each add-on downloads, as pinned in the source of the app. */
-export function addonSizes(read) {
+export function addonSizes(read, karaoke = false) {
   const number = (text) => Number(text.replaceAll("_", ""));
   const one = (text, pattern, what) => {
     const match = pattern.exec(text);
@@ -89,7 +95,11 @@ export function addonSizes(read) {
     return number(match[1]);
   };
   const program = (text, os, what) =>
-    one(text, new RegExp(`Os::${os}, Arch::X86_64\\) => \\([^)]*?\\b([0-9_]{6,}),`, "s"), what);
+    one(
+      text,
+      new RegExp(`Os::${os}, Arch::X86_64\\) => (?:Some\\()?\\([^)]*?\\b([0-9_]{6,}),`, "s"),
+      what,
+    );
   const pinned = (name) => {
     const text = read(name);
     return {
@@ -104,9 +114,11 @@ export function addonSizes(read) {
   const separator = pinned("separator");
   const fast = one(separator.text, /kuielab-vocals\.onnx",\s*([0-9_]+),/, "the fast model");
   const best = one(separator.text, /kim-vocals-q8_0\.gguf",\s*([0-9_]+),/, "the best model");
+  const sung = karaoke && pinned("karaoke");
   return {
     transcriber: { windows: transcriber.windows + speech, linux: transcriber.linux + speech },
     translator: { windows: translator.windows, linux: translator.linux },
     separator: { windows: separator.windows + fast, linux: separator.linux + fast, best },
+    ...(karaoke ? { karaoke: { windows: sung.windows, linux: sung.linux } } : {}),
   };
 }
