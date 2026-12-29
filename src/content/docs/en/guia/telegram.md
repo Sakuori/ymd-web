@@ -38,17 +38,46 @@ If you would rather ymd didn't look at the clipboard, use **Paste the key by han
 
 1. On your phone, open the video or the song, press **Share** and choose Telegram and your bot. You can also paste the link in the chat.
 2. The bot answers with a message that it keeps up to date: the title, the **No.** of the download and how far it has got. Its **Cancel** button stops it. If the file was already on its way, it stays on your PC.
-3. When the file arrives in the chat, that message goes away. If something fails, it gives the reason, the same one you would see in ymd; look it up in [Troubleshooting](/en/solucion-de-problemas/).
+3. When the file arrives in the chat, that message goes away. Below the file there are buttons to [ask for it in another format](#asking-for-it-in-another-format). If something fails, it gives the reason, the same one you would see in ymd; look it up in [Troubleshooting](/en/solucion-de-problemas/).
 
 You can also forward your bot a message from another chat or from a channel, even if the link is in the text of a photo or a video.
 
 You can put several links in one message: each one is a download. They all go through the usual queue, so you see them in the [**Ledger**](/en/guia/descargar/#the-ledger) and they stay in the [**Catalog**](/en/guia/catalogo/) of your PC.
 
-### Choosing the format
+### Asking for it in another format
 
-Type `/format` in the chat. The bot shows a button for each preset in **Settings → Presets**: the six that come with ymd and [your own](/en/guia/descargar/#presets).
+Below each file there are buttons:
 
-The one you choose applies to what you ask for in the chat from then on. Until you choose, it is **M4A (AAC)**, and it goes back to that one if you delete the preset you had chosen. The default preset of **Receive** doesn't change.
+- **Video** shows the qualities that video has on the site, from 360p up, and how much each one would weigh. The size is an estimate, and it isn't shown if the site doesn't say it. Only the ones that fit through Telegram appear: with [the API](#files-of-up-to-2-gb) there are more.
+- **Music** shows your audio presets: the ones that come with ymd and [your own](/en/guia/descargar/#presets).
+- **Other formats** opens what ymd can make from that file: [take the voice out or get what it says](#no-voice-lyrics-and-captions).
+
+What you choose in the first two arrives as another file, with the format in its name, like `Concert (480p).mp4`. The first one isn't touched. If your PC already had it in that format, the bot sends it without downloading it again. With a preset of your own it downloads it again, in case you changed it.
+
+The buttons also come with what you send from the **Catalog**, and they keep working after you close ymd. They work for the last 200 files: on an older one, the bot asks you for the link again. A section of a video doesn't have them.
+
+### No voice, lyrics and captions
+
+They are in **Other formats**, and the add-ons of your PC make them:
+
+| Button        | What arrives                                                                                                  | What it uses                                                                                                                   |
+| ------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **No voice**  | From a song, the music alone. From a video, the same video without the voice                                  | The [Separator](/en/guia/separar/), always in **Fast**. Without it, the button doesn't show                                    |
+| **Lyrics**    | What the song says, in a message. If it is very long, in a `.txt` file                                        | The captions of the site or, if there are none, the [Transcriber](/en/guia/transcribir/#on-your-computer-with-the-transcriber) |
+| **Captions**  | The video with its captions in the picture, so any phone shows them                                           | The same as **Lyrics**, and FFmpeg                                                                                             |
+| **Translate** | The same in the language of ymd. If it already was in it, Spanish goes to English and English goes to Spanish | The [Translator](/en/guia/transcribir/#in-another-language-with-the-translator). It is below the lyrics or the captioned video |
+
+A message says how it is going, with its **Cancel** button, and goes away when the result arrives. It is the same work you would see in the **Catalog**: if you had already done it on your PC, the bot only sends it. What is half done when you close ymd begins again when you open it.
+
+The video with captions arrives in 720p at most, or in 480p if that is what fits through Telegram. Adding them takes several minutes for each hour of video. Without [the API](#files-of-up-to-2-gb) a video of about 20 minutes fits, and with it, one of 2 hours. If it is longer, the captions come separately, in an `.srt` file, and the bot tells you.
+
+Nothing is installed or replaced from the chat. If an add-on is missing, the bot says which one, and you install it in **Add-ons**, on your PC. If the folder already has a file with that name, ymd asks you what to do in its window.
+
+### Changing the usual format
+
+What you ask for arrives as **M4A (AAC)** until you change it. To change it, ask for a file in the format you want and tap **Always ask for this**, the button that comes with it.
+
+It applies to what you ask for in the chat from then on. If it was a preset of your own and you delete it, it goes back to **M4A (AAC)**. The default preset of **Receive** doesn't change.
 
 ### With the PC off
 
