@@ -283,8 +283,15 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 
 - **Síntoma:** ninguno; se evitó al diseñar **Enviar a Telegram**.
 - **Causa:** si la conexión se corta después de entregar el archivo y antes de la respuesta, o Telegram contesta con un error suyo (5xx), ymd no sabe si lo aceptó.
-- **Solución:** ymd reintenta por su cuenta lo que no se entregó entero. En el otro caso, el aviso pide mirar el chat antes de repetir.
+- **Solución:** ymd reintenta por su cuenta lo que no se entregó entero. En el otro caso, el aviso pide mirar el chat antes de repetir. Con la API no hace falta: cada mensaje lleva un número propio, y Telegram lo crea una sola vez aunque se le pida varias.
 - **Dónde está:** `whole` en `src-tauri/core/src/telegram/api.rs` y `deliver` en `src-tauri/core/src/telegram/sends.rs`.
+
+## Alguien en medio de la red podía dejar ymd ocupado
+
+- **Síntoma:** ninguno; se encontró al revisar `grammers` antes de usarlo para los archivos de más de 50 MB.
+- **Causa:** antes de acordar la clave, cualquiera entre ymd y Telegram puede contestar lo que quiera. `grammers` 0.12 descompone sin mirarlo el número que recibe: con uno muy pequeño no termina nunca, y con otras respuestas mal hechas se detiene con un `panic`. No permitía leer ni cambiar nada.
+- **Solución:** ymd hace el saludo paso a paso. Comprueba ese número antes de usarlo, pone un límite de tiempo a cada espera y trata un `panic` como un corte más. La prueba `an_impostor_gets_nowhere` contesta como lo haría un impostor.
+- **Dónde está:** `agree`, `is_product` y `contained` en `src-tauri/core/src/telegram/direct.rs`.
 
 ## Un MP3 llegaba a Telegram sin su portada
 

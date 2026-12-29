@@ -283,8 +283,15 @@ Real failures found while developing ymd, their cause and where the fix lives. E
 
 - **Symptom:** none; it was avoided when designing **Send to Telegram**.
 - **Cause:** if the connection drops after the file is delivered and before the answer, or Telegram answers with an error of its own (5xx), ymd doesn't know whether it took it.
-- **Fix:** ymd tries again by itself what was not delivered whole. In the other case, the notice asks to look at the chat before repeating.
+- **Fix:** ymd tries again by itself what was not delivered whole. In the other case, the notice asks to look at the chat before repeating. With the API there is no need: each message has a number of its own, and Telegram creates it only once, however many times it is asked to.
 - **Where:** `whole` in `src-tauri/core/src/telegram/api.rs` and `deliver` in `src-tauri/core/src/telegram/sends.rs`.
+
+## Somebody in the middle of the network could keep ymd busy
+
+- **Symptom:** none; it was found when reviewing `grammers` before using it for the files over 50 MB.
+- **Cause:** before the key is agreed on, anybody between ymd and Telegram can answer whatever they like. `grammers` 0.12 takes apart the number it gets without looking at it: with a very small one it never ends, and with other malformed answers it stops with a `panic`. It didn't let anybody read or change anything.
+- **Fix:** ymd does the handshake step by step. It checks that number before using it, puts a time limit on every wait and treats a `panic` as one more cut. The `an_impostor_gets_nowhere` test answers as an impostor would.
+- **Where:** `agree`, `is_product` and `contained` in `src-tauri/core/src/telegram/direct.rs`.
 
 ## An MP3 reached Telegram without its cover
 

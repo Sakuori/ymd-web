@@ -77,9 +77,6 @@ export const ADDONS: {
     pictures: {
       phone: "telegram-share",
       catalog: "telegram-catalog",
-      // what 0.17 called them
-      captions: "telegram-catalog",
-      offline: "telegram-share",
     },
   },
 ];

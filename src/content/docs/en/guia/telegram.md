@@ -13,9 +13,22 @@ The bot is yours alone, and free. There is no ymd server in between: your PC tal
 
 You do it only once, in **Add-ons → Telegram → Turn on**. You need Telegram on the PC or on the phone.
 
+ymd asks how you want to use it:
+
+| What changes             | With a bot       | With a bot and the API   |
+| ------------------------ | ---------------- | ------------------------ |
+| Limit per file           | 50 MB            | About 2 GB               |
+| Larger audio             | Arrives in parts | Arrives whole            |
+| Signing up with Telegram | Not needed       | Once, at my.telegram.org |
+| Steps                    | 2                | 3                        |
+
+Either way the bot is yours, and ymd never signs in to your personal account. If in doubt, start **With a bot**: the API [can be added later](#files-of-up-to-2-gb) without creating another one.
+
 **1. Create your bot.** Press **Open BotFather**, the Telegram bot that creates bots, and then **Create a New Bot**. ymd gives you the two values it asks for, with a button to copy each one. Press **Create Bot** and copy the key: ymd detects it and goes on by itself. On macOS, come back to the ymd window after copying it.
 
-**2. Link your account.** Press **Open my bot** and, in the chat, **Start**. That tells ymd who you are. The link works only once and expires in 10 minutes.
+**2. Set up the API**, only if you chose it. It is explained in [Files of up to 2 GB](#files-of-up-to-2-gb).
+
+**3. Link your account.** Press **Open my bot** and, in the chat, **Start**. That tells ymd who you are. The link works only once and expires in 10 minutes.
 
 Once the bot writes that your account is linked, you can send it the first link.
 
@@ -54,20 +67,42 @@ If you closed ymd with a request from the chat half done, it goes on by itself t
 
 In the [**Catalog**](/en/guia/catalogo/), open the row's **⋯** menu (**More actions**) and choose **Send to Telegram**. The row shows the percentage, and the **X** cancels it. If you ask for several, they go one by one, without taking the turn of a download.
 
-If the connection drops, ymd keeps trying by itself for a while. Trying again audio in parts goes on from the one that is missing. Closing ymd cancels what you send from here.
+If the connection drops, ymd keeps trying by itself for a while. A file over 50 MB goes on from where it was, and audio in parts, from the one that is missing. Closing ymd cancels what you send from here.
 
 ## Up to 50 MB per file
 
-That is Telegram's limit for the files a bot sends.
+That is Telegram's limit for the files a bot sends. With [the API](#files-of-up-to-2-gb) it is about 2 GB.
 
-| File                                  | What happens                                                                     |
+| File, without the API                 | What happens                                                                     |
 | ------------------------------------- | -------------------------------------------------------------------------------- |
 | Up to 50 MB                           | It arrives whole                                                                 |
 | Larger audio                          | It arrives in parts, with no loss. In the Catalog, the menu says how many        |
 | A larger video, asked for in the chat | It stays on your PC, and the bot offers you a quality that fits, if there is one |
-| A larger video, from the Catalog      | It can't be sent. Download it again with a lighter preset                        |
+| A larger video, from the Catalog      | It needs the API, or downloading it again with a lighter preset                  |
 
 The bot's button gives the quality and how much it would weigh, which is an estimate. If you press it, ymd downloads another file, with its own **No.** and the quality in its name, like `Concert (480p).mp4`. The first one isn't touched.
+
+## Files of up to 2 GB
+
+With **Telegram's API**, your bot sends files of up to about 2 GB, whole. A video in MP4 plays in the chat; one in MKV or WebM arrives as a file. It is free, but Telegram asks you to register an app with your phone number.
+
+Choose **With a bot and the API** when you turn the add-on on. If you already use it, open **Add-ons → Telegram** and, in **Telegram's API**, press **Set up**.
+
+1. Press **Open my.telegram.org**, sign in with your number and choose **API development tools**. The login code arrives in Telegram, not by SMS.
+2. Create the app with the two values ymd gives you, **App title** and **Short name**, and the platform **Desktop**. The rest is optional. If you already have one, use its details: Telegram allows only one per number.
+3. Copy the **api_id** and the **api_hash** into ymd and press **Save**. ymd tries them with Telegram before keeping them.
+
+The API is only used for what is over 50 MB; the rest goes on as before. How long it takes depends on your **upload** speed: with 10 Mbps, 1 GB is about 15 minutes.
+
+To stop using it, press **Remove the API** in the same card. The details are deleted from your computer and the bot goes on, with its 50 MB.
+
+:::note
+These files go straight to Telegram's servers, without going through the system proxy. On a network that only lets traffic out through a proxy, the bot may work and the API may not.
+:::
+
+### If Telegram rejects the details
+
+The card says **Telegram rejected the API details**. ymd deletes them and goes back to 50 MB by itself: songs keep arriving, and large audio, in parts. Press **Set up** to enter them again, or **Go on with only the bot**.
 
 ## If the bot doesn't answer
 
@@ -84,13 +119,14 @@ Check that the PC is on and ymd open. If so, open **Add-ons → Telegram**: when
 
 - **It goes through Telegram.** This is the only add-on that uses the internet: the links you send, the files and their titles go through Telegram's servers, and chats with bots have no end-to-end encryption. While it is off, ymd doesn't connect to Telegram.
 - **The bot key** is kept in your system's keychain and nowhere else. ymd never shows it again or writes it in its logs. If your system has no keychain, it lasts until you close ymd.
+- **The API details** (`api_id` and `api_hash`) are kept in the same way as the key. ymd signs in to Telegram as your bot, not as you: it can't see your chats or your contacts. The session is only in memory and ends when you turn Telegram off or close ymd.
 - **Only your account.** The bot answers nobody else, and only sends what you ask for in the chat or choose in the Catalog. Its messages carry no folders, cookies or accounts.
 - **Look after your Telegram account.** Whoever gets into it can ask for downloads, and ymd makes them with your cookies and saved accounts, if you have them on. They can't see them.
-- **Don't share the key.** Whoever has it can write to you as the bot and read what you write to it, but can't ask ymd for downloads. If you think somebody saw it, change it in BotFather and turn Telegram on again.
+- **Don't share the key.** Whoever has it can write to you as the bot and read what you write to it, but can't ask ymd for downloads. If you think somebody saw it, change it in BotFather and turn Telegram on again. Don't share the `api_hash` either: Telegram ties it to your phone number.
 
 ## Turning it off
 
-**Add-ons → Telegram → Turn off** deletes the key from your computer, stops connecting and cancels anything it is sending. The downloads that were already in the queue go on, like any other. The bot stays in your Telegram account; if you no longer want it, delete it in BotFather.
+**Add-ons → Telegram → Turn off** deletes the key and the API details from your computer, stops connecting and cancels anything it is sending. The downloads that were already in the queue go on, like any other. The bot stays in your Telegram account; if you no longer want it, delete it in BotFather.
 
 :::caution
 It is for personal use. Telegram may suspend a bot that hands out copyrighted content.

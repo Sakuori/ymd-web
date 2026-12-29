@@ -219,15 +219,21 @@ Mandas un enlace al chat y no pasa nada. Puede que la PC esté apagada o ymd cer
 
 ### El archivo es muy grande para tu bot
 
-`telegram_too_large`. Un bot puede enviar [hasta 50 MB por archivo](/guia/telegram/#hasta-50-mb-por-archivo). Un audio más grande va en partes; un video, no.
+`telegram_too_large`. Un bot puede enviar [hasta 50 MB por archivo](/guia/telegram/#hasta-50-mb-por-archivo), o unos 2 GB con la API. Un audio más grande va en partes; un video, no.
 
-**Arreglo:** descarga el video otra vez con un preajuste más ligero, como MP4 720p. Si lo pides desde el chat, el bot te ofrece una calidad que quepa, si la hay.
+**Arreglo:** [configura la API](/guia/telegram/#archivos-de-hasta-2-gb), o descarga el video otra vez con un preajuste más ligero, como MP4 720p. Si lo pides desde el chat, el bot te ofrece una calidad que quepa, si la hay.
+
+### Telegram no acepta los datos de la API
+
+`telegram_api`. El `api_id` o el `api_hash` están incompletos o no son correctos, o Telegram dejó de aceptarlos.
+
+**Arreglo:** en **Add-ons → Telegram**, en **API de Telegram**, pulsa **Configurar** y cópialos otra vez desde my.telegram.org. Mientras tanto, tu bot envía archivos de hasta 50 MB.
 
 ### No se pudo conectar con Telegram
 
 `telegram_unreachable`. No hay conexión, o tu red bloquea Telegram. También sale si la conexión se cortó con el archivo ya entregado: ymd no lo repite solo, para que no te llegue dos veces.
 
-**Arreglo:** mira si el archivo está en el chat. Si no, pulsa **Reintentar**.
+**Arreglo:** mira si el archivo está en el chat. Si no, pulsa **Reintentar**. Si solo falla con archivos de más de 50 MB, tu red puede estar bloqueando [la API](/guia/telegram/#archivos-de-hasta-2-gb), que no usa el proxy del sistema.
 
 ### Algo falló con Telegram
 
