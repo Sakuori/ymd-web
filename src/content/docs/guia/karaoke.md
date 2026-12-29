@@ -22,7 +22,7 @@ También usa **ffmpeg**, que está en [**Dependencias**](/dependencias/).
 2. Elige [de dónde sale la letra](#de-dónde-sale-la-letra).
 3. Pulsa **Preparar**, o **Descargar y preparar** si falta el Separador.
 
-Tarda unos minutos, según tu equipo. El avance se ve en la fila del **Catálogo** y en **Karaoke**, y la **X** lo cancela sin dejar restos. Se prepara una canción a la vez, por turnos con las transcripciones y las separaciones, y puedes seguir usando ymd.
+Tarda unos minutos, según tu equipo: una canción de 3 minutos y medio, cerca de 1 minuto en una PC con tarjeta gráfica. El avance se ve en la fila del **Catálogo** y en **Karaoke**, y la **X** lo cancela sin dejar restos. Se prepara una canción a la vez, por turnos con las transcripciones y las separaciones, y puedes seguir usando ymd.
 
 Al terminar, el aviso dice **Lista para cantar** o **Falta revisar la letra**. Las demás veces, **Cantar** la abre directamente.
 
@@ -51,6 +51,8 @@ Puedes volver cuando quieras: **Karaoke → ⋯ → Revisar la letra**.
 
 La letra ocupa toda la ventana: la línea que toca, en grande, y la siguiente debajo. Cada palabra se pinta cuando le toca. Donde ymd no está seguro de cada palabra, se pinta la línea entera.
 
+Por ahora Karaoke no usa el micrófono ni da puntos.
+
 Abajo hay dos volúmenes, **Música** y **Voz original**. Deja un poco de voz si te sirve de guía.
 
 | Tecla              | Qué hace                                      |
@@ -62,7 +64,7 @@ Si minimizas ymd o lo escondes en la bandeja, la canción se pausa. Al volver, p
 
 ## Qué se guarda y cómo se quita
 
-ymd guarda la música, la voz y la letra con sus tiempos en su carpeta de datos, no junto al original, que no se toca. La canción se puede cantar aunque borres su archivo.
+ymd guarda la música, la voz y la letra con sus tiempos en su carpeta de datos, no junto al original, que no se toca. Son unos 5 MB por canción. La canción se puede cantar aunque borres su archivo.
 
 - **Quitar de Karaoke**, en el menú **⋯** de la canción, borra lo preparado y la letra que hayas corregido. La canción sigue en el **Catálogo**.
 - Al borrarla del **Catálogo**, también sale de Karaoke. Pasa lo mismo con **Limpiar faltantes** y **Vaciar catálogo**.

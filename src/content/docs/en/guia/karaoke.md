@@ -22,7 +22,7 @@ It also uses **ffmpeg**, which is in [**Dependencies**](/en/dependencias/).
 2. Choose [where the lyrics come from](#where-the-lyrics-come-from).
 3. Press **Prepare**, or **Download and prepare** if the Separator is missing.
 
-It takes a few minutes, depending on your computer. You can follow it in the row of the **Catalog** and in **Karaoke**, and the **X** cancels it without leaving anything behind. One song is prepared at a time, taking turns with the transcripts and the separations, and you can go on using ymd.
+It takes a few minutes, depending on your computer: a song of 3 and a half minutes, about 1 minute in a PC with a graphics card. You can follow it in the row of the **Catalog** and in **Karaoke**, and the **X** cancels it without leaving anything behind. One song is prepared at a time, taking turns with the transcripts and the separations, and you can go on using ymd.
 
 When it ends, the notice says **Ready to sing** or **The lyrics need checking**. From then on, **Sing** opens it right away.
 
@@ -51,6 +51,8 @@ You can come back at any time: **Karaoke → ⋯ → Check the lyrics**.
 
 The lyrics take the whole window: the line to sing, in large type, and the next one below. Each word is painted when its moment comes. Where ymd is not sure of each word, the whole line is painted.
 
+For now Karaoke doesn't use the microphone or give points.
+
 At the bottom there are two volumes, **Music** and **Original voice**. Leave some voice if it helps you as a guide.
 
 | Key              | What it does                                               |
@@ -62,7 +64,7 @@ If you minimize ymd or hide it in the tray, the song pauses. When you come back,
 
 ## What is saved and how to remove it
 
-ymd keeps the music, the voice and the lyrics with their times in its data folder, not next to the original, which is not touched. You can sing the song even if you delete its file.
+ymd keeps the music, the voice and the lyrics with their times in its data folder, not next to the original, which is not touched. It is about 5 MB per song. You can sing the song even if you delete its file.
 
 - **Remove from Karaoke**, in the **⋯** menu of the song, deletes what was prepared and the lyrics you corrected. The song stays in the **Catalog**.
 - When you delete it from the **Catalog**, it leaves Karaoke too. The same goes for **Clear missing** and **Empty catalog**.
