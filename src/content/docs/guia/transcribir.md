@@ -56,7 +56,7 @@ El **Transcriptor** es un add-on de ymd: un programa opcional, con un modelo que
 
 Está pensado para voz: con música o canciones acierta poco.
 
-El modelo es [Parakeet Ultra](https://huggingface.co/handy-computer/parakeet-ultra-gguf), de NVIDIA, con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), en el formato que publica handy-computer. El programa es [ymd-transcribe](https://github.com/Sakuori/ymd-transcribe), de código abierto. ymd lleva dentro el tamaño y la suma SHA-256 de los dos, así que solo acepta esos archivos; sus versiones nuevas llegan con las de ymd.
+El modelo es [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra), de Moondream, hecho a partir de un modelo de NVIDIA, con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), en el [formato que publica handy-computer](https://huggingface.co/handy-computer/parakeet-ultra-gguf). El programa es [ymd-transcribe](https://github.com/Sakuori/ymd-transcribe), de código abierto. ymd lleva dentro el tamaño y la suma SHA-256 de los dos, así que solo acepta esos archivos; sus versiones nuevas llegan con las de ymd.
 
 El Transcriptor no está disponible en los equipos con Windows o Linux y procesador ARM. Ahí solo se usan los subtítulos del sitio.
 
