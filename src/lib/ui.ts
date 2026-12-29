@@ -111,7 +111,7 @@ const es = {
   addons: {
     title: "Add-ons",
     description:
-      "Funciones que puedes sumar a ymd: transcribir, traducir, separar la voz de la música y enviar archivos a tu teléfono.",
+      "Funciones que puedes sumar a ymd: transcribir, traducir, separar la voz de la música y pedir descargas desde tu teléfono.",
     lead: "Funciones que puedes sumar a ymd y quitar cuando quieras. Trabajan en tu equipo, sin conexión; solo Telegram usa internet.",
     about: "Qué hace",
     how: "Cómo se usa",
@@ -121,7 +121,7 @@ const es = {
     best: "{size}, y {best} más si eliges Mejor",
     builtIn: "Ninguna: ya viene en ymd",
     internet: "Internet",
-    online: "Los archivos pasan por los servidores de Telegram",
+    online: "Los enlaces y los archivos pasan por los servidores de Telegram",
     languages: "Idiomas",
     model: "Modelo",
     systems: "Sistemas",
@@ -268,7 +268,7 @@ const en: typeof es = {
   addons: {
     title: "Add-ons",
     description:
-      "Features you can add to ymd: transcribe, translate, split voice from music and send files to your phone.",
+      "Features you can add to ymd: transcribe, translate, split voice from music and ask for downloads from your phone.",
     lead: "Features you can add to ymd and remove at any time. They work on your computer, offline; only Telegram uses the internet.",
     about: "What it does",
     how: "How to use it",
@@ -278,7 +278,7 @@ const en: typeof es = {
     best: "{size}, and {best} more if you choose Best",
     builtIn: "None: it comes with ymd",
     internet: "Internet",
-    online: "The files go through Telegram's servers",
+    online: "The links and the files go through Telegram's servers",
     languages: "Languages",
     model: "Model",
     systems: "Systems",

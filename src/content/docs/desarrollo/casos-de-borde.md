@@ -293,6 +293,34 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 - **Solución:** `-ss` solo se usa con los videos. La prueba `real_ffmpeg_finds_the_cover` recorre todos los formatos con portada y se ejecuta a mano, con `YMD_TEST_FFMPEG`.
 - **Dónde está:** `picture` en `src-tauri/core/src/telegram/media.rs`.
 
+## Mensajes de un extraño podían dejar sordo al chat
+
+- **Síntoma:** ymd dejaba de recibir enlaces, y **Volver a conectar** no servía hasta pasadas 24 horas.
+- **Causa:** cualquiera puede escribirle a un bot, y cada mensaje ocupa hasta 256 KiB en la respuesta de `getUpdates`. ymd pedía diez a la vez y lee como mucho 1 MiB: con varios muy largos la respuesta no cabía, y al pedirlos otra vez llegaban los mismos.
+- **Solución:** pide tres a la vez, que siempre caben. El tope de lo que se lee y el de cuánto se pide dependen uno del otro.
+- **Dónde está:** `UPDATES` y `ANSWER_MAX` en `src-tauri/core/src/telegram/api.rs`.
+
+## Desactivar Telegram podía dejar su archivo
+
+- **Síntoma:** al desactivar el add-on justo cuando anotaba algo, `telegram.json` volvía a aparecer con el nombre de la cuenta. La clave sí se borraba.
+- **Causa:** cancelar una tarea de Tokio no detiene lo que ya corre en `spawn_blocking`. El turno para escribir se soltaba con la tarea, y la escritura terminaba después del borrado.
+- **Solución:** la escritura se queda con el turno hasta terminar (`lock_owned`), y desactivar espera.
+- **Dónde está:** `write_down` en `src-tauri/core/src/telegram/mod.rs`.
+
+## Una copia más ligera pesaba el doble de lo anunciado
+
+- **Síntoma:** el bot ofrecía un video de 26 MB y llegaba uno de 42.
+- **Causa:** la cuenta usaba un formato y yt-dlp elegía otro. YouTube ofrece a veces sonido envolvente, que pesa tanto como el video, y formatos que no dicen cuánto pesan.
+- **Solución:** la copia se descarga solo de formatos que dicen su tamaño, en estéreo, y la cuenta usa el más pesado que yt-dlp podría elegir. Las dos reglas tienen que cambiar juntas.
+- **Dónde está:** `fit_format` en `src-tauri/core/src/ytdlp/args.rs` y `size_of` en `src-tauri/core/src/telegram/chat/fit.rs`.
+
+## Un enlace de lista bajaba la lista entera
+
+- **Síntoma:** con **Playlists completas** apagado, el enlace de una lista descargaba todos sus videos.
+- **Causa:** `--no-playlist` solo decide cuando el enlace es de un video y de una lista a la vez. Si es solo de una lista, yt-dlp la baja completa.
+- **Solución:** se añade `--playlist-items 1`.
+- **Dónde está:** `playlist_args` en `src-tauri/core/src/ytdlp/args.rs`.
+
 ## Dos videos con el mismo título se quedaban en uno
 
 - **Síntoma:** ninguno; se evitó al quitar el identificador del nombre predeterminado.

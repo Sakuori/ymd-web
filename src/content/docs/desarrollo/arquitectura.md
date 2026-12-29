@@ -65,9 +65,11 @@ La interfaz nunca pasa rutas para abrir: `open_item` recibe un id o una carpeta 
 - **`separate/`**: la voz y la música de un archivo del catálogo, por turnos con las transcripciones.
   - `engine.rs`: ejecuta [ymd-separate](https://github.com/Sakuori/ymd-separate) y comprueba lo que devuelve. Su `PROTOCOL.md` describe la conversación.
   - `media.rs`: hace los archivos con ffmpeg, con las etiquetas y la carátula del original. `names.rs` les da nombre, y por él reconoce lo que un archivo ya tiene hecho.
-- **`telegram/`**: envía archivos del catálogo a la persona, por su propio bot. Es el único add-on sin programa aparte, y el único que usa la red. Apagado no se conecta; encendido no abre ningún puerto.
+- **`telegram/`**: descarga lo que la persona pide desde su teléfono y le envía archivos del catálogo, por su propio bot. Es el único add-on sin programa aparte, y el único que usa la red. Apagado no se conecta; encendido escucha el chat sin abrir ningún puerto.
   - `mod.rs`: encender, vincular y apagar. `key.rs`: la clave, que solo vive en el llavero. `link.rs`: el código de un solo uso y de quién se acepta.
   - `api.rs`: habla con `api.telegram.org`, sin redirecciones, con respuestas de hasta 1 MiB, y quita la clave de cada error. `sends.rs`: los envíos, uno a la vez y aparte de la cola de descargas. `media.rs`: portada, duración y las partes de un audio largo.
+  - `chat/`: pide los mensajes a Telegram con una petición larga a la vez y solo atiende a la cuenta vinculada. Cada enlace pasa la misma comprobación que los del navegador y llega a la cola por el puerto `TelegramEnv`. Después sigue la descarga, con lo que cuenta `news.rs`, y edita su mensaje cada 5 s como mucho. `words.rs` tiene lo que dice el bot, y `fit.rs` elige la calidad de un video que no cabe: se descarga con un preajuste `fit-…` de `settings.rs`, que no sale en **Ajustes**.
+  - Si deja de escuchar, `TelegramStatus.chatTrouble` dice por qué. Sin conexión reintenta solo; en los demás casos, el comando `telegram_listen` vuelve a empezar, salvo que la clave ya no sirva.
 - **`settings.rs`**: ajustes en JSON, saneados al leer.
 - **`auth/`**: navegadores y perfiles, cookies, llavero del sistema, ayudante `--netrc-cmd`, y el host nativo del [puente de cookies](/desarrollo/puente-de-cookies/) con su registro en los navegadores.
 - **`diagnostics/`**: registros locales en JSON, sin datos sensibles, su retención y el zip de **Exportar diagnóstico**. Nada se envía por red.

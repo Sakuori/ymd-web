@@ -1,13 +1,13 @@
 ---
-title: Enviar a Telegram
+title: Pedir descargas desde el teléfono
 sidebar:
-  label: Enviar a Telegram
-description: Los archivos del Catálogo en tu teléfono, por un bot de Telegram que es solo tuyo.
+  label: Telegram
+description: Mándale un enlace a tu bot de Telegram y te devuelve el archivo. También envía los del Catálogo.
 ---
 
-**Enviar a Telegram** pone en tu teléfono un archivo de tu **Catálogo**. Te llega al chat de un bot que es solo tuyo, con su título y su portada. Ahí puedes oírlo o verlo, guardarlo o reenviarlo.
+Con el add-on **Telegram**, le mandas un enlace a tu bot desde el teléfono, tu PC lo descarga y el archivo te llega al chat, con su título y su portada. También puedes [enviar uno que ya está en tu **Catálogo**](#enviar-un-archivo-del-catálogo).
 
-Es gratis y no hay ningún servidor de ymd en medio: tu PC habla directo con Telegram. Para enviar, tiene que estar encendida y con ymd abierto.
+El bot es solo tuyo y gratis. No hay ningún servidor de ymd en medio: tu PC habla directo con Telegram. Para descargar y enviar, tiene que estar encendida y con ymd abierto, aunque sea [en la bandeja del sistema](/guia/descargar/#al-cerrar-la-ventana).
 
 ## Activarlo
 
@@ -17,34 +17,78 @@ Se hace una sola vez, en **Add-ons → Telegram → Activar**. Necesitas Telegra
 
 **2. Vincula tu cuenta.** Pulsa **Abrir mi bot** y, en el chat, **Iniciar**. Así ymd sabe quién eres. El enlace sirve una sola vez y vence en 10 minutos.
 
+Cuando el bot te escribe que tu cuenta quedó vinculada, ya puedes mandarle el primer enlace.
+
 Si prefieres que ymd no mire el portapapeles, usa **Pegar la clave a mano**. Solo lo mira mientras esa ventana está abierta, y borra la clave de ahí al guardarla.
 
-## Enviar un archivo
+## Mandarle un enlace
+
+1. En el teléfono, abre el video o la canción, pulsa **Compartir** y elige Telegram y tu bot. También puedes pegar el enlace en el chat.
+2. El bot responde con un mensaje que se va actualizando: el título, el **N.º** de la descarga y por dónde va. Su botón **Cancelar** la detiene. Si el archivo ya iba en camino, se queda en tu PC.
+3. Cuando el archivo llega al chat, ese mensaje desaparece. Si algo falla, dice el motivo, el mismo que verías en ymd; búscalo en [Solución de problemas](/solucion-de-problemas/).
+
+Puedes poner varios enlaces en un mismo mensaje: cada uno es una descarga. Todas pasan por la cola de siempre, así que las ves en el [**Registro**](/guia/descargar/#el-registro) y quedan en el [**Catálogo**](/guia/catalogo/) de tu PC.
+
+### Elegir el formato
+
+Escribe `/formato` en el chat. El bot muestra un botón por cada preajuste de **Ajustes → Preajustes**: los seis de ymd y [los tuyos](/guia/descargar/#preajustes).
+
+El que elijas vale para lo que pidas desde el chat a partir de ese momento. Mientras no elijas, es **M4A (AAC)**, y a ese vuelve si borras el preajuste que habías elegido. El preajuste predeterminado de **Recibir** no cambia.
+
+### Con la PC apagada
+
+Telegram guarda tus pedidos hasta 24 horas, y ymd los atiende al abrirse. Si pasó más tiempo, mándalos otra vez.
+
+Si cerraste ymd con un pedido del chat a medias, sigue solo la próxima vez que lo abras.
+
+### Lo que no hace
+
+- **Listas enteras.** Si el enlace es de un video dentro de una lista, descarga ese video. Si es de la lista, solo el primero. Para traerla completa, pégala en [**Recibir**](/guia/descargar/#playlists).
+- **Mensajes reenviados.** No cuentan como un pedido: el bot te pide que copies el enlace y se lo mandes tú.
+- **Contraseñas, carpetas y otras opciones.** Un video con contraseña o un tramo se piden en **Recibir**.
+- **Más de 50 pedidos a la vez.** Con 50 sin terminar, espera a que acabe alguno y manda el enlace otra vez.
+
+## Enviar un archivo del Catálogo
 
 En el [**Catálogo**](/guia/catalogo/), abre el menú **⋯** (**Más acciones**) de la fila y elige **Enviar a Telegram**. La fila muestra el porcentaje, y la **X** lo cancela. Si pides varios, van uno por uno, sin ocupar el turno de una descarga.
 
-Si se corta la conexión, ymd vuelve a intentarlo solo durante un rato. Al reintentar un audio en partes, sigue por la que falta. Cerrar ymd cancela lo que esté enviando.
+Si se corta la conexión, ymd vuelve a intentarlo solo durante un rato. Al reintentar un audio en partes, sigue por la que falta. Cerrar ymd cancela lo que envías desde aquí.
 
 ## Hasta 50 MB por archivo
 
 Es el límite de Telegram para los archivos que envía un bot.
 
-| Archivo             | Qué pasa                                                            |
-| ------------------- | ------------------------------------------------------------------- |
-| Hasta 50 MB         | Llega entero                                                        |
-| Un audio más grande | Llega en partes, sin perder calidad. El menú dice en cuántas        |
-| Un video más grande | No se puede enviar. Descárgalo otra vez con un preajuste más ligero |
+| Archivo                                | Qué pasa                                                                     |
+| -------------------------------------- | ---------------------------------------------------------------------------- |
+| Hasta 50 MB                            | Llega entero                                                                 |
+| Un audio más grande                    | Llega en partes, sin perder calidad. En el Catálogo, el menú dice en cuántas |
+| Un video más grande, pedido en el chat | Se queda en tu PC, y el bot te ofrece una calidad que quepa, si la hay       |
+| Un video más grande, desde el Catálogo | No se puede enviar. Descárgalo otra vez con un preajuste más ligero          |
+
+El botón del bot dice la calidad y cuánto pesaría, que es un cálculo aproximado. Si lo pulsas, ymd descarga otro archivo, con su propio **N.º** y la calidad en el nombre, como `Concierto (480p).mp4`. El primero no se toca.
+
+## Si el bot no responde
+
+Comprueba que la PC esté encendida y con ymd abierto. Si es así, abre **Add-ons → Telegram**: cuando ymd deja de recibir tus enlaces, ahí dice por qué.
+
+| Aviso                                 | Qué hacer                                                                                                                                                                                                 |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sin conexión con Telegram**         | Nada: ymd lo sigue intentando solo, con esperas cada vez más largas, de hasta 5 minutos. Si no se quita, revisa tu internet; hay redes que bloquean Telegram                                              |
+| **Otro programa está usando tu bot**  | Telegram le entrega los mensajes a uno solo. Si es ymd en otra PC, ciérralo ahí y pulsa **Volver a conectar**. Si no sabes cuál es, cambia la clave en BotFather y [activa Telegram otra vez](#activarlo) |
+| **La clave de tu bot ya no funciona** | La cambiaste o borraste el bot en BotFather. Pulsa **Desactivar** y [actívalo otra vez](#activarlo) con la clave nueva                                                                                    |
+| **ymd dejó de recibir tus enlaces**   | Pulsa **Volver a conectar**                                                                                                                                                                               |
 
 ## Tu privacidad
 
-- **Pasa por Telegram.** Es el único add-on que usa internet: los archivos y sus títulos pasan por los servidores de Telegram, y los chats con bots no tienen cifrado de extremo a extremo. Desactivado, ymd no se conecta a Telegram.
+- **Pasa por Telegram.** Es el único add-on que usa internet: los enlaces que mandas, los archivos y sus títulos pasan por los servidores de Telegram, y los chats con bots no tienen cifrado de extremo a extremo. Desactivado, ymd no se conecta a Telegram.
 - **La clave del bot** se guarda en el llavero de tu sistema, y en ningún otro sitio. ymd no la vuelve a mostrar ni la escribe en sus registros. Si tu sistema no tiene llavero, dura hasta que cierres ymd.
-- **Solo tu cuenta.** El bot no le hace caso a nadie más, y solo envía lo que tú eliges en el Catálogo.
-- **No compartas la clave.** Quien la tenga puede escribirte en nombre del bot y leer lo que le escribas. Si crees que alguien la vio, cámbiala en BotFather y vuelve a activar Telegram.
+- **Solo tu cuenta.** El bot no le responde a nadie más, y solo envía lo que pides en el chat o eliges en el Catálogo. Sus mensajes no llevan carpetas, cookies ni cuentas.
+- **Cuida tu cuenta de Telegram.** Quien entre en ella puede pedir descargas, y ymd las hace con tus cookies y tus cuentas guardadas, si las tienes activas. No puede verlas.
+- **No compartas la clave.** Quien la tenga puede escribirte en nombre del bot y leer lo que le escribas, pero no pedirle descargas a ymd. Si crees que alguien la vio, cámbiala en BotFather y vuelve a activar Telegram.
 
 ## Desactivarlo
 
-**Add-ons → Telegram → Desactivar** borra la clave de tu equipo, deja de conectarse y cancela lo que esté enviando. El bot sigue en tu cuenta de Telegram; si ya no lo quieres, bórralo en BotFather.
+**Add-ons → Telegram → Desactivar** borra la clave de tu equipo, deja de conectarse y cancela lo que esté enviando. Las descargas que ya estaban en la cola siguen, como cualquier otra. El bot se queda en tu cuenta de Telegram; si ya no lo quieres, bórralo en BotFather.
 
 :::caution
 Es para uso personal. Telegram puede suspender un bot que reparte contenido con derechos de autor.
