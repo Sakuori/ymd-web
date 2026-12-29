@@ -344,10 +344,10 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 
 ## Una descarga sin anotar parecía estar en el Catálogo
 
-- **Síntoma:** si la base de datos no podía guardar la entrada, solo quedaba escrito en los registros. Al reanudar una lista, ese video se saltaba.
-- **Causa:** el aviso de archivo guardado no devolvía nada, así que la cola no se enteraba del fallo.
-- **Solución:** devuelve un `Result`. La fila lo dice (`notFiled`), y ese elemento no se anota en `saved.txt`, para que al reanudar se vuelva a intentar.
-- **Dónde está:** `saved` de `JobEnv` en `src-tauri/core/src/jobs.rs`, y `src-tauri/core/src/jobs/run.rs`.
+- **Síntoma:** si la base de datos no podía guardar la entrada, solo quedaba escrito en los registros. Al reanudar una lista, ese video se saltaba. Con **Saltar lo ya descargado** se saltaba siempre, también al pedirlo otra vez.
+- **Causa:** el aviso de archivo guardado no devolvía nada, así que la cola no se enteraba del fallo. Y yt-dlp anota en su registro lo que descarga, sin saber nada del Catálogo.
+- **Solución:** devuelve un `Result`. La fila y el aviso lo dicen (`notFiled`), y ese elemento no se anota en `saved.txt`, para que al reanudar se vuelva a intentar. Con **Saltar lo ya descargado**, yt-dlp recibe una copia de `download-archive.txt`, y es ymd quien anota en el original lo que ya está en el Catálogo.
+- **Dónde está:** `saved` de `JobEnv` en `src-tauri/core/src/jobs.rs`, `file_saved` en `src-tauri/core/src/jobs/run.rs` y `skip_list` en `src-tauri/core/src/tmp.rs`.
 
 ## Una lista con un nombre muy largo no se podía guardar en Linux
 
