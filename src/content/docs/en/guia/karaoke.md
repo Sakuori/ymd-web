@@ -28,11 +28,11 @@ When it ends, the notice says **Ready to sing** or **The lyrics need checking**.
 
 ## Where the lyrics come from
 
-| Option                         | What it is                                                                                        | When it ends     |
-| ------------------------------ | ------------------------------------------------------------------------------------------------- | ---------------- |
-| **Use the lyrics of the site** | The captions a person wrote. It is only there if the site has them and your file is not a section | Ready to sing    |
-| **Paste the lyrics**           | The text you give: one phrase per line and an empty line between verses                           | You check them   |
-| **Start with a draft**         | What ymd hears, or the site's automatic captions. It usually has mistakes                         | You correct them |
+| Option                         | What it is                                                                                              | When it ends     |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------- | ---------------- |
+| **Use the lyrics of the site** | The captions a person wrote. You can only choose it if the site has them and your file is not a section | Ready to sing    |
+| **Paste the lyrics**           | The text you give: one phrase per line and an empty line between verses                                 | You check them   |
+| **Start with a draft**         | What ymd hears, or the site's automatic captions. It usually has mistakes                               | You correct them |
 
 ymd doesn't search for lyrics on the internet. It only asks the site of the song whether it has captions, and only when you open this window or prepare the song.
 
@@ -54,6 +54,8 @@ The lyrics take the whole window: the line to sing, in large type, and the next 
 For now Karaoke doesn't use the microphone or give points.
 
 At the bottom there are two volumes, **Music** and **Original voice**. Leave some voice if it helps you as a guide.
+
+If the lyrics come before or after what you hear, adjust them with the arrows next to **Lyrics**: **Show the lyrics sooner** and **Show the lyrics later**. It happens with some Bluetooth headphones and sound enhancers, which delay the sound without saying so. ymd remembers it; if you change headphones, check it again.
 
 | Key              | What it does                                               |
 | ---------------- | ---------------------------------------------------------- |
