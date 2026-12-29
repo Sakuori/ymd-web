@@ -28,11 +28,11 @@ Al terminar, el aviso dice **Lista para cantar** o **Falta revisar la letra**. L
 
 ## De dónde sale la letra
 
-| Opción                      | Qué es                                                                                               | Al terminar |
-| --------------------------- | ---------------------------------------------------------------------------------------------------- | ----------- |
-| **Usar la letra del sitio** | Los subtítulos que escribió una persona. Solo sale si el sitio los tiene y tu archivo no es un tramo | Ya se canta |
-| **Pegar la letra**          | El texto que tú pongas: una frase por línea y una línea vacía entre estrofas                         | Se revisa   |
-| **Empezar con un borrador** | Lo que ymd oye, o los subtítulos automáticos del sitio. Suele traer errores                          | Se corrige  |
+| Opción                      | Qué es                                                                                                          | Al terminar |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------- |
+| **Usar la letra del sitio** | Los subtítulos que escribió una persona. Solo se puede elegir si el sitio los tiene y tu archivo no es un tramo | Ya se canta |
+| **Pegar la letra**          | El texto que tú pongas: una frase por línea y una línea vacía entre estrofas                                    | Se revisa   |
+| **Empezar con un borrador** | Lo que ymd oye, o los subtítulos automáticos del sitio. Suele traer errores                                     | Se corrige  |
 
 ymd no busca letras en internet. Solo pregunta al sitio de la canción si tiene subtítulos, y solo cuando abres esta ventana o preparas la canción.
 
@@ -54,6 +54,8 @@ La letra ocupa toda la ventana: la línea que toca, en grande, y la siguiente de
 Por ahora Karaoke no usa el micrófono ni da puntos.
 
 Abajo hay dos volúmenes, **Música** y **Voz original**. Deja un poco de voz si te sirve de guía.
+
+Si la letra va antes o después de lo que oyes, ajústala con las flechas junto a **Letra**: **Adelantar la letra** y **Atrasar la letra**. Pasa con algunos audífonos Bluetooth y programas que mejoran el sonido, que lo atrasan sin avisar. ymd recuerda el ajuste; si cambias de audífonos, revísalo.
 
 | Tecla              | Qué hace                                      |
 | ------------------ | --------------------------------------------- |
