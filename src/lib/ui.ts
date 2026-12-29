@@ -44,7 +44,7 @@ const es = {
     catalogAlt: "Pantalla Catálogo de ymd: una lista de archivos con número, fecha y tamaño",
     addons: "Haz más con lo que ya guardaste",
     addonsText:
-      "Los add-ons son opcionales y se quitan cuando quieras. Trabajan en tu equipo, sin conexión; solo Telegram usa internet.",
+      "Los add-ons son opcionales y se quitan cuando quieras. Trabajan en tu equipo, y el único que manda tus archivos por internet es Telegram.",
     private: "Lo tuyo se queda en tu equipo",
     facts: [
       ["Sin cuenta y sin estadísticas", "ymd no pide registrarte ni mide lo que haces."],
@@ -112,7 +112,7 @@ const es = {
     title: "Add-ons",
     description:
       "Funciones que puedes sumar a ymd: transcribir, traducir, separar la voz de la música, cantar y pedir descargas desde tu teléfono.",
-    lead: "Funciones que puedes sumar a ymd y quitar cuando quieras. Trabajan en tu equipo, sin conexión; solo Telegram usa internet.",
+    lead: "Funciones que puedes sumar a ymd y quitar cuando quieras. Trabajan en tu equipo, y el único que manda tus archivos por internet es Telegram.",
     about: "Qué hace",
     how: "Cómo se usa",
     facts: "Datos",
@@ -203,7 +203,7 @@ const en: typeof es = {
     catalogAlt: "The Catalog screen of ymd: a list of files with number, date and size",
     addons: "Do more with what you saved",
     addonsText:
-      "Add-ons are optional and you can remove them at any time. They work on your computer, offline; only Telegram uses the internet.",
+      "Add-ons are optional and you can remove them at any time. They work on your computer, and Telegram is the only one that sends your files over the internet.",
     private: "What is yours stays on your computer",
     facts: [
       ["No account, no statistics", "ymd does not ask you to sign up or measure what you do."],
@@ -271,7 +271,7 @@ const en: typeof es = {
     title: "Add-ons",
     description:
       "Features you can add to ymd: transcribe, translate, split voice from music, sing and ask for downloads from your phone.",
-    lead: "Features you can add to ymd and remove at any time. They work on your computer, offline; only Telegram uses the internet.",
+    lead: "Features you can add to ymd and remove at any time. They work on your computer, and Telegram is the only one that sends your files over the internet.",
     about: "What it does",
     how: "How to use it",
     facts: "Facts",

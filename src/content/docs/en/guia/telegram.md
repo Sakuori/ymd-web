@@ -117,7 +117,7 @@ Check that the PC is on and ymd open. If so, open **Add-ons → Telegram**: when
 
 ## Your privacy
 
-- **It goes through Telegram.** This is the only add-on that uses the internet: the links you send, the files and their titles go through Telegram's servers, and chats with bots have no end-to-end encryption. While it is off, ymd doesn't connect to Telegram.
+- **It goes through Telegram.** This is the only add-on that sends your files over the internet: the links you send, the files and their titles go through Telegram's servers, and chats with bots have no end-to-end encryption. While it is off, ymd doesn't connect to Telegram.
 - **The bot key** is kept in your system's keychain and nowhere else. ymd never shows it again or writes it in its logs. If your system has no keychain, it lasts until you close ymd.
 - **The API details** (`api_id` and `api_hash`) are kept in the same way as the key. ymd signs in to Telegram as your bot, not as you: it can't see your chats or your contacts. The session is only in memory and ends when you turn Telegram off or close ymd.
 - **Only your account.** The bot answers nobody else, and only sends what you ask for in the chat or choose in the Catalog. Its messages carry no folders, cookies or accounts.

@@ -117,7 +117,7 @@ Comprueba que la PC esté encendida y con ymd abierto. Si es así, abre **Add-on
 
 ## Tu privacidad
 
-- **Pasa por Telegram.** Es el único add-on que usa internet: los enlaces que mandas, los archivos y sus títulos pasan por los servidores de Telegram, y los chats con bots no tienen cifrado de extremo a extremo. Desactivado, ymd no se conecta a Telegram.
+- **Pasa por Telegram.** Es el único add-on que manda tus archivos por internet: los enlaces que mandas, los archivos y sus títulos pasan por los servidores de Telegram, y los chats con bots no tienen cifrado de extremo a extremo. Desactivado, ymd no se conecta a Telegram.
 - **La clave del bot** se guarda en el llavero de tu sistema, y en ningún otro sitio. ymd no la vuelve a mostrar ni la escribe en sus registros. Si tu sistema no tiene llavero, dura hasta que cierres ymd.
 - **Los datos de la API** (`api_id` y `api_hash`) se guardan igual que la clave. ymd entra a Telegram como tu bot, no como tú: no puede ver tus chats ni tus contactos. La sesión solo está en memoria y se cierra al desactivar Telegram o cerrar ymd.
 - **Solo tu cuenta.** El bot no le responde a nadie más, y solo envía lo que pides en el chat o eliges en el Catálogo. Sus mensajes no llevan carpetas, cookies ni cuentas.
