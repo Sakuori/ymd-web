@@ -24,7 +24,7 @@ En Windows, el instalador de ymd ya ofrece la extensión de la tienda a Chrome, 
 
 ymd incluye la extensión ya compilada en su carpeta de recursos. Esta versión trae YouTube agregado, pero pide el modo de desarrollador y no se actualiza sola. En la tarjeta, abre **Sin la tienda: cargar la carpeta de ymd**:
 
-1. **Mostrar la carpeta de la extensión**: abre el explorador de archivos con la carpeta `extension` de ymd seleccionada. Esa carpeta es la que arrastras en el paso 3.
+1. **Mostrar la carpeta de la extensión**: abre el explorador de archivos con la carpeta `extension` de ymd seleccionada. Esa carpeta es la que arrastras en el paso 3. Con el AppImage de Linux es una copia que ymd guarda en su carpeta de datos, para que el navegador la encuentre también con ymd cerrado.
 2. **Abrir [navegador] y copiar la dirección**: copia la dirección de su página de extensiones (por ejemplo `brave://extensions`) y abre el navegador. Pégala en la barra de direcciones (<kbd>Ctrl</kbd>+<kbd>V</kbd>) y pulsa <kbd>Enter</kbd>: los navegadores no permiten que otros programas abran esa página directamente.
 3. Activa **Modo de desarrollador**. Arrastra a la página la carpeta del paso 1, o pulsa **Cargar descomprimida** (en Chrome y Edge, «Cargar desempaquetada») y elígela: es la que contiene `manifest.json`.
 4. Se abre la página de bienvenida de la extensión. Fija la extensión en la barra como en la versión de la tienda. YouTube ya viene agregado, así que solo necesitas iniciar sesión en YouTube en ese navegador.

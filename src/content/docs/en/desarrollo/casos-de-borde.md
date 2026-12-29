@@ -110,6 +110,21 @@ Real failures found while developing ymd, their cause and where the fix lives. E
 - **Fix:** ymd gives them the path of the `.AppImage` file, which comes in `APPIMAGE`. It only trusts it when it is running inside `APPDIR`: the programs an AppImage opens inherit those variables, and an installed ymd must not point to another app.
 - **Where it lives:** `program` and `current_program` in `src-tauri/core/src/paths.rs`.
 
+## On Linux, the extension's folder went away when ymd closed
+
+- **Symptom:** with the AppImage, the extension loaded without the store stopped working after closing ymd and restarting the browser.
+- **Cause:** the browser reads that folder every time it opens, and it was inside the AppImage's temporary mount.
+- **Fix:** inside an AppImage, ymd gives a copy in its data folder. When it opens, it compares it with the one it brings and, if something is missing or changed, replaces the whole of it.
+- **Where it lives:** `folder` and `keep` in `src-tauri/core/src/auth/extension.rs`.
+
+## On Linux, yt-dlp from `apt` or `pip` didn't start
+
+- **Symptom:** with the AppImage, the system's yt-dlp failed with `Failed to import encodings module`. On a Linux newer than the one of the build, links, files and folders didn't open either.
+- **Cause:** the AppImage prepares the environment for the programs it carries: `PYTHONHOME` points to a folder without Python, and `LD_LIBRARY_PATH` to its libraries. Everything ymd started inherited it, including `gio`, which desktops use to open things.
+- **Fix:** ymd starts the other programs without those variables. It recognizes them because their value points to the mount, and keeps what the user had in the same list. The Tauri plugin that opens links and files doesn't allow it, so inside an AppImage ymd opens them itself.
+- **Careful:** start a new program with `process::command` or `process::launch`, never with `Command::new`. A Tauri plugin that starts programs has the same problem.
+- **Where it lives:** `src-tauri/core/src/process/appimage.rs` and `src-tauri/src/commands/open.rs`.
+
 ## The link was lost when the browser opened ymd
 
 - **Symptom:** with ymd closed, **Download with ymd** opened the app but **Receive** stayed empty (in development).

@@ -24,7 +24,7 @@ On Windows, the ymd installer already offers the store extension to Chrome, Brav
 
 ymd includes the extension prebuilt in its resources folder. This version comes with YouTube added, but it needs developer mode and doesn't update itself. In the card, open **Without the store: load ymd’s folder**:
 
-1. **Show extension folder**: opens your file manager with ymd's `extension` folder selected. That folder is the one you drag in step 3.
+1. **Show extension folder**: opens your file manager with ymd's `extension` folder selected. That folder is the one you drag in step 3. With the Linux AppImage it's a copy ymd keeps in its data folder, so that the browser finds it with ymd closed too.
 2. **Open [browser] and copy the address**: copies its extensions-page address (for example `brave://extensions`) and opens the browser. Paste it into the address bar (<kbd>Ctrl</kbd>+<kbd>V</kbd>) and press <kbd>Enter</kbd>: browsers don't allow other programs to open that page directly.
 3. Turn on **Developer mode**. Drag the folder from step 1 onto the page, or click **Load unpacked** and choose it: it's the one containing `manifest.json`.
 4. The extension's welcome page opens. Pin the extension to the toolbar as with the store version. YouTube is already added, so you only need to sign in to YouTube in that browser.
