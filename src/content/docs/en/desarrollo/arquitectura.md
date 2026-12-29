@@ -38,7 +38,7 @@ Each module of the core uses those of its own layer or of the ones below it, nev
 | 2. Configuration | `settings`, `diagnostics`                                |
 | 1. Base          | `model`, `paths`, `process`, `tmp`, `timers`, `open_url` |
 
-The interface never passes a path to open: `open_item` takes an id or a known folder and looks the path up in Rust.
+The interface never passes a path to open: `open_item` takes an id or a known folder and looks the path up in Rust. `open_link` only opens web pages.
 
 ### The core (`src-tauri/core/src/`)
 
@@ -72,7 +72,7 @@ The interface never passes a path to open: `open_item` takes an id or a known fo
 - **`auth/`**: browsers and profiles, cookies, system keychain, the `--netrc-cmd` helper, and the [cookie bridge](/en/desarrollo/puente-de-cookies/) native host with its browser registration.
 - **`diagnostics/`**: local JSON logs without sensitive data, their retention and the **Export diagnostics** zip. Nothing is sent over the network.
 - **`open_url.rs`** (links arriving from **Download with ymd**) and **`timers.rs`** (periodic tasks that cope with the computer sleeping).
-- **`paths.rs`**, **`tmp.rs`** (the working folder of each download) and **`process/`** (console-less processes in their own group; `run.rs`: one short run, with a time limit and cancellation).
+- **`paths.rs`**, **`tmp.rs`** (the working folder of each download) and **`process/`** (console-less processes in their own group; `run.rs`: one short run, with a time limit and cancellation; `appimage.rs`: what an AppImage sets up for ymd doesn't reach the other programs).
 
 ## Download lifecycle
 

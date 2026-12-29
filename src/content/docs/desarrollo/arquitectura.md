@@ -38,7 +38,7 @@ Cada módulo del núcleo usa los de su capa o los de abajo, y nunca en círculo.
 | 2. Configuración | `settings`, `diagnostics`                                |
 | 1. Base          | `model`, `paths`, `process`, `tmp`, `timers`, `open_url` |
 
-La interfaz nunca pasa rutas para abrir: `open_item` recibe un id o una carpeta conocida y busca la ruta en Rust.
+La interfaz nunca pasa rutas para abrir: `open_item` recibe un id o una carpeta conocida y busca la ruta en Rust. `open_link` solo abre páginas web.
 
 ### El núcleo (`src-tauri/core/src/`)
 
@@ -72,7 +72,7 @@ La interfaz nunca pasa rutas para abrir: `open_item` recibe un id o una carpeta 
 - **`auth/`**: navegadores y perfiles, cookies, llavero del sistema, ayudante `--netrc-cmd`, y el host nativo del [puente de cookies](/desarrollo/puente-de-cookies/) con su registro en los navegadores.
 - **`diagnostics/`**: registros locales en JSON, sin datos sensibles, su retención y el zip de **Exportar diagnóstico**. Nada se envía por red.
 - **`open_url.rs`** (enlaces que llegan de **Descargar con ymd**) y **`timers.rs`** (tareas periódicas que respetan la suspensión del equipo).
-- **`paths.rs`**, **`tmp.rs`** (la carpeta de trabajo de cada descarga) y **`process/`** (procesos sin consola, en su propio grupo; `run.rs`: una ejecución corta, con límite de tiempo y cancelación).
+- **`paths.rs`**, **`tmp.rs`** (la carpeta de trabajo de cada descarga) y **`process/`** (procesos sin consola, en su propio grupo; `run.rs`: una ejecución corta, con límite de tiempo y cancelación; `appimage.rs`: lo que un AppImage configura para ymd no llega a los demás programas).
 
 ## Ciclo de una descarga
 

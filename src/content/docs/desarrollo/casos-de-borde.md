@@ -110,6 +110,21 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 - **Solución:** ymd les da la ruta del archivo `.AppImage`, que viene en `APPIMAGE`. Solo le hace caso si se está ejecutando dentro de `APPDIR`: los programas que abre una AppImage heredan esas variables, y un ymd instalado no debe apuntar a otra aplicación.
 - **Dónde está:** `program` y `current_program` en `src-tauri/core/src/paths.rs`.
 
+## En Linux, la carpeta de la extensión desaparecía al cerrar ymd
+
+- **Síntoma:** con la AppImage, la extensión cargada sin la tienda dejaba de funcionar tras cerrar ymd y reiniciar el navegador.
+- **Causa:** el navegador lee esa carpeta cada vez que se abre, y estaba dentro del montaje temporal de la AppImage.
+- **Solución:** dentro de una AppImage, ymd da una copia en su carpeta de datos. Al abrirse la compara con la que trae y, si falta o cambió algo, la reemplaza entera.
+- **Dónde está:** `folder` y `keep` en `src-tauri/core/src/auth/extension.rs`.
+
+## En Linux, yt-dlp de `apt` o `pip` no arrancaba
+
+- **Síntoma:** con la AppImage, un yt-dlp del sistema fallaba con `Failed to import encodings module`. En un Linux más nuevo que el de la compilación, tampoco se abrían los enlaces, los archivos ni las carpetas.
+- **Causa:** la AppImage prepara el entorno para los programas que trae: `PYTHONHOME` apunta a una carpeta sin Python, y `LD_LIBRARY_PATH`, a sus bibliotecas. Todo lo que ymd iniciaba lo heredaba, incluido `gio`, que los escritorios usan para abrir cosas.
+- **Solución:** ymd inicia los demás programas sin esas variables. Las reconoce porque su valor apunta al montaje, y conserva lo que el usuario tenía en la misma lista. El complemento de Tauri que abre enlaces y archivos no lo permite, así que dentro de una AppImage los abre ymd.
+- **Cuidado:** un programa nuevo se inicia con `process::command` o `process::launch`, nunca con `Command::new`. Un complemento de Tauri que inicie programas tiene el mismo problema.
+- **Dónde está:** `src-tauri/core/src/process/appimage.rs` y `src-tauri/src/commands/open.rs`.
+
 ## Se perdía el enlace al abrir ymd desde el navegador
 
 - **Síntoma:** con ymd cerrado, **Descargar con ymd** abría la app pero **Recibir** quedaba vacío (en desarrollo).
