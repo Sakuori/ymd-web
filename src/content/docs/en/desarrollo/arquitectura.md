@@ -17,6 +17,7 @@ ymd is a [Tauri 2](https://v2.tauri.app/) app: a Rust backend (`src-tauri/`) and
 | `src-tauri/` | Backend: the Tauri 2 app and, in `core/`, the core (Rust) |
 | `extension/` | ymd Cookies extension (Manifest V3)                       |
 | `e2e/`       | End-to-end tests (Playwright)                             |
+| `rooms/`     | The server of the Karaoke rooms, a Cloudflare Worker      |
 
 ## Backend (`src-tauri/`)
 
@@ -25,18 +26,20 @@ There are two crates:
 - **`ymd-core`** (`src-tauri/core/`) knows everything ymd does and no window at all: it doesn't depend on Tauri.
 - **`ymd`** (`src-tauri/`) is the app. It takes what the interface asks for, calls the core and answers. It has `lib.rs` (start-up and quitting), `commands/`, `tray.rs` (tray icon) and `shell.rs`.
 
-It is a hexagonal architecture: the rules are in the center and reach the outside through interfaces, which the tests replace. They are `app::Shell` (the window: events, language and clipboard), `JobEnv`, `TranscriptEnv`, `SeparateEnv`, `KaraokeEnv`, `TelegramEnv`, `SecretStore` and `KeyStore`.
+It is a hexagonal architecture: the rules are in the center and reach the outside through interfaces, which the tests replace. They are `app::Shell` (the window: events, language and clipboard), `JobEnv`, `TranscriptEnv`, `SeparateEnv`, `KaraokeEnv`, `CharacterEnv`, `RoomsEnv`, `CloudEnv`, `TelegramEnv`, `SecretStore`, `KeyStore` and `ServerStore`.
 
 Each module of the core uses those of its own layer or of the ones below it, never in a circle. `modules_only_use_the_layers_below` checks it:
 
-| Layer            | Modules                                                  |
-| ---------------- | -------------------------------------------------------- |
-| 6. Use cases     | `app`                                                    |
-| 5. Jobs          | `jobs`, `transcribe`, `separate`, `karaoke`, `telegram`  |
-| 4. Services      | `auth`, `history`, `addon`                               |
-| 3. Tools         | `ytdlp`, `deps`                                          |
-| 2. Configuration | `settings`, `diagnostics`                                |
-| 1. Base          | `model`, `paths`, `process`, `tmp`, `timers`, `open_url` |
+| Layer            | Modules                                                          |
+| ---------------- | ---------------------------------------------------------------- |
+| 6. Use cases     | `app`                                                            |
+| 5. Jobs          | `jobs`, `transcribe`, `separate`, `karaoke`, `rooms`, `telegram` |
+| 4. Services      | `auth`, `history`, `addon`                                       |
+| 3. Tools         | `ytdlp`, `deps`                                                  |
+| 2. Configuration | `settings`, `diagnostics`                                        |
+| 1. Base          | `model`, `paths`, `process`, `tmp`, `timers`, `open_url`         |
+
+`rooms` uses `karaoke` to sing and to hear, and `karaoke` doesn't know that there are rooms.
 
 The interface never passes a path to open: `open_item` takes an id or a known folder and looks the path up in Rust. `open_link` only opens web pages.
 
@@ -72,7 +75,14 @@ The interface never passes a path to open: `open_item` takes an id or a known fo
   - `stage.rs`: what is open, a song or a trial of the microphone, never both. `check.rs` tries the microphone and measures its delay, `devices.rs` says which ones there are and `talk.rs` reads what the program tells.
   - `score.rs`: the points, plain arithmetic with the melody that `melody.rs` reads. It also decides what is a voice and what is the music of the speakers; the window only draws.
   - With the window hidden or minimized, `Karaoke::in_view` pauses it and keeps it paused: see [With the window hidden, the song went on](/en/desarrollo/casos-de-borde/#with-the-window-hidden-the-song-went-on). The requirements are in [`docs/specs/karaoke.md`](https://github.com/Sakuori/ymd/blob/main/docs/specs/karaoke.md) (in Spanish).
-- **`telegram/`**: downloads what the person asks for from their phone and sends them files of the catalog, through their own bot. It is the only add-on without a separate program, and the only one that uses the network. Off, it doesn't connect; on, it listens to the chat without opening any port.
+  - `share.rs` and `together.rs`: what goes out of a song that is sung for others, 10 times a second. `hear.rs` and `stage/heard.rs`: the one that somebody else sings, played with `ymd-karaoke hear` over the own copy.
+- **`rooms/`**: the [online rooms](/en/guia/salas/). It connects to nothing until one is created or joined, and there is one at a time. It emits `room://update` (how the room goes) and `room://server` (how the person's server goes).
+  - `room/`: the rules of a room, without a clock or a connection. `live.rs` and `live/` give them the clock, the connection and the stage, and do what they say.
+  - `link.rs`: the connection, a WebSocket that comes back by itself. `seal.rs`: the end-to-end encryption (XChaCha20-Poly1305). The key goes in the invitation (`invite.rs`), after `#`, and the server doesn't get it.
+  - `trust.rs` checks what the others say before it is used. `address.rs` makes the address of a song from its site and its id there: one never travels through the room. `match_up.rs` compares two copies by how loud their music is, and tells whether they are the same recording and how far one is from the other.
+  - `cloud/`: sets up, updates and removes the server in the person's account. `by_hand.rs` takes the permission that they copy. `sign_in.rs` asks for it with a button, and is off while ymd is not registered in Cloudflare. The permission is only in memory; the key of the server, in the keychain (`kept.rs`).
+  - The server is a single file, `rooms/server.js`, at the root of the repository: a Worker with one Durable Object per room, which hands out encrypted messages and stores nothing. ymd carries it inside and uploads it as it is. The requirements and the messages are in [`docs/specs/salas.md`](https://github.com/Sakuori/ymd/blob/main/docs/specs/salas.md) (in Spanish).
+- **`telegram/`**: downloads what the person asks for from their phone and sends them files of the catalog, through their own bot. It is the only add-on without a separate program. Off, it doesn't connect; on, it listens to the chat without opening any port.
   - `mod.rs`: turning on, linking and turning off. `key.rs`: the key, which only lives in the keychain, like the details of the person's own app (`app.rs`). `link.rs`: the one-use code and who it accepts it from.
   - `api.rs`: talks to `api.telegram.org`, with no redirects and answers of up to 1 MiB, and takes the key out of every error. `sends.rs`: the sends, one at a time and apart from the download queue. `media.rs`: cover, length and the parts of long audio.
   - `direct.rs`: what is over 50 MB, straight to Telegram's servers with their protocol, MTProto. The encryption is from [`grammers`](https://codeberg.org/Lonami/grammers), with its version pinned. It signs in as the bot, with the session only in memory, and uploads the file in 512 KiB parts over two connections that last as long as the send. After a cut it goes on from the first part that is missing. The tests use a server of their own that speaks that protocol (`tests/support/straight.rs`).
