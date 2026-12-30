@@ -15,6 +15,8 @@ Un personaje es solo un dibujo: no cambia los puntos, los movimientos ni lo que 
 
 Cada persona elige el suyo, y ymd lo recuerda con su nombre.
 
+En una [sala en línea](/guia/salas/) los demás también lo ven. Por la sala viaja cuál es, no el dibujo: a quien no lo tiene, ymd le ofrece descargarlo de la galería. Uno que probaste desde tu carpeta se ve como uno de los incluidos.
+
 ## La galería
 
 **Ver más** abre la galería, con los personajes que dibujan otras personas. Pulsa **Descargar** en el que te guste, y desde entonces lo tienes también sin internet. Si su autor lo mejora, sale **Actualizar**.

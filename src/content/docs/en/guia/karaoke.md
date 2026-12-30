@@ -57,6 +57,7 @@ ymd notices it when it prepares the song, from the sound: there is no voice to s
 
 - **The site of the song** is asked whether it has captions when you open this window and when you prepare the song. It isn't asked for a section: the captions are for the whole video.
 - **LRCLIB** gets what the field says when you press **Search**, and which lyrics you chose when you prepare the song. Like any site, it sees your IP address. It doesn't go through the proxy of **Settings → Network**. If you don't search, ymd doesn't connect to LRCLIB.
+- **The people in your [online room](/en/guia/salas/#your-privacy)**, if you create one, get the lyrics of the song you choose.
 
 ## Check the lyrics
 
@@ -73,7 +74,7 @@ You can come back at any time: **Karaoke → ⋯ → Check the lyrics**.
 
 When you choose a song you see what there is to decide. ymd remembers it for the next one.
 
-- **Who is singing**: from one to four people, in turns and with the same microphone. Each one sings the whole song. The portrait next to each name is their [character](/en/guia/personajes/): press it to change it.
+- **Who is singing**: from one to four people, in turns and with the same microphone. Each one sings the whole song. If you are in different homes, [sing online](#sing-online). The portrait next to each name is their [character](/en/guia/personajes/): press it to change it.
 - **Difficulty**: how much you can be out of tune. **Easy** forgives a bit more than a semitone, which is the step from one piano key to the next. **Hard**, only half of one. Each level keeps its own best score.
 - **No stage**: check it to leave only the lyrics, the notes and the points.
 - **Microphone**: the system one or the one you choose. Sing a little until it says **It hears you well**: if you sing softly, that is how ymd learns to tell your voice. With **No microphone, no points** you get the lyrics and the music.
@@ -134,7 +135,13 @@ ymd remembers it for each microphone and each sound output.
 
 ### Your voice is not saved
 
-ymd opens the microphone only in **Before singing** and while a song plays. It closes it when you pause, when you leave and when you hide the window. It looks at which note your voice is and how loud it sounds: it doesn't record it or send it anywhere.
+ymd opens the microphone only before singing, so you can try it, and while you sing. It closes it when you pause, when you leave and when you hide the window. It looks at which note your voice is and how loud it sounds, and doesn't record it. It only leaves your computer when you sing in an [online room](/en/guia/salas/#your-privacy), so the others can hear you.
+
+## Sing online
+
+**Sing online**, in the **Karaoke** section, brings together up to eight people, each one at home. They sing the same song in turns, and the others hear whoever is singing and see their points.
+
+Whoever invites creates the room in their free Cloudflare account and sends an invitation. Guests don't need an account. The guide to [Sing online](/en/guia/salas/) explains it step by step.
 
 ## What is saved and how to remove it
 
@@ -156,7 +163,7 @@ If a song doesn't separate well, for example with many choirs, some voice will b
 
 ## Where it comes from
 
-The program is [ymd-karaoke](https://github.com/Sakuori/ymd-karaoke), which is open source. It doesn't use the internet. ymd carries its size and its SHA-256 checksum, so it only accepts that file; new versions arrive with those of ymd.
+The program is [ymd-karaoke](https://github.com/Sakuori/ymd-karaoke), which is open source. It doesn't use the internet: if you sing online, ymd is what carries the voices. ymd carries its size and its SHA-256 checksum, so it only accepts that file; new versions arrive with those of ymd.
 
 :::caution
 It is for personal use. The rights to the song and to its lyrics still belong to their authors.

@@ -57,6 +57,7 @@ ymd lo nota al prepararla, por el sonido: no hay una voz que separar. Se canta c
 
 - **Al sitio de la canción**, ymd le pregunta si tiene subtítulos cuando abres esta ventana y cuando preparas la canción. De un tramo no se lo pregunta: los subtítulos son del video entero.
 - **A LRCLIB** le llega lo que diga el campo cuando pulsas **Buscar**, y qué letra elegiste al preparar la canción. Como cualquier sitio, ve tu dirección IP. No pasa por el proxy de **Ajustes → Red**. Si no buscas, ymd no se conecta a LRCLIB.
+- **A quienes están en tu [sala en línea](/guia/salas/#tu-privacidad)**, si creas una, les llega la letra de la canción que elijas.
 
 ## Revisar la letra
 
@@ -73,7 +74,7 @@ Puedes volver cuando quieras: **Karaoke → ⋯ → Revisar la letra**.
 
 Al elegir una canción sale lo que hace falta decidir. ymd recuerda lo que pongas para la siguiente.
 
-- **Quiénes cantan**: de una a cuatro personas, por turnos y con el mismo micrófono. Cada una canta la canción entera. El retrato junto al nombre es su [personaje](/guia/personajes/): púlsalo para cambiarlo.
+- **Quiénes cantan**: de una a cuatro personas, por turnos y con el mismo micrófono. Cada una canta la canción entera. Si están en casas distintas, [canten en línea](#cantar-en-línea). El retrato junto al nombre es su [personaje](/guia/personajes/): púlsalo para cambiarlo.
 - **Dificultad**: cuánto puedes desafinar. **Fácil** perdona hasta algo más de un semitono, que es el paso de una tecla del piano a la de al lado. **Difícil**, solo medio. La marca de cada nivel se guarda aparte.
 - **Sin escenario**: márcalo para dejar solo la letra, las notas y los puntos.
 - **Micrófono**: el del sistema o el que elijas. Canta un poco hasta que salga **Te oye bien**: si cantas bajito, así ymd aprende a distinguirte. Con **Sin micrófono, sin puntos** queda la letra y la música.
@@ -134,7 +135,13 @@ ymd recuerda el ajuste de cada micrófono y cada salida de sonido.
 
 ### Tu voz no se guarda
 
-ymd abre el micrófono solo en **Antes de cantar** y mientras suena una canción. Lo cierra al pausar, al salir y al esconder la ventana. De tu voz mira qué nota es y qué tan fuerte suena: no la graba ni la envía a ningún sitio.
+ymd abre el micrófono solo antes de cantar, para que lo pruebes, y mientras cantas. Lo cierra al pausar, al salir y al esconder la ventana. De tu voz mira qué nota es y qué tan fuerte suena, y no la graba. Solo sale de tu equipo cuando cantas en una [sala en línea](/guia/salas/#tu-privacidad), para que te oigan los demás.
+
+## Cantar en línea
+
+Con **Cantar en línea**, en la sección **Karaoke**, se juntan hasta ocho personas, cada una en su casa. Cantan por turnos la misma canción, y los demás oyen a quien canta y ven sus puntos.
+
+Quien invita crea la sala en su cuenta gratis de Cloudflare y manda una invitación. Los invitados no necesitan cuenta. La guía de [Cantar en línea](/guia/salas/) lo explica paso a paso.
 
 ## Qué se guarda y cómo se quita
 
@@ -156,7 +163,7 @@ Si una canción se separa mal, por ejemplo con muchos coros, se oirá algo de vo
 
 ## De dónde sale
 
-El programa es [ymd-karaoke](https://github.com/Sakuori/ymd-karaoke), de código abierto. No usa internet. ymd lleva dentro su tamaño y su suma SHA-256, así que solo acepta ese archivo; sus versiones nuevas llegan con las de ymd.
+El programa es [ymd-karaoke](https://github.com/Sakuori/ymd-karaoke), de código abierto. No usa internet: si cantas en línea, la voz la lleva y la trae ymd. ymd lleva dentro su tamaño y su suma SHA-256, así que solo acepta ese archivo; sus versiones nuevas llegan con las de ymd.
 
 :::caution
 Es para uso personal. Los derechos de la canción y de su letra siguen siendo de sus autores.

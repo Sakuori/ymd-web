@@ -15,6 +15,8 @@ A character is only a drawing: it doesn't change the points, the movements or wh
 
 Each person chooses their own, and ymd remembers it with their name.
 
+In an [online room](/en/guia/salas/) the others see it too. What travels through the room is which one it is, not the drawing: ymd offers to download it from the gallery to whoever doesn't have it. One that you tried from your folder is seen as one of the included ones.
+
 ## The gallery
 
 **See more** opens the gallery, with the characters that other people draw. Press **Download** on the one you like, and from then on you have it without the internet too. If its author improves it, **Update** appears.

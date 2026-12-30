@@ -44,7 +44,7 @@ const es = {
     catalogAlt: "Pantalla Catálogo de ymd: una lista de archivos con número, fecha y tamaño",
     addons: "Haz más con lo que ya guardaste",
     addonsText:
-      "Los add-ons son opcionales y se quitan cuando quieras. Trabajan en tu equipo, y el único que manda tus archivos por internet es Telegram.",
+      "Los add-ons son opcionales y se quitan cuando quieras. Trabajan en tu equipo: solo salen los archivos que mandas por Telegram y tu voz, si cantas en línea.",
     private: "Lo tuyo se queda en tu equipo",
     facts: [
       ["Sin cuenta y sin estadísticas", "ymd no pide registrarte ni mide lo que haces."],
@@ -112,7 +112,7 @@ const es = {
     title: "Add-ons",
     description:
       "Funciones que puedes sumar a ymd: transcribir, traducir, separar la voz de la música, cantar y pedir descargas desde tu teléfono.",
-    lead: "Funciones que puedes sumar a ymd y quitar cuando quieras. Trabajan en tu equipo, y el único que manda tus archivos por internet es Telegram.",
+    lead: "Funciones que puedes sumar a ymd y quitar cuando quieras. Trabajan en tu equipo: solo salen los archivos que mandas por Telegram y tu voz, si cantas en línea.",
     about: "Qué hace",
     how: "Cómo se usa",
     facts: "Datos",
@@ -121,7 +121,10 @@ const es = {
     best: "{size}, y {best} más si eliges Mejor",
     builtIn: "Ninguna: ya viene en ymd",
     internet: "Internet",
-    online: "Los enlaces y los archivos pasan por los servidores de Telegram",
+    online: {
+      telegram: "Los enlaces y los archivos pasan por los servidores de Telegram",
+      karaoke: "Para buscar letras y personajes, y para cantar en línea",
+    },
     languages: "Idiomas",
     model: "Modelo",
     needs: "También necesita",
@@ -203,7 +206,7 @@ const en: typeof es = {
     catalogAlt: "The Catalog screen of ymd: a list of files with number, date and size",
     addons: "Do more with what you saved",
     addonsText:
-      "Add-ons are optional and you can remove them at any time. They work on your computer, and Telegram is the only one that sends your files over the internet.",
+      "Add-ons are optional and you can remove them at any time. They work on your computer: only the files you send through Telegram leave it, and your voice if you sing online.",
     private: "What is yours stays on your computer",
     facts: [
       ["No account, no statistics", "ymd does not ask you to sign up or measure what you do."],
@@ -271,7 +274,7 @@ const en: typeof es = {
     title: "Add-ons",
     description:
       "Features you can add to ymd: transcribe, translate, split voice from music, sing and ask for downloads from your phone.",
-    lead: "Features you can add to ymd and remove at any time. They work on your computer, and Telegram is the only one that sends your files over the internet.",
+    lead: "Features you can add to ymd and remove at any time. They work on your computer: only the files you send through Telegram leave it, and your voice if you sing online.",
     about: "What it does",
     how: "How to use it",
     facts: "Facts",
@@ -280,7 +283,10 @@ const en: typeof es = {
     best: "{size}, and {best} more if you choose Best",
     builtIn: "None: it comes with ymd",
     internet: "Internet",
-    online: "The links and the files go through Telegram's servers",
+    online: {
+      telegram: "The links and the files go through Telegram's servers",
+      karaoke: "To look for lyrics and characters, and to sing online",
+    },
     languages: "Languages",
     model: "Model",
     needs: "It also needs",

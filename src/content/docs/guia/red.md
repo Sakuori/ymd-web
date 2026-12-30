@@ -41,6 +41,6 @@ Con un proxy que no responde, un tiempo de espera corto y pocos reintentos hacen
 
 ## Lo que no pasa por estos ajustes
 
-La búsqueda de actualizaciones de ymd y la descarga de sus herramientas (yt-dlp, ffmpeg, Node.js y las demás de **Dependencias**) no usan el proxy de **Ajustes → Red**. Siguen el proxy del sistema definido en las variables de entorno `HTTP_PROXY` y `HTTPS_PROXY`.
+La búsqueda de actualizaciones de ymd y la descarga de sus herramientas (yt-dlp, ffmpeg, Node.js y las demás de **Dependencias**) no usan el proxy de **Ajustes → Red**. Tampoco lo usan las letras de LRCLIB, la galería de personajes ni las [salas en línea](/guia/salas/) de Karaoke. Siguen el proxy del sistema definido en las variables de entorno `HTTP_PROXY` y `HTTPS_PROXY`.
 
 Ningún ajuste de esta sección desactiva la verificación de certificados TLS.
