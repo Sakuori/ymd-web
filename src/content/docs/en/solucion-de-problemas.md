@@ -253,6 +253,24 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 **Fix:** move it closer to the speakers and turn up the volume. With headphones it can't hear them: [adjust the delay while you sing](/en/guia/karaoke/#if-the-sound-comes-late).
 
+### The gallery could not be opened
+
+`gallery_unreachable`. ymd did not reach GitHub, where the [gallery of characters](/en/guia/personajes/#the-gallery) is.
+
+**Fix:** check your connection and try again. The characters you already have keep working.
+
+### The gallery could not be verified
+
+`gallery_untrusted`. The list doesn't have the right signature, or it is older than the last one you saw. ymd doesn't use it.
+
+**Fix:** try again in a few minutes, because a list that was just published takes a while to be everywhere. If it stays the same, [update ymd](/en/guia/actualizaciones/).
+
+### Something failed with the character
+
+`character_failed`. The program that reads the drawings failed, or took too long.
+
+**Fix:** try again. If it fails again, remove Karaoke in **Add-ons** and install it again: your songs are kept.
+
 ### Karaoke stopped because of an error
 
 `karaoke_failed`. The program failed, took too long or answered something ymd doesn't recognize.

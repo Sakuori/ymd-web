@@ -253,6 +253,24 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 **Arreglo:** acércalo a los parlantes y sube el volumen. Con audífonos no los puede oír: [ajusta el retraso mientras cantas](/guia/karaoke/#si-el-sonido-llega-tarde).
 
+### No se pudo abrir la galería
+
+`gallery_unreachable`. ymd no llegó a GitHub, donde está la [galería de personajes](/guia/personajes/#la-galería).
+
+**Arreglo:** revisa tu conexión y vuelve a intentarlo. Los personajes que ya tienes siguen funcionando.
+
+### La galería no se pudo comprobar
+
+`gallery_untrusted`. La lista no trae la firma que debe, o es más vieja que la última que viste. ymd no la usa.
+
+**Arreglo:** vuelve a intentarlo en unos minutos, porque una lista recién publicada tarda un poco en llegar a todos lados. Si sigue igual, [actualiza ymd](/guia/actualizaciones/).
+
+### Algo falló con el personaje
+
+`character_failed`. El programa que lee los dibujos falló, o tardó demasiado.
+
+**Arreglo:** vuelve a intentarlo. Si falla de nuevo, quita Karaoke en **Add-ons** e instálalo otra vez: tus canciones se conservan.
+
 ### Karaoke se detuvo por un error
 
 `karaoke_failed`. El programa falló, tardó demasiado o respondió algo que ymd no reconoce.
