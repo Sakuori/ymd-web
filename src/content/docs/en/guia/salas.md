@@ -81,7 +81,7 @@ Whoever created the room can **Skip their turn** when somebody doesn't start. Th
 
 ### If you don't want to be heard
 
-- **Don't let them hear me** cuts your voice at once. The others still see your notes and your points. It is in the room, in **Your turn** and while you sing, where it says **They hear you** or **They don't hear you**. You have to turn it on in each new room.
+- **Mute my voice** cuts your voice at once. The others still see your notes and your points. It is in the room, in **Your turn** and while you sing, where it says **They hear you** or **They don't hear you**. You have to turn it on in each new room.
 - **No microphone, I just listen**, in the list of the microphone, leaves you in the room without a turn. To sing again, choose a microphone.
 
 ### Headphones and speakers
@@ -94,8 +94,9 @@ If they are Bluetooth and the lyrics don't match what you hear, use the arrows o
 
 ymd tries to come back by itself. Whoever was cut off keeps their place and their points for 2 minutes.
 
-- **If they were singing**, they repeat their turn when they come back. Whoever created the room can go on with the next person without waiting.
-- **If they created the room**, the others wait for those 2 minutes. If they don't come back, the room ends.
+- **If you are singing and it says “They may not hear you”**, your network has been still for some seconds. Keep singing: it almost always comes back by itself.
+- **If it is cut while you sing**, the song is paused. When you are back, press **Continue** and your turn goes on where it was, with your points. If you sang another song alone meanwhile, it starts from the beginning. Whoever created the room can go on with the next person without waiting.
+- **If it is cut for whoever created the room**, the others wait for those 2 minutes. If they don't come back, the room ends.
 - **If the 2 minutes went by**, press **Knock again** to be let in.
 
 ## How long it lasts

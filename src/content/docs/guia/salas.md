@@ -94,8 +94,9 @@ Si son Bluetooth y la letra no va con lo que oyes, usa las flechas de **Letra**,
 
 ymd intenta volver solo. A quien se le cortó se le guardan el lugar y los puntos durante 2 minutos.
 
-- **Si estaba cantando**, repite su turno al volver. Quien creó la sala puede seguir con la persona siguiente sin esperar.
-- **Si era quien creó la sala**, los demás esperan esos 2 minutos. Si no vuelve, la sala termina.
+- **Si cantas y sale «Quizá no te oyen»**, tu red lleva unos segundos quieta. Sigue cantando: casi siempre vuelve sola.
+- **Si se corta mientras cantas**, la canción queda en pausa. Al volver, pulsa **Seguir** y tu turno sigue donde iba, con tus puntos. Si mientras tanto cantaste otra canción a solas, empieza desde el principio. Quien creó la sala puede seguir con la persona siguiente sin esperar.
+- **Si se le corta a quien creó la sala**, los demás esperan esos 2 minutos. Si no vuelve, la sala termina.
 - **Si pasaron los 2 minutos**, pulsa **Tocar otra vez** para que te dejen entrar.
 
 ## Cuánto dura
