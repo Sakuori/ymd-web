@@ -9,7 +9,7 @@ The voices need a place on the internet to go through, and ymd has no servers of
 
 ## What you need
 
-- **Everybody:** [Karaoke](/en/guia/karaoke/#before-you-start) and the [Separator](/en/guia/separar/), installed in **Add-ons**. The Transcriber is not needed to join a room.
+- **Everybody:** [Karaoke](/en/guia/karaoke/#before-you-start), installed in **Add-ons**. If somebody doesn't have the [Separator](/en/guia/separar/), the room offers it with the first song. The Transcriber is not needed to join a room.
 - **To sing:** a microphone. Without one you can come in and listen.
 - **Whoever creates the room:** a free Cloudflare account and a song that is [already prepared](/en/guia/karaoke/#prepare-a-song).
 
@@ -40,6 +40,7 @@ The room keeps working without the permission. [Your privacy](#the-cloudflare-pe
 3. You see who wants to come in. Press **Let in** or **No**. If you are in another section of ymd, a notice comes up with the button **View**.
 
 - **To put somebody out**, open the **⋯** menu of their card and choose **Put out of the room**. They leave at once and the invitation changes. The old one no longer works: copy the new one for whoever is missing.
+- **If somebody you don't know keeps knocking**, press **No**. Then **Change invitation** comes up: the one before stops working and nobody leaves the room. Copy the new one for whoever is missing.
 - **To go somewhere else in ymd** you don't need to leave the room. In **Karaoke**, **Back to the room** takes you there again.
 - **To finish**, whoever created it presses **Close the room**, and it ends for everybody. It also ends if they close ymd. The others use **Leave the room**, and to come back they have to be let in again.
 
@@ -72,7 +73,9 @@ Whoever created the room doesn't have to wait: they can **Start without** whoeve
 
 **When it is your turn**, **Your turn** comes up. See that the microphone hears you and press **Start**. You sing [just as you do alone](/en/guia/karaoke/#sing). If you'd rather not, press **I'll pass this time**.
 
-**When somebody else sings** you hear their voice over the music of your copy, and you see the lyrics, their notes and their points. At the bottom there is one volume for the **Music** and another one for their voice. The voice takes a while to arrive, so ymd waits until it has it and puts it in its place in the song. You can't pause whoever is singing.
+**When somebody else sings** you first see that they are about to start. Then you hear their voice over the music of your copy, and you see the lyrics, their notes and their points. At the bottom there is one volume for the **Music** and another one for their voice. The voice takes a while to arrive, so ymd waits until it has it and puts it in its place in the song. You can't pause whoever is singing. If they turned their voice off, it says so in the place of that volume, and you still see their notes and their points.
+
+**If you pause**, the others wait. Your turn goes on where it was, with your points, even if you take a while to come back.
 
 Whoever created the room can **Skip their turn** when somebody doesn't start. The **Results** come at the end, and from there they choose **Another song** or **Again**. What you sing in a room doesn't count for your best scores.
 
@@ -85,7 +88,7 @@ Whoever created the room can **Skip their turn** when somebody doesn't start. Th
 
 Use headphones if you can. With speakers the microphone hears the song too: ymd removes it from your voice before sending it, but not always completely.
 
-If they are Bluetooth and the lyrics don't match what you hear, fix it before you come in: sing any song alone and [adjust the delay](/en/guia/karaoke/#if-the-sound-comes-late). The room uses that adjustment, but it doesn't have the arrows to change it.
+If they are Bluetooth and the lyrics don't match what you hear, use the arrows of **Lyrics**, on the right, when you sing and when you listen. It is [the same adjustment](/en/guia/karaoke/#if-the-sound-comes-late) that you use alone, and ymd remembers it for those headphones.
 
 ## If somebody loses the connection
 
@@ -116,6 +119,7 @@ Always create your rooms from the same computer. The key stays in the keychain o
 
 - **Cloudflare can't hear you or read you.** The voice, the lyrics, the names and the points travel encrypted from one ymd to another.
 - **It does see that you connected.** Whoever comes into a room connects to the server of the person who created it. That server and Cloudflare see their IP address, the hours and how much is sent. The server that ymd installs neither keeps it nor logs it, but it is in that person's account. Come in only with an invitation from somebody you know.
+- **The invitation has the name of your server**, which ends in `workers.dev`. Cloudflare makes it from the name of your account, and your name or part of your email can be in it. Whoever gets the invitation sees it.
 - **The key is in the invitation.** Whoever gets it can knock on the door, and doesn't come in until they are let in. Send it in a private chat, not in a public place.
 - **The people in the room hear you, and nobody else.** Only while you sing: trying the microphone with **Try it** sends nothing. Any of them could record you, as in a call, and ymd can't prevent it or warn you.
 - **What else the others get:** your name, which character of the gallery you use and your points. If you create the room, also the title of the song, which site it is from and its lyrics, with your corrections.

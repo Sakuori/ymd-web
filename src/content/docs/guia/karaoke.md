@@ -16,6 +16,8 @@ Se apoya en dos add-ons más:
 
 También usa **ffmpeg**, que está en [**Dependencias**](/dependencias/).
 
+Cada versión de ymd va con su versión de Karaoke. Si la tuya es otra, al abrir **Karaoke** sale **Actualizar**. Tus canciones y tus marcas se quedan como están.
+
 ## Preparar una canción
 
 1. En el [**Catálogo**](/guia/catalogo/), abre el menú **⋯** (**Más acciones**) de la canción y elige **Cantar**. Sirve un audio o un video de hasta 20 minutos.

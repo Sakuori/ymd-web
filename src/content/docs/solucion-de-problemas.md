@@ -289,7 +289,7 @@ La guía de [Cantar en línea](/guia/salas/) explica cada paso. Con Cloudflare, 
 
 ### Esa sala ya no está
 
-`room_not_found`. La sala terminó, o la invitación cambió porque sacaron a alguien.
+`room_not_found`. La sala terminó, o la invitación cambió.
 
 **Arreglo:** pide otra invitación a quien la creó.
 
@@ -325,11 +325,11 @@ El servidor de la sala recibió algo que no esperaba y te sacó.
 
 ### Todavía no tienes un servidor para tus salas
 
-`room_server_missing`. Esta computadora no tiene la llave de un servidor. También pasa si creaste una sala [desde otra computadora](/guia/salas/#tu-servidor), porque la llave cambió.
+`room_server_missing`. Esta computadora no tiene la llave de un servidor. También pasa si creaste una sala [desde otra computadora](/guia/salas/#tu-servidor), porque la llave cambió, y si borraste el servidor en la página de Cloudflare.
 
 **Arreglo:** pulsa **Conectar con Cloudflare**, y ymd lo monta en tu cuenta.
 
-### Cloudflare no te dio permiso
+### ymd no recibió el permiso
 
 `cloudflare_denied`. No aceptaste el permiso, o ymd esperó unos minutos y no llegó.
 

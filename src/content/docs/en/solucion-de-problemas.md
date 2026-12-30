@@ -289,7 +289,7 @@ The guide to [Sing online](/en/guia/salas/) explains each step. With Cloudflare,
 
 ### That room is no longer there
 
-`room_not_found`. The room ended, or the invitation changed because somebody was put out.
+`room_not_found`. The room ended, or the invitation changed.
 
 **Fix:** ask whoever created it for another invitation.
 
@@ -325,11 +325,11 @@ The server of the room received something it didn't expect and put you out.
 
 ### You don’t have a server for your rooms yet
 
-`room_server_missing`. This computer doesn't have the key of a server. It also happens if you created a room [from another computer](/en/guia/salas/#your-server), because the key changed.
+`room_server_missing`. This computer doesn't have the key of a server. It also happens if you created a room [from another computer](/en/guia/salas/#your-server), because the key changed, and if you deleted the server in the Cloudflare page.
 
 **Fix:** press **Connect to Cloudflare**, and ymd sets it up in your account.
 
-### Cloudflare didn’t get your permission
+### ymd didn’t get the permission
 
 `cloudflare_denied`. You didn't accept the permission, or ymd waited for some minutes and it didn't arrive.
 

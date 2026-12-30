@@ -9,7 +9,7 @@ Las voces necesitan un lugar en internet por donde pasar, y ymd no tiene servido
 
 ## Qué hace falta
 
-- **Todos:** [Karaoke](/guia/karaoke/#antes-de-empezar) y el [Separador](/guia/separar/), instalados en **Add-ons**. El Transcriptor no hace falta para entrar a una sala.
+- **Todos:** [Karaoke](/guia/karaoke/#antes-de-empezar), instalado en **Add-ons**. A quien le falte el [Separador](/guia/separar/), la sala se lo ofrece con la primera canción. El Transcriptor no hace falta para entrar a una sala.
 - **Para cantar:** un micrófono. Sin él puedes entrar y escuchar.
 - **Quien crea la sala:** una cuenta gratis de Cloudflare y una canción [ya preparada](/guia/karaoke/#preparar-una-canción).
 
@@ -40,6 +40,7 @@ La sala sigue funcionando sin el permiso. [Tu privacidad](#el-permiso-de-cloudfl
 3. A ti te sale quién quiere entrar. Pulsa **Dejar entrar** o **No**. Si estás en otra sección de ymd, llega un aviso con el botón **Ver**.
 
 - **Para sacar a alguien**, abre el menú **⋯** de su tarjeta y elige **Sacar de la sala**. Sale en el acto y la invitación cambia. La anterior ya no sirve: copia la nueva para quien falte.
+- **Si alguien que no conoces no deja de tocar**, dile que **No**. Sale entonces **Cambiar invitación**: la de antes deja de servir y nadie sale de la sala. Copia la nueva para quien falte.
 - **Para ir a otra parte de ymd** no hace falta salir de la sala. En **Karaoke**, **Volver a la sala** te lleva de regreso.
 - **Para terminar**, quien la creó pulsa **Cerrar la sala**, y se acaba para todos. También se acaba si cierra ymd. Los demás usan **Salir de la sala**, y para volver tienen que dejarlos entrar otra vez.
 
@@ -72,7 +73,9 @@ Quien creó la sala no tiene que esperar: puede **Empezar sin** quien falte. Esa
 
 **Cuando te toca** sale **Te toca**. Mira que el micrófono te oiga y pulsa **Empezar**. Cantas [igual que a solas](/guia/karaoke/#cantar). Si no quieres, pulsa **Paso esta vez**.
 
-**Cuando canta otra persona** oyes su voz sobre la música de tu copia, y ves la letra, sus notas y sus puntos. Abajo hay un volumen para la **Música** y otro para su voz. La voz tarda en llegar, así que ymd espera a tenerla y la pone en su lugar de la canción. No puedes pausar a quien canta.
+**Cuando canta otra persona** ves primero que está por empezar. Luego oyes su voz sobre la música de tu copia, y ves la letra, sus notas y sus puntos. Abajo hay un volumen para la **Música** y otro para su voz. La voz tarda en llegar, así que ymd espera a tenerla y la pone en su lugar de la canción. No puedes pausar a quien canta. Si apagó su voz, lo dice en el lugar de ese volumen, y sigues viendo sus notas y sus puntos.
+
+**Si pausas**, los demás esperan. Tu turno sigue donde iba, con tus puntos, aunque tardes en volver.
 
 Quien creó la sala puede **Saltar su turno** a alguien que no empieza. Al final salen los **Resultados**, y desde ahí elige **Otra canción** u **Otra vez**. Lo que se canta en una sala no cuenta para tus mejores marcas.
 
@@ -85,7 +88,7 @@ Quien creó la sala puede **Saltar su turno** a alguien que no empieza. Al final
 
 Usa audífonos si puedes. Con parlantes el micrófono también oye la canción: ymd la quita de tu voz antes de mandarla, pero no siempre del todo.
 
-Si son Bluetooth y la letra no va con lo que oyes, arréglalo antes de entrar: canta cualquier canción a solas y [ajusta el retraso](/guia/karaoke/#si-el-sonido-llega-tarde). La sala usa ese ajuste, pero no tiene las flechas para cambiarlo.
+Si son Bluetooth y la letra no va con lo que oyes, usa las flechas de **Letra**, a la derecha, cuando cantas y cuando escuchas. Es [el mismo ajuste](/guia/karaoke/#si-el-sonido-llega-tarde) que usas a solas, y ymd lo recuerda para esos audífonos.
 
 ## Si alguien pierde la conexión
 
@@ -116,6 +119,7 @@ Crea tus salas siempre desde la misma computadora. La llave se queda en el llave
 
 - **Cloudflare no puede oírlos ni leerlos.** La voz, la letra, los nombres y los puntos van cifrados de un ymd a otro.
 - **Sí ve que se conectaron.** Quien entra a una sala se conecta al servidor de quien la creó. Ese servidor y Cloudflare ven su dirección IP, las horas y cuánto se manda. El servidor que instala ymd no lo guarda ni lo anota, pero está en la cuenta de esa persona. Entra solo con la invitación de alguien que conoces.
+- **La invitación lleva el nombre de tu servidor**, que termina en `workers.dev`. Cloudflare lo forma con el de tu cuenta, y ahí puede salir tu nombre o parte de tu correo. Lo ve quien reciba la invitación.
 - **La clave va en la invitación.** Quien la consiga puede tocar la puerta, y no entra hasta que lo dejen. Mándala en un chat privado, no en un lugar público.
 - **Te oyen los de la sala, y nadie más.** Solo mientras cantas: **Probar** el micrófono no manda nada. Cualquiera de ellos podría grabarte, como en una llamada, y ymd no puede evitarlo ni avisarte.
 - **Qué más reciben los demás:** tu nombre, qué personaje de la galería usas y tus puntos. Si creas la sala, también el título de la canción, de qué sitio es y su letra, con tus correcciones.
