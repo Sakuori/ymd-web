@@ -81,8 +81,8 @@ When you choose a song you see what there is to decide. ymd remembers it for the
 
 Press **Start** when you are ready.
 
-:::tip
-Use headphones: the microphone only hears you, and the points are fairer.
+:::tip[Use headphones]
+The microphone only hears you, and the points are fairer.
 :::
 
 ## Sing

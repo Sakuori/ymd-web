@@ -81,8 +81,8 @@ Al elegir una canción sale lo que hace falta decidir. ymd recuerda lo que ponga
 
 Pulsa **Empezar** cuando estés listo.
 
-:::tip
-Usa audífonos: así el micrófono solo te oye a ti y los puntos son más justos.
+:::tip[Usa audífonos]
+Así el micrófono solo te oye a ti y los puntos son más justos.
 :::
 
 ## Cantar
