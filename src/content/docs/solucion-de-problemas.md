@@ -277,6 +277,94 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 **Arreglo:** pulsa **Reintentar**. Con poca memoria o espacio libre, libera un poco antes. Si falla de nuevo, quita Karaoke en **Add-ons** e instálalo otra vez: tus canciones se conservan. En Windows, el **Control inteligente de aplicaciones** puede bloquearlo, porque el programa no está firmado.
 
+## Salas de Karaoke
+
+La guía de [Cantar en línea](/guia/salas/) explica cada paso. Con Cloudflare, cada intento pide un permiso nuevo: [borra los que ya no uses](/guia/salas/#el-permiso-de-cloudflare).
+
+### Esa invitación no vale
+
+`room_invitation`. Le falta un pedazo, o lo que pegaste es otra cosa.
+
+**Arreglo:** cópiala entera, desde `https` hasta el final, y pégala otra vez. Si sigue igual, pide una nueva.
+
+### Esa sala ya no está
+
+`room_not_found`. La sala terminó, o la invitación cambió porque sacaron a alguien.
+
+**Arreglo:** pide otra invitación a quien la creó.
+
+### No te dejaron entrar
+
+Quien creó la sala pulsó **No**.
+
+**Arreglo:** escríbele por el chat, para que sepa que eres tú, y pulsa **Tocar otra vez**.
+
+### No se pudo conectar con la sala
+
+`room_unreachable`. No hay conexión, tu red bloquea el servidor de la sala, o el servidor no contesta.
+
+**Arreglo:** revisa tu conexión y vuelve a intentarlo. Si ya estabas en la sala, ymd vuelve solo: te guardan el lugar [2 minutos](/guia/salas/#si-alguien-pierde-la-conexión).
+
+### Se acabó lo gratis de hoy
+
+`room_limit`. La cuenta de quien creó la sala llegó al tope diario del plan gratis de Cloudflare.
+
+**Arreglo:** espera a la hora que dice ymd, cuando [se renueva](/guia/salas/#cuánto-dura). Mientras tanto, otra persona del grupo puede crear la sala en su cuenta.
+
+### Tu copia es otra versión
+
+`room_other_version`. Tu canción no es la misma grabación que la de quien creó la sala, y la voz no iría con la música.
+
+**Arreglo:** pulsa **Abrir Catálogo** y borra la tuya. En la sala sale entonces **Descargar y preparar**. También puedes quedarte a ver los puntos.
+
+### El servidor cortó la conexión
+
+El servidor de la sala recibió algo que no esperaba y te sacó.
+
+**Arreglo:** [actualiza ymd](/guia/actualizaciones/) y entra otra vez.
+
+### Todavía no tienes un servidor para tus salas
+
+`room_server_missing`. Esta computadora no tiene la llave de un servidor. También pasa si creaste una sala [desde otra computadora](/guia/salas/#tu-servidor), porque la llave cambió.
+
+**Arreglo:** pulsa **Conectar con Cloudflare**, y ymd lo monta en tu cuenta.
+
+### Cloudflare no te dio permiso
+
+`cloudflare_denied`. No aceptaste el permiso, o ymd esperó unos minutos y no llegó.
+
+**Arreglo:** pulsa **Conectar otra vez** y [sigue los pasos](/guia/salas/#dar-el-permiso).
+
+### El permiso de Cloudflare no alcanza
+
+`cloudflare_permission`. Al permiso que copiaste le falta algo, venció o ya lo borraste.
+
+**Arreglo:** pulsa **Conectar otra vez** y crea otro sin cambiar nada de lo que viene lleno.
+
+### Falta confirmar el correo de tu cuenta de Cloudflare
+
+`cloudflare_email`. Cloudflare no deja montar un servidor hasta que confirmes tu correo.
+
+**Arreglo:** abre el mensaje que te mandó, confírmalo y pulsa **Ya lo confirmé**. Si no lo ves, busca en el correo no deseado.
+
+### Tu cuenta ya tiene otro ymd-rooms que ymd no creó
+
+`cloudflare_name_taken`. Ya hay un servidor con ese nombre, y ymd no toca lo que no es suyo.
+
+**Arreglo:** pulsa **Abrir Cloudflare** y bórralo o cámbiale el nombre, si sabes que es tuyo y no lo usas. O pulsa **Usar otra cuenta**.
+
+### No se pudo conectar con Cloudflare
+
+`cloudflare_unreachable`. No hay conexión, o tu red bloquea Cloudflare.
+
+**Arreglo:** revisa tu conexión y pulsa **Reintentar**.
+
+### Algo falló con Cloudflare
+
+`cloudflare_failed`. Cloudflare respondió algo que ymd no reconoce, o tuvo un problema.
+
+**Arreglo:** pulsa **Reintentar** en unos minutos. Si falla de nuevo, copia el detalle técnico si necesitas reportarlo.
+
 ## Telegram
 
 ### Tu bot no responde

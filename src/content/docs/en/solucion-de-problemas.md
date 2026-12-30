@@ -277,6 +277,94 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 **Fix:** press **Retry**. If there is little free memory or disk space, make some room first. If it fails again, remove Karaoke in **Add-ons** and install it again: your songs are kept. On Windows, **Smart App Control** can block it, because the program isn't signed.
 
+## Karaoke rooms
+
+The guide to [Sing online](/en/guia/salas/) explains each step. With Cloudflare, each attempt asks for a new permission: [delete the ones you no longer use](/en/guia/salas/#the-cloudflare-permission).
+
+### That invitation doesn’t work
+
+`room_invitation`. A piece of it is missing, or what you pasted is something else.
+
+**Fix:** copy all of it, from `https` to the end, and paste it again. If it still fails, ask for a new one.
+
+### That room is no longer there
+
+`room_not_found`. The room ended, or the invitation changed because somebody was put out.
+
+**Fix:** ask whoever created it for another invitation.
+
+### They didn't let you in
+
+Whoever created the room pressed **No**.
+
+**Fix:** write to them in the chat, so they know it is you, and press **Knock again**.
+
+### Couldn’t connect to the room
+
+`room_unreachable`. There is no connection, your network blocks the server of the room, or the server doesn't answer.
+
+**Fix:** check your connection and try again. If you were already in the room, ymd comes back by itself: your place is kept for [2 minutes](/en/guia/salas/#if-somebody-loses-the-connection).
+
+### That was all the free time for today
+
+`room_limit`. The account of whoever created the room reached the daily limit of Cloudflare's free plan.
+
+**Fix:** wait until the time that ymd says, when [it starts again](/en/guia/salas/#how-long-it-lasts). Meanwhile, somebody else in the group can create the room in their account.
+
+### Your copy is another version
+
+`room_other_version`. Your song is not the same recording as the one of whoever created the room, and the voice would not match the music.
+
+**Fix:** press **Open Catalog** and delete yours. Then **Download and prepare** comes up in the room. You can also stay and watch the points.
+
+### The server closed the connection
+
+The server of the room received something it didn't expect and put you out.
+
+**Fix:** [update ymd](/en/guia/actualizaciones/) and come in again.
+
+### You don’t have a server for your rooms yet
+
+`room_server_missing`. This computer doesn't have the key of a server. It also happens if you created a room [from another computer](/en/guia/salas/#your-server), because the key changed.
+
+**Fix:** press **Connect to Cloudflare**, and ymd sets it up in your account.
+
+### Cloudflare didn’t get your permission
+
+`cloudflare_denied`. You didn't accept the permission, or ymd waited for some minutes and it didn't arrive.
+
+**Fix:** press **Connect again** and [follow the steps](/en/guia/salas/#give-the-permission).
+
+### The Cloudflare permission isn’t enough
+
+`cloudflare_permission`. Something is missing in the permission you copied, it expired or you already deleted it.
+
+**Fix:** press **Connect again** and create another one without changing anything that is already filled in.
+
+### Your Cloudflare account’s email isn’t confirmed
+
+`cloudflare_email`. Cloudflare doesn't allow setting up a server until you confirm your email.
+
+**Fix:** open the message they sent you, confirm it and press **I confirmed it**. If you don't see it, look in the spam folder.
+
+### Your account already has another ymd-rooms that ymd didn’t create
+
+`cloudflare_name_taken`. There is already a server with that name, and ymd doesn't touch what is not its own.
+
+**Fix:** press **Open Cloudflare** and delete it or rename it, if you know that it is yours and you don't use it. Or press **Use another account**.
+
+### Couldn’t reach Cloudflare
+
+`cloudflare_unreachable`. There is no connection, or your network blocks Cloudflare.
+
+**Fix:** check your connection and press **Retry**.
+
+### Something failed with Cloudflare
+
+`cloudflare_failed`. Cloudflare answered something that ymd doesn't recognize, or it had a problem.
+
+**Fix:** press **Retry** in a few minutes. If it fails again, copy the technical detail if you need to report it.
+
 ## Telegram
 
 ### Your bot doesn't answer

@@ -51,6 +51,7 @@ export default defineConfig({
             "guia/separar",
             "guia/karaoke",
             "guia/personajes",
+            "guia/salas",
             "guia/telegram",
             "guia/portapapeles",
             "guia/red",
