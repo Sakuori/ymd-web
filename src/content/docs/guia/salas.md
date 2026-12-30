@@ -41,7 +41,7 @@ La sala sigue funcionando sin el permiso. [Tu privacidad](#el-permiso-de-cloudfl
 
 - **Para sacar a alguien**, abre el menú **⋯** de su tarjeta y elige **Sacar de la sala**. Sale en el acto y la invitación cambia. La anterior ya no sirve: copia la nueva para quien falte.
 - **Si alguien que no conoces no deja de tocar**, dile que **No**. Sale entonces **Cambiar invitación**: la de antes deja de servir y nadie sale de la sala. Copia la nueva para quien falte.
-- **Para ir a otra parte de ymd** no hace falta salir de la sala. En **Karaoke**, **Volver a la sala** te lleva de regreso.
+- **Para ir a otra parte de ymd** no hace falta salir de la sala. En **Karaoke**, **Volver a la sala** te lleva de regreso. Si te toca cantar, sale un aviso donde estés.
 - **Para terminar**, quien la creó pulsa **Cerrar la sala**, y se acaba para todos. También se acaba si cierra ymd. Los demás usan **Salir de la sala**, y para volver tienen que dejarlos entrar otra vez.
 
 ## Elegir la canción
