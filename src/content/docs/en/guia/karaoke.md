@@ -74,7 +74,7 @@ You can come back at any time: **Karaoke → ⋯ → Check the lyrics**.
 When you choose a song you see what there is to decide. ymd remembers it for the next one.
 
 - **Who is singing**: from one to four people, in turns and with the same microphone. Each one sings the whole song. The portrait next to each name is their [character](/en/guia/personajes/): press it to change it.
-- **Difficulty**: how much you can be out of tune. **Easy** forgives most of it, and in **Hard** every note has to be almost exact.
+- **Difficulty**: how much you can be out of tune. **Easy** forgives a bit more than a semitone, which is the step from one piano key to the next. **Hard**, only half of one. Each level keeps its own best score.
 - **No stage**: check it to leave only the lyrics, the notes and the points.
 - **Microphone**: the system one or the one you choose. Sing a little until it says **It hears you well**: if you sing softly, that is how ymd learns to tell your voice. With **No microphone, no points** you get the lyrics and the music.
 - **Original voice**: how much you hear whoever sings the song, as a guide.

@@ -74,7 +74,7 @@ Puedes volver cuando quieras: **Karaoke → ⋯ → Revisar la letra**.
 Al elegir una canción sale lo que hace falta decidir. ymd recuerda lo que pongas para la siguiente.
 
 - **Quiénes cantan**: de una a cuatro personas, por turnos y con el mismo micrófono. Cada una canta la canción entera. El retrato junto al nombre es su [personaje](/guia/personajes/): púlsalo para cambiarlo.
-- **Dificultad**: cuánto puedes desafinar. **Fácil** perdona casi todo, y en **Difícil** cada nota tiene que sonar casi exacta.
+- **Dificultad**: cuánto puedes desafinar. **Fácil** perdona hasta algo más de un semitono, que es el paso de una tecla del piano a la de al lado. **Difícil**, solo medio. La marca de cada nivel se guarda aparte.
 - **Sin escenario**: márcalo para dejar solo la letra, las notas y los puntos.
 - **Micrófono**: el del sistema o el que elijas. Canta un poco hasta que salga **Te oye bien**: si cantas bajito, así ymd aprende a distinguirte. Con **Sin micrófono, sin puntos** queda la letra y la música.
 - **Voz original**: cuánto se oye a quien canta la canción, como guía.
