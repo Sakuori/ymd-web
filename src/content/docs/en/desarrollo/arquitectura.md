@@ -55,7 +55,7 @@ The interface never passes a path to open: `open_item` takes an id or a known fo
   - `errors.rs`: maps stderr to an `ErrorCode` (see [Troubleshooting](/en/solucion-de-problemas/)).
   - `probe.rs`: turns `-J` output into the link's card.
 - **`jobs.rs`**: the FIFO queue, with a limit on simultaneous downloads (1 to 8); cancel kills the process tree. `jobs/run.rs` runs each download and `jobs/names.rs` gives it its final name. See the [download lifecycle](#download-lifecycle).
-- **`history.rs`**: the catalog, in SQLite. `history/songs.rs` keeps the songs of Karaoke there with their lyrics (migration 7) and their best marks (migration 8): each one belongs to its entry and leaves with it.
+- **`history.rs`**: the catalog, in SQLite. `history/songs.rs` keeps the songs of Karaoke there with their lyrics (migration 7) and their best marks (migration 8), and whether they have the original voice (migration 9): each one belongs to its entry and leaves with it.
 - **`addon/`**: what the add-ons share. `runs.rs` is the list of what each one does: by turns, in the order they were asked for, with cancel, resolve and forget. `program.rs` runs their program with low priority, reads it line by line, with limits, and closes it; `media.rs` measures the length with ffprobe and takes the audio out with ffmpeg; `files.rs` saves the result next to the original without overwriting anything.
 - **`transcribe/`**: captions and text of a file in the catalog, one at a time and outside the download queue.
   - `captions.rs`: picks the track and asks yt-dlp for it, without retries.

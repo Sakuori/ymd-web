@@ -205,6 +205,12 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 **Arreglo:** pulsa **Elegir otra letra** y usa **Buscar la letra** o **Pegar la letra**.
 
+### Esta versión no trae la voz original
+
+`no_voice`. La canción ya es un karaoke, y sin una voz que oír no se sabe cuándo va cada línea de la letra que pegaste o del borrador.
+
+**Arreglo:** pulsa **Elegir otra letra** y usa **Buscar la letra**, que casi siempre trae los tiempos. O [prepara la versión con voz](/guia/karaoke/#si-la-canción-ya-es-un-karaoke).
+
 ### La letra es muy larga
 
 `lyrics_too_long`. Caben 20.000 caracteres y 5.000 palabras.

@@ -45,6 +45,14 @@ Al terminar, el aviso dice **Lista para cantar** o **Falta revisar la letra**. L
 
 Si no aparece, como pasa con muchos remixes, pega la letra o empieza con un borrador. Si tu archivo es un tramo, pega solo la parte que se oye: LRCLIB tiene la letra entera.
 
+### Si la canción ya es un karaoke
+
+ymd lo nota al prepararla, por el sonido: no hay una voz que separar. Se canta con la música y la letra, pero **sin puntos**, porque se cuentan comparando tu voz con la original.
+
+- Usa **Buscar la letra**, que casi siempre trae los tiempos. Sin una voz que oír, ymd no puede poner a tiempo la que pegues ni hacer un borrador.
+- Si quieres puntos, prepara la versión con voz: ymd la separa solo.
+- Una versión con coros, o a la que le bajaron la voz sin quitarla del todo, cuenta como una canción con voz.
+
 ### Qué sale de tu equipo
 
 - **Al sitio de la canción**, ymd le pregunta si tiene subtítulos cuando abres esta ventana y cuando preparas la canción. De un tramo no se lo pregunta: los subtítulos son del video entero.

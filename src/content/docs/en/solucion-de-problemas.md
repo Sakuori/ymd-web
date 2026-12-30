@@ -205,6 +205,12 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 **Fix:** press **Choose other lyrics** and use **Find the lyrics** or **Paste the lyrics**.
 
+### This version does not have the original voice
+
+`no_voice`. The song is already a karaoke, and without a voice to hear nobody can tell when each line of the lyrics you pasted, or of the draft, is sung.
+
+**Fix:** press **Choose other lyrics** and use **Find the lyrics**, which almost always has the times. Or [prepare the version with a voice](/en/guia/karaoke/#if-the-song-is-already-a-karaoke).
+
 ### The lyrics are too long
 
 `lyrics_too_long`. They can have 20,000 characters and 5,000 words.

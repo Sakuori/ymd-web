@@ -55,7 +55,7 @@ La interfaz nunca pasa rutas para abrir: `open_item` recibe un id o una carpeta 
   - `errors.rs`: traduce stderr a un `ErrorCode` (ver [Solución de problemas](/solucion-de-problemas/)).
   - `probe.rs`: convierte la salida de `-J` en la ficha del enlace.
 - **`jobs.rs`**: la cola FIFO, con un límite de descargas simultáneas (1 a 8); cancelar mata el árbol de procesos. `jobs/run.rs` ejecuta cada descarga y `jobs/names.rs` le da su nombre final. Ver el [ciclo de una descarga](#ciclo-de-una-descarga).
-- **`history.rs`**: el catálogo, en SQLite. `history/songs.rs` guarda ahí las canciones de Karaoke con su letra (migración 7) y sus mejores marcas (migración 8): cada una es de su entrada y se va con ella.
+- **`history.rs`**: el catálogo, en SQLite. `history/songs.rs` guarda ahí las canciones de Karaoke con su letra (migración 7) y sus mejores marcas (migración 8), y si traen la voz original (migración 9): cada una es de su entrada y se va con ella.
 - **`addon/`**: lo que comparten los add-ons. `runs.rs` es la lista de lo que hace cada uno: por turnos, en el orden en que se pidió, con cancelar, resolver y olvidar. `program.rs` ejecuta su programa con prioridad baja, lo lee línea a línea, con límites, y lo cierra; `media.rs` mide la duración con ffprobe y saca el audio con ffmpeg; `files.rs` guarda el resultado junto al original sin pisar nada.
 - **`transcribe/`**: subtítulos y texto de un archivo del catálogo, uno a la vez y fuera de la cola de descargas.
   - `captions.rs`: elige la pista y la pide con yt-dlp, sin reintentos.

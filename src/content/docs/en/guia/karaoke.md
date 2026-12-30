@@ -45,6 +45,14 @@ When it ends, the notice says **Ready to sing** or **The lyrics need checking**.
 
 If they aren't there, as with many remixes, paste the lyrics or start with a draft. If your file is a section, paste only the part that is heard: LRCLIB has the whole lyrics.
 
+### If the song is already a karaoke
+
+ymd notices it when it prepares the song, from the sound: there is no voice to separate. You sing it with the music and the lyrics, but **without points**, because they are counted by comparing your voice with the original one.
+
+- Use **Find the lyrics**, which almost always has the times. Without a voice to hear, ymd can't time the ones you paste or make a draft.
+- If you want points, prepare the version with a voice: ymd separates it by itself.
+- A version with a choir, or where the voice was turned down but not removed, counts as a song with a voice.
+
 ### What leaves your computer
 
 - **The site of the song** is asked whether it has captions when you open this window and when you prepare the song. It isn't asked for a section: the captions are for the whole video.
