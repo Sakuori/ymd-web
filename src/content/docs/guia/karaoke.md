@@ -1,9 +1,9 @@
 ---
 title: Karaoke
-description: Canta las canciones de tu Catálogo, con la música sin la voz y la letra a tiempo.
+description: Canta las canciones de tu Catálogo por puntos, con la música sin la voz y la letra a tiempo.
 ---
 
-**Karaoke** toma una canción de tu **Catálogo**, le quita la voz y te muestra la letra a tiempo para que cantes encima. Cada canción se prepara una vez, y se prepara y suena en tu equipo.
+**Karaoke** toma una canción de tu **Catálogo**, le quita la voz y te muestra la letra a tiempo para que cantes encima. Con un micrófono también da puntos. Cada canción se prepara una vez, y se prepara y suena en tu equipo.
 
 ## Antes de empezar
 
@@ -61,15 +61,40 @@ Con **Guardar y cantar**, ymd pone a tiempo lo que cambiaste, sin tocar las dem�
 
 Puedes volver cuando quieras: **Karaoke → ⋯ → Revisar la letra**.
 
+## Antes de cantar
+
+Al elegir una canción sale lo que hace falta decidir. ymd recuerda lo que pongas para la siguiente.
+
+- **Quiénes cantan**: de una a cuatro personas, por turnos y con el mismo micrófono. Cada una canta la canción entera.
+- **Dificultad**: cuánto puedes desafinar. **Fácil** perdona casi todo, y en **Difícil** cada nota tiene que sonar casi exacta.
+- **Micrófono**: el del sistema o el que elijas. Canta un poco hasta que salga **Te oye bien**: si cantas bajito, así ymd aprende a distinguirte. Con **Sin micrófono, sin puntos** queda la letra y la música.
+- **Voz original**: cuánto se oye a quien canta la canción, como guía.
+
+Pulsa **Empezar** cuando estés listo.
+
+:::tip
+Usa audífonos: así el micrófono solo te oye a ti y los puntos son más justos.
+:::
+
 ## Cantar
 
-La letra ocupa toda la ventana: la línea que toca, en grande, y la siguiente debajo. Cada palabra se pinta cuando le toca. Donde ymd no está seguro de cada palabra, se pinta la línea entera.
+Arriba vienen las notas, como barras: más altas, más agudas. Tu voz es una línea encima, dorada cuando aciertas y lila cuando no. Abajo va la letra: la línea que toca, en grande, y la siguiente. Cada palabra se pinta cuando le toca. Donde ymd no está seguro de cada palabra, se pinta la línea entera.
 
-Por ahora Karaoke no usa el micrófono ni da puntos.
+### Los puntos
+
+Una canción vale 10 000 puntos: 9000 por las notas y 1000 por las frases completas.
+
+- **La octava no cuenta.** Puedes cantar más grave o más agudo que la original.
+- **Las barras delgadas** son palabras sin una nota clara, como en el rap. Ahí basta con que se oiga tu voz a tiempo.
+- **Al terminar cada línea** sale cómo te fue: **Perfecto**, **Bien**, **Casi** o **Se fue**.
+
+Entre un turno y otro, ymd dice a quién le toca. Al final salen los **Resultados**, y la mejor marca queda guardada por canción y dificultad si la cantaste entera. Empieza de cero si cambias la letra.
+
+Si ymd dice que no te oye, acércate al micrófono o sube su volumen en el sistema. Si el micrófono se desconecta, la canción se pausa: conéctalo y pulsa **Intentar otra vez**, o elige **Seguir sin micrófono**.
+
+### Volúmenes y teclas
 
 Abajo hay dos volúmenes, **Música** y **Voz original**. Deja un poco de voz si te sirve de guía.
-
-Si la letra va antes o después de lo que oyes, ajústala con las flechas junto a **Letra**: **Adelantar la letra** y **Atrasar la letra**. Pasa con algunos audífonos Bluetooth y programas que mejoran el sonido, que lo atrasan sin avisar. ymd recuerda el ajuste; si cambias de audífonos, revísalo.
 
 | Tecla              | Qué hace                                      |
 | ------------------ | --------------------------------------------- |
@@ -78,11 +103,24 @@ Si la letra va antes o después de lo que oyes, ajústala con las flechas junto 
 
 Si minimizas ymd o lo escondes en la bandeja, la canción se pausa. Al volver, pulsa **Seguir**.
 
+### Si el sonido llega tarde
+
+Algunos audífonos Bluetooth y programas que mejoran el sonido lo atrasan sin avisar. Entonces la letra va antes de lo que oyes, y tu voz llega tarde.
+
+- **Con parlantes**, pulsa **Probar retraso** en **Antes de cantar**. Suenan ocho tonos y ymd mide cuánto tardan en llegar al micrófono.
+- **Con audífonos** el micrófono no oye los tonos. Ajústalo mientras cantas, con las flechas junto a **Letra**: **Adelantar la letra** y **Atrasar la letra**. También corrige tu voz.
+
+ymd recuerda el ajuste de cada micrófono y cada salida de sonido.
+
+### Tu voz no se guarda
+
+ymd abre el micrófono solo en **Antes de cantar** y mientras suena una canción. Lo cierra al pausar, al salir y al esconder la ventana. De tu voz mira qué nota es y qué tan fuerte suena: no la graba ni la envía a ningún sitio.
+
 ## Qué se guarda y cómo se quita
 
 ymd guarda la música, la voz y la letra con sus tiempos en su carpeta de datos, no junto al original, que no se toca. Son unos 5 MB por canción. La canción se puede cantar aunque borres su archivo.
 
-- **Quitar de Karaoke**, en el menú **⋯** de la canción, borra lo preparado y la letra que hayas corregido. La canción sigue en el **Catálogo**.
+- **Quitar de Karaoke**, en el menú **⋯** de la canción, borra lo preparado, la letra que hayas corregido y sus marcas. La canción sigue en el **Catálogo**.
 - Al borrarla del **Catálogo**, también sale de Karaoke. Pasa lo mismo con **Limpiar faltantes** y **Vaciar catálogo**.
 - Al quitar el add-on, tus canciones se conservan y vuelven al instalarlo otra vez. No se puede quitar mientras prepara una canción o alguien canta.
 

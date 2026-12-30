@@ -223,6 +223,30 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 **Fix:** use **Remove from Karaoke** and prepare it again from the **Catalog**.
 
+### The microphone can’t be used
+
+`microphone_failed`. It isn't connected, or another program has it.
+
+**Fix:** close the calls or programs that use it, or choose another one in **Before singing**. You can also sing with **No microphone, no points**.
+
+### Your system doesn’t allow the microphone
+
+`microphone_blocked`. The system blocked the permission.
+
+**Fix:** on Windows, open **Settings → Privacy & security → Microphone** and let desktop apps access it. Then press **Try again**.
+
+### There is no sound output
+
+`speakers_failed`. There are no speakers or headphones to play through.
+
+**Fix:** connect them and try again.
+
+### The microphone didn’t hear the tones
+
+`delay_unheard`. **Test the delay** didn't find in the microphone what was played.
+
+**Fix:** move it closer to the speakers and turn up the volume. With headphones it can't hear them: [adjust the delay while you sing](/en/guia/karaoke/#if-the-sound-comes-late).
+
 ### Karaoke stopped because of an error
 
 `karaoke_failed`. The program failed, took too long or answered something ymd doesn't recognize.

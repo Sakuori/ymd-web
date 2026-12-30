@@ -1,9 +1,9 @@
 ---
 title: Karaoke
-description: Sing the songs of your Catalog, with the music without the voice and the lyrics in time.
+description: Sing the songs of your Catalog for points, with the music without the voice and the lyrics in time.
 ---
 
-**Karaoke** takes a song from your **Catalog**, removes the voice and shows you the lyrics in time, so you can sing over it. Each song is prepared once, and it is prepared and played on your computer.
+**Karaoke** takes a song from your **Catalog**, removes the voice and shows you the lyrics in time, so you can sing over it. With a microphone it also gives points. Each song is prepared once, and it is prepared and played on your computer.
 
 ## Before you start
 
@@ -61,15 +61,40 @@ With **Save and sing**, ymd times what you changed, without touching the other l
 
 You can come back at any time: **Karaoke → ⋯ → Check the lyrics**.
 
+## Before singing
+
+When you choose a song you see what there is to decide. ymd remembers it for the next one.
+
+- **Who is singing**: from one to four people, in turns and with the same microphone. Each one sings the whole song.
+- **Difficulty**: how much you can be out of tune. **Easy** forgives most of it, and in **Hard** every note has to be almost exact.
+- **Microphone**: the system one or the one you choose. Sing a little until it says **It hears you well**: if you sing softly, that is how ymd learns to tell your voice. With **No microphone, no points** you get the lyrics and the music.
+- **Original voice**: how much you hear whoever sings the song, as a guide.
+
+Press **Start** when you are ready.
+
+:::tip
+Use headphones: the microphone only hears you, and the points are fairer.
+:::
+
 ## Sing
 
-The lyrics take the whole window: the line to sing, in large type, and the next one below. Each word is painted when its moment comes. Where ymd is not sure of each word, the whole line is painted.
+The notes come at the top, as bars: the higher the bar, the higher the note. Your voice is a line over them, gold when it is right and lilac when it is not. The lyrics are below: the line to sing, in large type, and the next one. Each word is painted when its moment comes. Where ymd is not sure of each word, the whole line is painted.
 
-For now Karaoke doesn't use the microphone or give points.
+### The points
+
+A song is worth 10,000 points: 9,000 for the notes and 1,000 for the whole lines.
+
+- **The octave doesn't matter.** You can sing lower or higher than the original.
+- **Thin bars** are words without a clear note, as in rap. There, your voice only has to be heard in time.
+- **After each line** you see how it went: **Perfect**, **Good**, **Almost** or **Missed**.
+
+Between turns, ymd says who is next. The **Results** come at the end, and the best score is saved for each song and difficulty if you sang all of it. It starts again if you change the lyrics.
+
+If ymd says that it can't hear you, get closer to the microphone or turn it up in the system. If the microphone is unplugged, the song pauses: connect it and press **Try again**, or choose **Go on without it**.
+
+### Volumes and keys
 
 At the bottom there are two volumes, **Music** and **Original voice**. Leave some voice if it helps you as a guide.
-
-If the lyrics come before or after what you hear, adjust them with the arrows next to **Lyrics**: **Show the lyrics sooner** and **Show the lyrics later**. It happens with some Bluetooth headphones and sound enhancers, which delay the sound without saying so. ymd remembers it; if you change headphones, check it again.
 
 | Key              | What it does                                               |
 | ---------------- | ---------------------------------------------------------- |
@@ -78,11 +103,24 @@ If the lyrics come before or after what you hear, adjust them with the arrows ne
 
 If you minimize ymd or hide it in the tray, the song pauses. When you come back, press **Continue**.
 
+### If the sound comes late
+
+Some Bluetooth headphones and sound enhancers delay the sound without saying so. Then the lyrics come before what you hear, and your voice arrives late.
+
+- **With speakers**, press **Test the delay** in **Before singing**. They play eight tones and ymd measures how long they take to reach the microphone.
+- **With headphones** the microphone can't hear the tones. Adjust it while you sing, with the arrows next to **Lyrics**: **Show the lyrics sooner** and **Show the lyrics later**. That corrects your voice too.
+
+ymd remembers it for each microphone and each sound output.
+
+### Your voice is not saved
+
+ymd opens the microphone only in **Before singing** and while a song plays. It closes it when you pause, when you leave and when you hide the window. It looks at which note your voice is and how loud it sounds: it doesn't record it or send it anywhere.
+
 ## What is saved and how to remove it
 
 ymd keeps the music, the voice and the lyrics with their times in its data folder, not next to the original, which is not touched. It is about 5 MB per song. You can sing the song even if you delete its file.
 
-- **Remove from Karaoke**, in the **⋯** menu of the song, deletes what was prepared and the lyrics you corrected. The song stays in the **Catalog**.
+- **Remove from Karaoke**, in the **⋯** menu of the song, deletes what was prepared, the lyrics you corrected and its scores. The song stays in the **Catalog**.
 - When you delete it from the **Catalog**, it leaves Karaoke too. The same goes for **Clear missing** and **Empty catalog**.
 - When you remove the add-on, your songs are kept and come back when you install it again. It can't be removed while it prepares a song or somebody sings.
 

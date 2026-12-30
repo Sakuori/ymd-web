@@ -55,7 +55,7 @@ La interfaz nunca pasa rutas para abrir: `open_item` recibe un id o una carpeta 
   - `errors.rs`: traduce stderr a un `ErrorCode` (ver [Solución de problemas](/solucion-de-problemas/)).
   - `probe.rs`: convierte la salida de `-J` en la ficha del enlace.
 - **`jobs.rs`**: la cola FIFO, con un límite de descargas simultáneas (1 a 8); cancelar mata el árbol de procesos. `jobs/run.rs` ejecuta cada descarga y `jobs/names.rs` le da su nombre final. Ver el [ciclo de una descarga](#ciclo-de-una-descarga).
-- **`history.rs`**: el catálogo, en SQLite. `history/songs.rs` guarda ahí las canciones de Karaoke con su letra (migración 7): cada una es de su entrada y se va con ella.
+- **`history.rs`**: el catálogo, en SQLite. `history/songs.rs` guarda ahí las canciones de Karaoke con su letra (migración 7) y sus mejores marcas (migración 8): cada una es de su entrada y se va con ella.
 - **`addon/`**: lo que comparten los add-ons. `runs.rs` es la lista de lo que hace cada uno: por turnos, en el orden en que se pidió, con cancelar, resolver y olvidar. `program.rs` ejecuta su programa con prioridad baja, lo lee línea a línea, con límites, y lo cierra; `media.rs` mide la duración con ffprobe y saca el audio con ffmpeg; `files.rs` guarda el resultado junto al original sin pisar nada.
 - **`transcribe/`**: subtítulos y texto de un archivo del catálogo, uno a la vez y fuera de la cola de descargas.
   - `captions.rs`: elige la pista y la pide con yt-dlp, sin reintentos.
@@ -65,10 +65,12 @@ La interfaz nunca pasa rutas para abrir: `open_item` recibe un id o una carpeta 
 - **`separate/`**: la voz y la música de un archivo del catálogo, por turnos con las transcripciones y las canciones de Karaoke.
   - `engine.rs`: ejecuta [ymd-separate](https://github.com/Sakuori/ymd-separate) y comprueba lo que devuelve. Su `PROTOCOL.md` describe la conversación.
   - `media.rs`: hace los archivos con ffmpeg, con las etiquetas y la carátula del original. `names.rs` les da nombre, y por él reconoce lo que un archivo ya tiene hecho.
-- **`karaoke/`**: prepara las canciones del catálogo y las hace sonar con la letra a tiempo. Avisa con `karaoke://prep` (cómo va cada preparación), `karaoke://songs` (la lista cambió) y `karaoke://sing` (por dónde va la que suena).
+- **`karaoke/`**: prepara las canciones del catálogo y las hace sonar con la letra a tiempo. Avisa con `karaoke://prep` (cómo va cada preparación), `karaoke://songs` (la lista cambió), `karaoke://sing` (por dónde va la que suena y sus puntos), `karaoke://voice` (la nota y el volumen de quien canta, unas 30 veces por segundo) y `karaoke://check` (cómo va la prueba del micrófono).
   - `prepare.rs`: las etapas, de una en una: letra, audio, separar la voz con `separate::engine`, melodía y tiempos. Trabaja en `tmp/` y la carpeta pasa entera a su sitio al final, que conoce `library.rs`.
   - `lyrics.rs`: convierte en líneas los subtítulos, el texto pegado o lo que se oyó. `timing.rs`: encuentra cada palabra en la canción a partir de lo que oye el Transcriptor, sin otro modelo.
   - `engine.rs` y `sing.rs`: ejecutan [ymd-karaoke](https://github.com/Sakuori/ymd-karaoke) para preparar y para cantar. Su `PROTOCOL.md` describe la conversación. Al cantar, solo la interfaz dice que sigue ahí (`alive`); sin eso, el programa se pausa a los 2 s y se cierra a los 30.
+  - `stage.rs`: lo que está abierto, una canción o una prueba del micrófono, nunca dos cosas. `check.rs` prueba el micrófono y mide su retraso, `devices.rs` dice cuáles hay y `talk.rs` lee lo que cuenta el programa.
+  - `score.rs`: los puntos, una cuenta pura con la melodía que lee `melody.rs`. Decide también qué es una voz y qué es la música de los parlantes; la ventana solo dibuja.
   - Con la ventana escondida o minimizada, `Karaoke::in_view` la pausa y no deja que siga: ver [Con la ventana escondida, la canción seguía](/desarrollo/casos-de-borde/#con-la-ventana-escondida-la-canción-seguía). Los requisitos están en [`docs/specs/karaoke.md`](https://github.com/Sakuori/ymd/blob/main/docs/specs/karaoke.md).
 - **`telegram/`**: descarga lo que la persona pide desde su teléfono y le envía archivos del catálogo, por su propio bot. Es el único add-on sin programa aparte, y el único que usa la red. Apagado no se conecta; encendido escucha el chat sin abrir ningún puerto.
   - `mod.rs`: encender, vincular y apagar. `key.rs`: la clave, que solo vive en el llavero, igual que los datos de la app de la persona (`app.rs`). `link.rs`: el código de un solo uso y de quién se acepta.

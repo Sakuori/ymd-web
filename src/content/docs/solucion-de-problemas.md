@@ -223,6 +223,30 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 **Arreglo:** usa **Quitar de Karaoke** y prepárala otra vez desde el **Catálogo**.
 
+### No se puede usar el micrófono
+
+`microphone_failed`. No está conectado, o lo tiene otro programa.
+
+**Arreglo:** cierra las llamadas o programas que lo usen, o elige otro en **Antes de cantar**. También puedes cantar con **Sin micrófono, sin puntos**.
+
+### El sistema no deja usar el micrófono
+
+`microphone_blocked`. El sistema bloqueó el permiso.
+
+**Arreglo:** en Windows, abre **Configuración → Privacidad y seguridad → Micrófono** y permite el acceso a las aplicaciones de escritorio. Después pulsa **Intentar otra vez**.
+
+### No hay salida de sonido
+
+`speakers_failed`. No hay parlantes ni audífonos donde sonar.
+
+**Arreglo:** conéctalos y vuelve a intentarlo.
+
+### El micrófono no oyó los tonos
+
+`delay_unheard`. **Probar retraso** no encontró en el micrófono lo que sonó.
+
+**Arreglo:** acércalo a los parlantes y sube el volumen. Con audífonos no los puede oír: [ajusta el retraso mientras cantas](/guia/karaoke/#si-el-sonido-llega-tarde).
+
 ### Karaoke se detuvo por un error
 
 `karaoke_failed`. El programa falló, tardó demasiado o respondió algo que ymd no reconoce.
