@@ -73,8 +73,9 @@ Puedes volver cuando quieras: **Karaoke → ⋯ → Revisar la letra**.
 
 Al elegir una canción sale lo que hace falta decidir. ymd recuerda lo que pongas para la siguiente.
 
-- **Quiénes cantan**: de una a cuatro personas, por turnos y con el mismo micrófono. Cada una canta la canción entera.
+- **Quiénes cantan**: de una a cuatro personas, por turnos y con el mismo micrófono. Cada una canta la canción entera. El retrato junto al nombre es su personaje: púlsalo para cambiarlo.
 - **Dificultad**: cuánto puedes desafinar. **Fácil** perdona casi todo, y en **Difícil** cada nota tiene que sonar casi exacta.
+- **Sin escenario**: márcalo para dejar solo la letra, las notas y los puntos.
 - **Micrófono**: el del sistema o el que elijas. Canta un poco hasta que salga **Te oye bien**: si cantas bajito, así ymd aprende a distinguirte. Con **Sin micrófono, sin puntos** queda la letra y la música.
 - **Voz original**: cuánto se oye a quien canta la canción, como guía.
 
@@ -97,6 +98,17 @@ Una canción vale 10 000 puntos: 9000 por las notas y 1000 por las frases comple
 - **Al terminar cada línea** sale cómo te fue: **Perfecto**, **Bien**, **Casi** o **Se fue**.
 
 Entre un turno y otro, ymd dice a quién le toca. Al final salen los **Resultados**, y la mejor marca queda guardada por canción y dificultad si la cantaste entera. Empieza de cero si cambias la letra.
+
+### El escenario
+
+Cuando cantas con puntos, tu personaje canta contigo en un teatro de papel. Abre la boca con tu voz, se mueve con la música y celebra tus aciertos.
+
+- **Racha**: las líneas seguidas en **Bien** o **Perfecto**. Con 4 se encienden las luces, y con 8 el escenario florece hasta que la racha se corte.
+- **Estrellas**: de 1 a 5, según tus puntos. La primera llega con 2000 y la última con 9500.
+
+Es solo para verlo: ni el personaje ni la racha cambian los puntos. Si tu PC no da abasto, ymd apaga primero el decorado y luego los personajes, y lo avisa. En la siguiente canción lo intenta otra vez.
+
+### Si ymd no te oye
 
 Si ymd dice que no te oye, acércate al micrófono o sube su volumen en el sistema. Si el micrófono se desconecta, la canción se pausa: conéctalo y pulsa **Intentar otra vez**, o elige **Seguir sin micrófono**.
 

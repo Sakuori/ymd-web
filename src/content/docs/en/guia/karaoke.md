@@ -73,8 +73,9 @@ You can come back at any time: **Karaoke → ⋯ → Check the lyrics**.
 
 When you choose a song you see what there is to decide. ymd remembers it for the next one.
 
-- **Who is singing**: from one to four people, in turns and with the same microphone. Each one sings the whole song.
+- **Who is singing**: from one to four people, in turns and with the same microphone. Each one sings the whole song. The portrait next to each name is their character: press it to change it.
 - **Difficulty**: how much you can be out of tune. **Easy** forgives most of it, and in **Hard** every note has to be almost exact.
+- **No stage**: check it to leave only the lyrics, the notes and the points.
 - **Microphone**: the system one or the one you choose. Sing a little until it says **It hears you well**: if you sing softly, that is how ymd learns to tell your voice. With **No microphone, no points** you get the lyrics and the music.
 - **Original voice**: how much you hear whoever sings the song, as a guide.
 
@@ -97,6 +98,17 @@ A song is worth 10,000 points: 9,000 for the notes and 1,000 for the whole lines
 - **After each line** you see how it went: **Perfect**, **Good**, **Almost** or **Missed**.
 
 Between turns, ymd says who is next. The **Results** come at the end, and the best score is saved for each song and difficulty if you sang all of it. It starts again if you change the lyrics.
+
+### The stage
+
+When you sing for points, your character sings with you in a paper theater. It opens its mouth with your voice, moves with the music and celebrates what you get right.
+
+- **Streak**: the lines in a row with **Good** or **Perfect**. With 4 the lights go on, and with 8 the stage blooms until the streak ends.
+- **Stars**: from 1 to 5, by your points. The first one comes with 2,000 and the last one with 9,500.
+
+It is only to look at: neither the character nor the streak changes the points. If your computer can't keep up, ymd turns off the scenery first and then the characters, and tells you. It tries again with the next song.
+
+### If ymd can't hear you
 
 If ymd says that it can't hear you, get closer to the microphone or turn it up in the system. If the microphone is unplugged, the song pauses: connect it and press **Try again**, or choose **Go on without it**.
 
