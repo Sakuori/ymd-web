@@ -20,7 +20,7 @@ Each version of ymd goes with its own version of Karaoke. If yours is another on
 
 ## Prepare a song
 
-1. In the [**Catalog**](/en/guia/catalogo/), open the **⋯** menu (**More actions**) of the song and choose **Sing**. An audio or a video of up to 20 minutes will do.
+1. In the [**Catalog**](/en/guia/catalogo/), open the **⋯** menu (**More actions**) of the song and choose **Sing**. An audio or a video of up to 20 minutes will do, one of [your own files](/en/guia/catalogo/#your-own-files) too.
 2. Choose [where the lyrics come from](#where-the-lyrics-come-from).
 3. Press **Prepare**, or **Download and prepare** if the Separator is missing.
 

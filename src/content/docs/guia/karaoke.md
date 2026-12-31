@@ -20,7 +20,7 @@ Cada versión de ymd va con su versión de Karaoke. Si la tuya es otra, al abrir
 
 ## Preparar una canción
 
-1. En el [**Catálogo**](/guia/catalogo/), abre el menú **⋯** (**Más acciones**) de la canción y elige **Cantar**. Sirve un audio o un video de hasta 20 minutos.
+1. En el [**Catálogo**](/guia/catalogo/), abre el menú **⋯** (**Más acciones**) de la canción y elige **Cantar**. Sirve un audio o un video de hasta 20 minutos, también uno de [tus propios archivos](/guia/catalogo/#tus-propios-archivos).
 2. Elige [de dónde sale la letra](#de-dónde-sale-la-letra).
 3. Pulsa **Preparar**, o **Descargar y preparar** si falta el Separador.
 

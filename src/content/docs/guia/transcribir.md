@@ -25,7 +25,11 @@ Los archivos quedan junto al original, con su nombre y el idioma:
 
 Por ejemplo, `Conferencia.mp4` deja `Conferencia.es.srt` y `Conferencia.es.txt`. Si no se sabe el idioma, el nombre no lo lleva. Una traducción se guarda aparte, con el suyo: `Conferencia.en.srt` y `Conferencia.en.txt`.
 
-Si ya existe un archivo con ese nombre, ymd no lo toca: te pregunta si quieres **Reemplazar** o **Descartar**.
+Si ya existe un archivo con ese nombre, ymd no lo toca: te pregunta si quieres **Reemplazar** o **Descartar**. Uno que esté en tu Catálogo no se reemplaza nunca: ymd te dice cuál es.
+
+Si la carpeta es de solo lectura, ymd lo dice al empezar.
+
+Sirve también con [tus propios archivos](/guia/catalogo/#tus-propios-archivos). No tienen un sitio con subtítulos, así que el texto se hace siempre en tu equipo.
 
 :::tip
 El texto automático, del sitio o de tu equipo, puede fallar en nombres y cifras. Revísalo antes de citarlo.

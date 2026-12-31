@@ -54,7 +54,7 @@ Debajo de cada archivo hay botones:
 
 Lo que elijas en los dos primeros llega como otro archivo, con el formato en el nombre, como `Concierto (480p).mp4`. Si es un preajuste tuyo, lleva también su nombre, como `Concierto (Para la tele, 720p).webm`. El primero no se toca. Si ya lo tenías en tu PC en ese formato, el bot te lo envía sin descargarlo otra vez. Con un preajuste tuyo lo descarga de nuevo, por si lo cambiaste.
 
-Los botones también salen en lo que envías desde el **Catálogo**, y siguen sirviendo aunque cierres ymd. Valen para los últimos 200 archivos: en uno más viejo, el bot te pide el enlace otra vez. Un tramo de un video no los trae.
+Los botones también salen en lo que envías desde el **Catálogo**, y siguen sirviendo aunque cierres ymd. Valen para los últimos 200 archivos: en uno más viejo, el bot te pide el enlace otra vez. Un tramo de un video no los trae, y uno de [tus propios archivos](/guia/catalogo/#tus-propios-archivos) solo tiene **Otros formatos**.
 
 ### Sin voz, letra y subtítulos
 

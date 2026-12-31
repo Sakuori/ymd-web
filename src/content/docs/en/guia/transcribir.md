@@ -25,7 +25,11 @@ The files go next to the original, with its name and the language:
 
 For example, `Talk.mp4` leaves `Talk.en.srt` and `Talk.en.txt`. If the language isn't known, the name goes without it. A translation is saved separately, with its own: `Talk.es.srt` and `Talk.es.txt`.
 
-If a file with that name already exists, ymd doesn't touch it: it asks whether to **Replace** or **Discard**.
+If a file with that name already exists, ymd doesn't touch it: it asks whether to **Replace** or **Discard**. One that is in your Catalog is never replaced: ymd tells you which.
+
+If the folder is read-only, ymd says so at the start.
+
+It works with [your own files](/en/guia/catalogo/#your-own-files) too. They have no site with captions, so the text is always made on your computer.
 
 :::tip
 Automatic text, from the site or from your computer, can get names and figures wrong. Check it before you quote it.
