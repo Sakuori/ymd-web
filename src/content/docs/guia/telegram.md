@@ -48,11 +48,11 @@ Puedes poner varios enlaces en un mismo mensaje: cada uno es una descarga. Todas
 
 Debajo de cada archivo hay botones:
 
-- **Video** muestra las calidades que ese video tiene en el sitio, de 360p para arriba, y cuánto pesaría cada una. El peso es aproximado, y si el sitio no lo dice, no sale. Solo aparecen las que caben por Telegram: con [la API](#archivos-de-hasta-2-gb) hay más.
+- **Video** muestra las calidades que ese video tiene en el sitio, de 360p para arriba, y cuánto pesaría cada una. El peso es aproximado, y si el sitio no lo dice, no sale. Después salen [tus preajustes](/guia/descargar/#preajustes) de video, con su nombre. Solo aparece lo que cabe por Telegram: con [la API](#archivos-de-hasta-2-gb) hay más.
 - **Música** muestra tus preajustes de audio: los de ymd y [los tuyos](/guia/descargar/#preajustes).
 - **Otros formatos** abre lo que ymd puede hacer con ese archivo: [quitarle la voz o sacar lo que dice](#sin-voz-letra-y-subtítulos).
 
-Lo que elijas en los dos primeros llega como otro archivo, con el formato en el nombre, como `Concierto (480p).mp4`. El primero no se toca. Si ya lo tenías en tu PC en ese formato, el bot te lo envía sin descargarlo otra vez. Con un preajuste tuyo lo descarga de nuevo, por si lo cambiaste.
+Lo que elijas en los dos primeros llega como otro archivo, con el formato en el nombre, como `Concierto (480p).mp4`. Si es un preajuste tuyo, lleva también su nombre, como `Concierto (Para la tele, 720p).webm`. El primero no se toca. Si ya lo tenías en tu PC en ese formato, el bot te lo envía sin descargarlo otra vez. Con un preajuste tuyo lo descarga de nuevo, por si lo cambiaste.
 
 Los botones también salen en lo que envías desde el **Catálogo**, y siguen sirviendo aunque cierres ymd. Valen para los últimos 200 archivos: en uno más viejo, el bot te pide el enlace otra vez. Un tramo de un video no los trae.
 
