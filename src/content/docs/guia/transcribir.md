@@ -87,6 +87,18 @@ Traduce frase a frase. Va bien con charlas y tutoriales; falla más con jerga, c
 
 Los modelos son los que [Mozilla](https://github.com/mozilla/translations) hizo para Firefox, con licencia [MPL 2.0](https://www.mozilla.org/MPL/2.0/). El programa es [ymd-translate](https://github.com/Sakuori/ymd-translate), de código abierto. Como con el Transcriptor, ymd solo acepta los archivos cuyo tamaño y suma SHA-256 lleva dentro, y no está disponible en Windows ni Linux con procesador ARM.
 
+## Un video con los subtítulos puestos
+
+No todas las teles y teléfonos cargan un `.srt`. Para esos casos, marca **Guardar también el video con los subtítulos puestos** al pulsar **Transcribir**. ymd guarda el texto y después hace otro video, con los subtítulos dentro de la imagen. Solo sale con los videos.
+
+- **Cómo se llama:** queda junto al original, que no se toca: `Conferencia (subtítulos es).mp4`. Tiene el mismo tamaño de imagen y los mismos cuadros por segundo.
+- **Si pides una traducción,** el video lleva la traducción.
+- **Si el archivo ya tiene su texto,** el botón dice **Hacer el video**, y ymd usa ese texto, con las correcciones que le hayas hecho. Así puedes revisar primero el `.srt` y hacer el video después.
+- **Tiempo:** depende de tu equipo y del video. En el de pruebas, una hora tardó de 3 a 5 minutos en 720p y 1080p, 13 en 1080p a 60 cuadros por segundo y 16 en 4K.
+- **Si lo cancelas o falla,** el texto queda guardado. **Reintentar** solo hace el video.
+
+En el video nuevo los subtítulos no se pueden quitar: para verlo sin ellos, abre el original. En un video HDR, los colores de la copia pueden verse distintos.
+
 ## Privacidad
 
 ymd pide los subtítulos al mismo sitio del que descargaste, con las cookies o la cuenta que tengas configuradas. El Transcriptor y el Traductor trabajan sin conexión: ni tu archivo ni el texto salen de tu equipo.

@@ -87,6 +87,18 @@ It translates sentence by sentence. It does well with talks and tutorials, and w
 
 The models are the ones [Mozilla](https://github.com/mozilla/translations) made for Firefox, under the [MPL 2.0](https://www.mozilla.org/MPL/2.0/) license. The program is [ymd-translate](https://github.com/Sakuori/ymd-translate), which is open source. As with the Transcriber, ymd only takes the files whose size and SHA-256 checksum it carries, and it isn't available on Windows or Linux with an ARM processor.
 
+## A video with its captions in the picture
+
+Not every TV or phone loads an `.srt`. For those, check **Also save the video with its captions in the picture** when you press **Transcribe**. ymd saves the text and then makes another video, with the captions inside the picture. It is only there for videos.
+
+- **What it is called:** it stays next to the original, which is not touched: `Talk (captions en).mp4`. Its picture is as large as the original, with the same frames per second.
+- **If you ask for a translation,** the video has the translation.
+- **If the file already has its text,** the button says **Make the video**, and ymd uses that text, with any corrections you made. So you can check the `.srt` first and make the video later.
+- **Time:** it depends on your computer and on the video. On the test one, an hour took 3 to 5 minutes in 720p and 1080p, 13 in 1080p at 60 frames per second and 16 in 4K.
+- **If you cancel it or it fails,** the text is saved. **Retry** only makes the video.
+
+The captions can't be taken out of the new video: to watch it without them, open the original. In an HDR video, the colors of the copy may look different.
+
 ## Privacy
 
 ymd asks the same site you downloaded from for the captions, with the cookies or the account you have set up. The Transcriber and the Translator work offline: neither your file nor the text leaves your computer.
