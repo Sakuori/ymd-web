@@ -97,6 +97,7 @@ ymd tries to come back by itself. Whoever was cut off keeps their place and thei
 - **If you are singing and it says “They may not hear you”**, your network has been still for some seconds. Keep singing: it almost always comes back by itself.
 - **If it is cut while you sing**, the song is paused. When you are back, press **Continue** and your turn goes on where it was, with your points. If you sang another song alone meanwhile, it starts from the beginning. Whoever created the room can go on with the next person without waiting.
 - **If it is cut for whoever created the room**, the others wait for those 2 minutes. If they don't come back, the room ends.
+- **If the server loses the room**, which is rare, whoever created it has to let you in again. With the same name and the same character you get back your points and your turn. If you were singing, you start the song from the beginning.
 - **If the 2 minutes went by**, press **Knock again** to be let in.
 
 ## How long it lasts

@@ -97,6 +97,7 @@ ymd intenta volver solo. A quien se le cortó se le guardan el lugar y los punto
 - **Si cantas y sale «Quizá no te oyen»**, tu red lleva unos segundos quieta. Sigue cantando: casi siempre vuelve sola.
 - **Si se corta mientras cantas**, la canción queda en pausa. Al volver, pulsa **Seguir** y tu turno sigue donde iba, con tus puntos. Si mientras tanto cantaste otra canción a solas, empieza desde el principio. Quien creó la sala puede seguir con la persona siguiente sin esperar.
 - **Si se le corta a quien creó la sala**, los demás esperan esos 2 minutos. Si no vuelve, la sala termina.
+- **Si el servidor pierde la sala**, algo raro, quien la creó tiene que dejarte entrar otra vez. Con el mismo nombre y el mismo personaje recuperas tus puntos y tu turno. Si estabas cantando, empiezas la canción desde el principio.
 - **Si pasaron los 2 minutos**, pulsa **Tocar otra vez** para que te dejen entrar.
 
 ## Cuánto dura
