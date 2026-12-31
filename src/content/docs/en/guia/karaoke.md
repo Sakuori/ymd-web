@@ -123,6 +123,17 @@ At the bottom there are two volumes, **Music** and **Original voice**. Leave som
 | ---------------- | ---------------------------------------------------------- |
 | <kbd>Space</kbd> | Pauses and continues. There is a countdown when it goes on |
 | <kbd>Esc</kbd>   | Leaves the song                                            |
+| <kbd>F</kbd>     | Starts full screen, and leaves it                          |
+
+### In full screen
+
+To sing in front of a TV, press **Full screen**, the round button at the end of the bar, or the <kbd>F</kbd> key. <kbd>F11</kbd> works too. The lyrics grow, and the bar and the pointer hide after 3 seconds. They come back when you move the mouse or press a key.
+
+The song shows on the screen where the ymd window is: to see it on the TV, move the window there first.
+
+In full screen, <kbd>Esc</kbd> leaves it first, and the second time it leaves the song. When you finish singing, the window goes back to its size. In an online room it works the same, but if it is your turn to sing, the second time <kbd>Esc</kbd> pauses.
+
+### If you hide the window
 
 If you minimize ymd or hide it in the tray, the song pauses. When you come back, press **Continue**.
 
