@@ -123,6 +123,17 @@ Abajo hay dos volúmenes, **Música** y **Voz original**. Deja un poco de voz si
 | ------------------ | --------------------------------------------- |
 | <kbd>Espacio</kbd> | Pausa y sigue. Al seguir hay una cuenta atrás |
 | <kbd>Esc</kbd>     | Sale de la canción                            |
+| <kbd>F</kbd>       | Pone la pantalla completa, y la quita         |
+
+### En pantalla completa
+
+Para cantar frente a una tele, pulsa **Pantalla completa**, el botón redondo al final de la barra, o la tecla <kbd>F</kbd>. También sirve <kbd>F11</kbd>. La letra crece, y la barra y el cursor se esconden a los 3 segundos. Vuelven al mover el ratón o pulsar una tecla.
+
+La canción sale en la pantalla donde esté la ventana de ymd: si quieres verla en la tele, llévala ahí antes.
+
+En pantalla completa, <kbd>Esc</kbd> sale primero de ella, y la segunda vez sale de la canción. Al terminar de cantar, la ventana vuelve a su tamaño. En una sala en línea funciona igual, pero si te toca cantar, la segunda vez <kbd>Esc</kbd> pausa.
+
+### Si escondes la ventana
 
 Si minimizas ymd o lo escondes en la bandeja, la canción se pausa. Al volver, pulsa **Seguir**.
 
