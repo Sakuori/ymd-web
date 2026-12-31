@@ -42,7 +42,7 @@ The room keeps working without the permission. [Your privacy](#the-cloudflare-pe
 - **To put somebody out**, open the **⋯** menu of their card and choose **Put out of the room**. They leave at once and the invitation changes. The old one no longer works: copy the new one for whoever is missing.
 - **If somebody you don't know keeps knocking**, press **No**. Then **Change invitation** comes up: the one before stops working and nobody leaves the room. Copy the new one for whoever is missing.
 - **To go somewhere else in ymd** you don't need to leave the room. In **Karaoke**, **Back to the room** takes you there again. If it is your turn to sing, a notice comes up wherever you are.
-- **To finish**, whoever created it presses **Close the room**, and it ends for everybody. It also ends if they close ymd. The others use **Leave the room**, and to come back they have to be let in again.
+- **To finish**, whoever created it presses **Close the room**, and it ends for everybody. It also ends if they quit ymd. If they only close the window and ymd stays in the system tray, it asks them: **Leave it open** or **Close the room**. While it is open, it keeps using up that day’s free time. The others use **Leave the room**, and to come back they have to be let in again.
 
 ## Choose the song
 
