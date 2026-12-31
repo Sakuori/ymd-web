@@ -80,6 +80,7 @@ When you choose a song you see what there is to decide. ymd remembers it for the
 - **Difficulty**: how much you can be out of tune. **Easy** forgives a bit more than a semitone, which is the step from one piano key to the next. **Hard**, only half of one. Each level keeps its own best score.
 - **No stage**: check it to leave only the lyrics, the notes and the points.
 - **Microphone**: the system one or the one you choose. Sing a little until it says **It hears you well**: if you sing softly, that is how ymd learns to tell your voice. With **No microphone, no points** you get the lyrics and the music.
+- **Key**: if the song is too high or too low for you, [change it](#change-the-key).
 - **Original voice**: how much you hear whoever sings the song, as a guide.
 
 Press **Start** when you are ready.
@@ -114,6 +115,17 @@ It is only to look at: neither the character nor the streak changes the points. 
 ### If ymd can't hear you
 
 If ymd says that it can't hear you, get closer to the microphone or turn it up in the system. If the microphone is unplugged, the song pauses: connect it and press **Try again**, or choose **Go on without it**.
+
+### Change the key
+
+If you can't reach the high notes or the low ones, move the song with **−** and **+**, next to **Key**. It is in **Before singing** and also at the bottom while you sing: there is no need to pause.
+
+- **Each step is a semitone**, and there are up to 6 each way. In **Original** it sounds as always.
+- **The speed doesn't change**, and the lyrics stay in time.
+- **The points follow the key that sounds.** Singing it lower doesn't take points away.
+- **ymd remembers the key of each song**, even if you prepare it again.
+
+The original voice moves with the music. The further you go, the less natural it sounds.
 
 ### Volumes and keys
 
