@@ -41,6 +41,6 @@ With a proxy that doesn't answer, a short timeout and few retries make the error
 
 ## What these settings don't cover
 
-ymd's update check and the download of its tools (yt-dlp, ffmpeg, Node.js and the rest in **Dependencies**) don't use the proxy from **Settings → Network**. They follow the system proxy set in the `HTTP_PROXY` and `HTTPS_PROXY` environment variables.
+ymd's update check and the download of its tools (yt-dlp, ffmpeg, Node.js and the rest in **Dependencies**) don't use the proxy from **Settings → Network**. Neither do the lyrics from LRCLIB, the gallery of characters or the [online rooms](/en/guia/salas/) of Karaoke. They follow the system proxy set in the `HTTP_PROXY` and `HTTPS_PROXY` environment variables.
 
 No setting in this section turns off TLS certificate verification.

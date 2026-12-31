@@ -1,9 +1,9 @@
 ---
 title: Karaoke
-description: Sing the songs of your Catalog, with the music without the voice and the lyrics in time.
+description: Sing the songs of your Catalog for points, with the music without the voice and the lyrics in time.
 ---
 
-**Karaoke** takes a song from your **Catalog**, removes the voice and shows you the lyrics in time, so you can sing over it. Each song is prepared once, and it is prepared and played on your computer.
+**Karaoke** takes a song from your **Catalog**, removes the voice and shows you the lyrics in time, so you can sing over it. With a microphone it also gives points. Each song is prepared once, and it is prepared and played on your computer.
 
 ## Before you start
 
@@ -15,6 +15,8 @@ It relies on two more add-ons:
 - The [**Transcriber**](/en/guia/transcribir/#on-your-computer-with-the-transcriber) hears when each word is sung. With it the lyrics are more precise. If a song can't be prepared without it, ymd offers to install it.
 
 It also uses **ffmpeg**, which is in [**Dependencies**](/en/dependencias/).
+
+Each version of ymd goes with its own version of Karaoke. If yours is another one, **Update** comes up when you open **Karaoke**. Your songs and your best scores stay as they are.
 
 ## Prepare a song
 
@@ -45,10 +47,19 @@ When it ends, the notice says **Ready to sing** or **The lyrics need checking**.
 
 If they aren't there, as with many remixes, paste the lyrics or start with a draft. If your file is a section, paste only the part that is heard: LRCLIB has the whole lyrics.
 
+### If the song is already a karaoke
+
+ymd notices it when it prepares the song, from the sound: there is no voice to separate. You sing it with the music and the lyrics, but **without points**, because they are counted by comparing your voice with the original one.
+
+- Use **Find the lyrics**, which almost always has the times. Without a voice to hear, ymd can't time the ones you paste or make a draft.
+- If you want points, prepare the version with a voice: ymd separates it by itself.
+- A version with a choir, or where the voice was turned down but not removed, counts as a song with a voice.
+
 ### What leaves your computer
 
 - **The site of the song** is asked whether it has captions when you open this window and when you prepare the song. It isn't asked for a section: the captions are for the whole video.
 - **LRCLIB** gets what the field says when you press **Search**, and which lyrics you chose when you prepare the song. Like any site, it sees your IP address. It doesn't go through the proxy of **Settings → Network**. If you don't search, ymd doesn't connect to LRCLIB.
+- **The people in your [online room](/en/guia/salas/#your-privacy)**, if you create one, get the lyrics of the song you choose.
 
 ## Check the lyrics
 
@@ -61,15 +72,52 @@ With **Save and sing**, ymd times what you changed, without touching the other l
 
 You can come back at any time: **Karaoke → ⋯ → Check the lyrics**.
 
+## Before singing
+
+When you choose a song you see what there is to decide. ymd remembers it for the next one.
+
+- **Who is singing**: from one to four people, in turns and with the same microphone. Each one sings the whole song. If you are in different homes, [sing online](#sing-online). The portrait next to each name is their [character](/en/guia/personajes/): press it to change it.
+- **Difficulty**: how much you can be out of tune. **Easy** forgives a bit more than a semitone, which is the step from one piano key to the next. **Hard**, only half of one. Each level keeps its own best score.
+- **No stage**: check it to leave only the lyrics, the notes and the points.
+- **Microphone**: the system one or the one you choose. Sing a little until it says **It hears you well**: if you sing softly, that is how ymd learns to tell your voice. With **No microphone, no points** you get the lyrics and the music.
+- **Original voice**: how much you hear whoever sings the song, as a guide.
+
+Press **Start** when you are ready.
+
+:::tip[Use headphones]
+The microphone only hears you, and the points are fairer.
+:::
+
 ## Sing
 
-The lyrics take the whole window: the line to sing, in large type, and the next one below. Each word is painted when its moment comes. Where ymd is not sure of each word, the whole line is painted.
+The notes come at the top, as bars: the higher the bar, the higher the note. Your voice is a line over them, gold when it is right and lilac when it is not. The lyrics are below: the line to sing, in large type, and the next one. Each word is painted when its moment comes. Where ymd is not sure of each word, the whole line is painted.
 
-For now Karaoke doesn't use the microphone or give points.
+### The points
+
+A song is worth 10,000 points: 9,000 for the notes and 1,000 for the whole lines.
+
+- **The octave doesn't matter.** You can sing lower or higher than the original.
+- **Thin bars** are words without a clear note, as in rap. There, your voice only has to be heard in time.
+- **After each line** you see how it went: **Perfect**, **Good**, **Almost** or **Missed**.
+
+Between turns, ymd says who is next. The **Results** come at the end, and the best score is saved for each song and difficulty if you sang all of it. It starts again if you change the lyrics.
+
+### The stage
+
+When you sing for points, your character sings with you in a paper theater. It opens its mouth with your voice, moves with the music and celebrates what you get right.
+
+- **Streak**: the lines in a row with **Good** or **Perfect**. With 4 the lights go on, and with 8 the stage blooms until the streak ends.
+- **Stars**: from 1 to 5, by your points. The first one comes with 2,000 and the last one with 9,500.
+
+It is only to look at: neither the character nor the streak changes the points. If your computer can't keep up, ymd turns off the scenery first and then the characters, and tells you. It tries again with the next song.
+
+### If ymd can't hear you
+
+If ymd says that it can't hear you, get closer to the microphone or turn it up in the system. If the microphone is unplugged, the song pauses: connect it and press **Try again**, or choose **Go on without it**.
+
+### Volumes and keys
 
 At the bottom there are two volumes, **Music** and **Original voice**. Leave some voice if it helps you as a guide.
-
-If the lyrics come before or after what you hear, adjust them with the arrows next to **Lyrics**: **Show the lyrics sooner** and **Show the lyrics later**. It happens with some Bluetooth headphones and sound enhancers, which delay the sound without saying so. ymd remembers it; if you change headphones, check it again.
 
 | Key              | What it does                                               |
 | ---------------- | ---------------------------------------------------------- |
@@ -78,11 +126,30 @@ If the lyrics come before or after what you hear, adjust them with the arrows ne
 
 If you minimize ymd or hide it in the tray, the song pauses. When you come back, press **Continue**.
 
+### If the sound comes late
+
+Some Bluetooth headphones and sound enhancers delay the sound without saying so. Then the lyrics come before what you hear, and your voice arrives late.
+
+- **With speakers**, press **Test the delay** in **Before singing**. They play eight tones and ymd measures how long they take to reach the microphone.
+- **With headphones** the microphone can't hear the tones. Adjust it while you sing, with the arrows next to **Lyrics**: **Show the lyrics sooner** and **Show the lyrics later**. That corrects your voice too.
+
+ymd remembers it for each microphone and each sound output.
+
+### Your voice is not saved
+
+ymd opens the microphone only before singing, so you can try it, and while you sing. It closes it when you pause, when you leave and when you hide the window. It looks at which note your voice is and how loud it sounds, and doesn't record it. It only leaves your computer when you sing in an [online room](/en/guia/salas/#your-privacy), so the others can hear you.
+
+## Sing online
+
+**Sing online**, in the **Karaoke** section, brings together up to eight people, each one at home. They sing the same song in turns, and the others hear whoever is singing and see their points.
+
+Whoever invites creates the room in their free Cloudflare account and sends an invitation. Guests don't need an account. The guide to [Sing online](/en/guia/salas/) explains it step by step.
+
 ## What is saved and how to remove it
 
 ymd keeps the music, the voice and the lyrics with their times in its data folder, not next to the original, which is not touched. It is about 5 MB per song. You can sing the song even if you delete its file.
 
-- **Remove from Karaoke**, in the **⋯** menu of the song, deletes what was prepared and the lyrics you corrected. The song stays in the **Catalog**.
+- **Remove from Karaoke**, in the **⋯** menu of the song, deletes what was prepared, the lyrics you corrected and its scores. The song stays in the **Catalog**.
 - When you delete it from the **Catalog**, it leaves Karaoke too. The same goes for **Clear missing** and **Empty catalog**.
 - When you remove the add-on, your songs are kept and come back when you install it again. It can't be removed while it prepares a song or somebody sings.
 
@@ -98,7 +165,7 @@ If a song doesn't separate well, for example with many choirs, some voice will b
 
 ## Where it comes from
 
-The program is [ymd-karaoke](https://github.com/Sakuori/ymd-karaoke), which is open source. It doesn't use the internet. ymd carries its size and its SHA-256 checksum, so it only accepts that file; new versions arrive with those of ymd.
+The program is [ymd-karaoke](https://github.com/Sakuori/ymd-karaoke), which is open source. It doesn't use the internet: if you sing online, ymd is what carries the voices. ymd carries its size and its SHA-256 checksum, so it only accepts that file; new versions arrive with those of ymd.
 
 :::caution
 It is for personal use. The rights to the song and to its lyrics still belong to their authors.

@@ -13,6 +13,7 @@ description: Qué tests hay, dónde viven y qué ejecuta cada workflow.
 | Frontend                         | `src/**/__tests__/*.test.ts(x)` o junto al módulo                                     | Vitest + Testing Library + backend simulado                                                              |
 | Invariantes                      | `src/i18n`, `src/theme`                                                               | Vitest: claves es/en idénticas, contraste AA, tokens                                                     |
 | E2E de la interfaz               | `e2e/*.spec.ts`                                                                       | Playwright + backend simulado                                                                            |
+| Servidor de las salas            | `rooms/server.test.ts`                                                                | Vitest con una imitación del entorno de Cloudflare                                                       |
 | Extensión                        | `extension/src/**/__tests__`, `extension/e2e`                                         | Vitest con un `chrome.*` falso; Playwright con Chromium real y un host nativo falso                      |
 | Este sitio                       | repositorio [`ymd-web`](https://github.com/Sakuori/ymd-web)                           | Enlaces internos y Playwright sobre el sitio compilado: seguridad, accesibilidad, peso y la demostración |
 
@@ -28,16 +29,32 @@ Los tests de integración de Rust no usan la red: ejecutan `src-tauri/core/tests
 
 Copiado con el nombre `ffprobe`, `ffmpeg`, `ymd-transcribe`, `ymd-translate`, `ymd-separate` o `ymd-karaoke`, hace de ese programa. La cabecera del archivo documenta el resto de opciones. El de Karaoke está aparte, en `support/karaoke.rs`: no suena ni abre ningún micrófono, y puede contestar a las órdenes como el de verdad.
 
+## Las salas de Karaoke
+
+Ningún test se conecta a Cloudflare:
+
+- `core/tests/rooms.rs` abre varios ymd a la vez con un servidor local que hace lo mismo que el de verdad.
+- `core/tests/rooms_cloud.rs` monta, actualiza y quita el servidor en un Cloudflare falso (`support/cloudflare.rs`).
+- `e2e/rooms.spec.ts` y `e2e/room.spec.ts` usan el backend simulado. En `pnpm dev:mock`, `window.__YMD_MOCK__.rooms` hace de los demás: `knock()` toca la puerta y `enter()` mete a alguien.
+
+Si cambias `rooms/server.js`, pruébalo también a mano en el entorno de Cloudflare, que corre en tu equipo sin cuenta ni internet:
+
+1. Instala `workerd` en una carpeta fuera del repositorio. Copia ahí `server.js` y el `rooms.capnp` que está en la cabecera de `rooms/try.mjs`, con una llave en `HOST_KEY`.
+2. En esa carpeta, ejecuta `npx workerd serve rooms.capnp`.
+3. En el repositorio, ejecuta `node rooms/try.mjs http://127.0.0.1:8787 <llave>`. Mete a ocho personas en una sala, con cortes y mensajes de más, y cuenta qué notó cada una.
+
+`core/tests/rooms/real.rs` hace lo mismo con varios ymd y el `ymd-karaoke` de verdad, sin sonar ni abrir el micrófono. Su cabecera dice qué necesita y con qué orden se lanza.
+
 ## CI (`ci.yml`)
 
 `ci.yml` valida cada cambio; la fusión requiere que todos los jobs pasen. Un job `changes` decide qué áreas toca el cambio con filtros de rutas:
 
-| Filtro      | Rutas principales                                                           | Jobs                                                                        |
-| ----------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `rust`      | `src-tauri/**`                                                              | `rust` (fmt, clippy, tests en Windows y Linux; en `main`, también en macOS) |
-| `frontend`  | `src/**`, `e2e/**`, `public/**`, configuración de Vite, TypeScript y Oxlint | `frontend` (lint, tipos, unitarios con cobertura, build, e2e)               |
-| `extension` | `extension/**`, `src/styles/**`                                             | `extension` (lint, unitarios, build, zip, e2e)                              |
-| `deps`      | `package.json`, `pnpm-lock.yaml`, `Cargo.toml`, `Cargo.lock`                | `audit` (pnpm audit y cargo audit)                                          |
+| Filtro      | Rutas principales                                                                       | Jobs                                                                        |
+| ----------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `rust`      | `src-tauri/**`, `rooms/server.js`                                                       | `rust` (fmt, clippy, tests en Windows y Linux; en `main`, también en macOS) |
+| `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, configuración de Vite, TypeScript y Oxlint | `frontend` (lint, tipos, unitarios con cobertura, build, e2e)               |
+| `extension` | `extension/**`, `src/styles/**`                                                         | `extension` (lint, unitarios, build, zip, e2e)                              |
+| `deps`      | `package.json`, `pnpm-lock.yaml`, `Cargo.toml`, `Cargo.lock`                            | `audit` (pnpm audit y cargo audit)                                          |
 
 - Un cambio en `ci.yml` activa todos los filtros.
 - `format` (oxfmt) corre siempre, porque cubre también la documentación.

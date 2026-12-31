@@ -40,7 +40,7 @@ const facts = [
   ...("languages" in words ? [[t.languages, words.languages]] : []),
   ...("needs" in words ? [[t.needs, words.needs]] : []),
   ...("madeWith" in words ? [[t.model, words.madeWith]] : []),
-  ...(id === "telegram" ? [[t.internet, t.online]] : []),
+  ...(id === "telegram" || id === "karaoke" ? [[t.internet, t.online[id]]] : []),
   [t.systems, list.format(systems.map((s) => ui[lang].systems[s]))],
 ];
 const features = Object.entries(words.features).map(([feature, about]) => ({
