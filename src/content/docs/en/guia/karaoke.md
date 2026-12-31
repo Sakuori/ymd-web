@@ -102,6 +102,12 @@ A song is worth 10,000 points: 9,000 for the notes and 1,000 for the whole lines
 
 Between turns, ymd says who is next. The **Results** come at the end, and the best score is saved for each song and difficulty if you sang all of it. It starts again if you change the lyrics.
 
+### Sing an album
+
+If any song is in an [album](/en/guia/catalogo/#albums) of the **Catalog**, the **Album** list is over the songs. Choose one to see only its songs, or **All songs** to go back.
+
+With an album chosen, once everyone has sung there is **Next: …** with the next song in the list. It takes you to **Before singing**, and the song doesn't start until you press **Start**. After the last one nothing is offered, and it isn't there in online rooms.
+
 ### The stage
 
 When you sing for points, your character sings with you in a paper theater. It opens its mouth with your voice, moves with the music and celebrates what you get right.
