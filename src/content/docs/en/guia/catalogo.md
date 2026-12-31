@@ -44,7 +44,16 @@ With an album open:
 - **Rename** takes up to 60 characters. There can't be two albums with the same name.
 - **Delete album** deletes only the album: its files stay in the catalog and in your folders.
 
+With an album open, **Add files** and what you drop on the window also go in that album.
+
 If you download something again to the same file, it stays in its albums.
+
+### Several files at once
+
+1. Press **Select** and check the boxes of the ones you want, up to 500. You can change page, search or open another album without losing the selection.
+2. In the bar below, press **Add to an album** and check the albums. A dash means that only some of the files are in that album, and only what you touch changes.
+
+With an album open, the bar also has **Remove from this album**. **Cancel** or `Esc` ends the selection.
 
 ## Search
 

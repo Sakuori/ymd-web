@@ -44,7 +44,16 @@ Con un álbum abierto:
 - **Cambiar nombre** acepta hasta 60 letras. No puede haber dos álbumes con el mismo nombre.
 - **Borrar álbum** borra solo el álbum: sus archivos se quedan en el catálogo y en tus carpetas.
 
+Con un álbum abierto, **Agregar archivos** y lo que sueltas en la ventana también van a ese álbum.
+
 Si vuelves a descargar algo en el mismo archivo, sigue en sus álbumes.
+
+### Varios archivos a la vez
+
+1. Pulsa **Seleccionar** y marca las casillas de los que quieras, hasta 500. Puedes cambiar de página, buscar o abrir otro álbum sin perder la selección.
+2. En la barra de abajo, pulsa **Agregar a un álbum** y marca los álbumes. Una raya indica que solo algunos de los archivos están en ese álbum, y solo cambia lo que tocas.
+
+Con un álbum abierto, la barra también tiene **Quitar de este álbum**. **Cancelar** o `Esc` termina la selección.
 
 ## Buscar
 
