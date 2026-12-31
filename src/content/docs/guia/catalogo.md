@@ -14,6 +14,8 @@ También puedes usar los add-ons con un audio o un video que no descargaste con 
 1. Pulsa **Agregar archivos**, arriba en el Catálogo.
 2. Elige uno o varios. Caben 50 por vez.
 
+También puedes arrastrarlos y soltarlos en la ventana de ymd, desde cualquier pantalla. Con un diálogo abierto o mientras cantas, no hace nada.
+
 Cada uno queda como una entrada más, con **Archivo tuyo** en la columna **Preajuste**. El título sale de sus etiquetas o, si no tiene, del nombre del archivo. ymd solo lo anota: no lo mueve, no lo copia ni lo cambia. Lo que hagas con él se guarda a su lado, en la misma carpeta.
 
 Su menú **⋯** tiene lo mismo que el de una descarga, menos **Volver a descargar**, porque no tiene enlace. Por eso **Transcribir** no busca los subtítulos del sitio y la voz se convierte en texto en tu equipo.

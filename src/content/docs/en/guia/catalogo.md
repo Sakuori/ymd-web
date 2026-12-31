@@ -14,6 +14,8 @@ You can also use the add-ons with an audio or a video that you didn't download w
 1. Press **Add files**, at the top of the Catalog.
 2. Choose one or more, up to 50 at a time.
 
+You can also drag them and drop them on the ymd window, from any screen. With a dialog open or while you sing, it does nothing.
+
 Each one becomes an entry like the rest, with **Your file** in the **Preset** column. Its title comes from its tags or, if it has none, from the name of the file. ymd only writes it down: it doesn't move it, copy it or change it. What you make with it is saved next to it, in the same folder.
 
 Its **⋯** menu has the same as the one of a download, except **Download again**, because it has no link. That's why **Transcribe** doesn't look for the site's captions, and the speech is turned into text on your computer.
