@@ -12,6 +12,8 @@ ymd se actualiza desde [GitHub Releases](https://github.com/Sakuori/ymd/releases
 - Si ymd está en segundo plano, también recibes una notificación del sistema, una sola vez por versión.
 - En **Ajustes → Avanzado → ymd** se ven la **Versión instalada**, el botón **Buscar actualización** y, cuando hay una versión nueva, sus novedades.
 
+Si la versión nueva no tiene instalador para tu sistema, como pasa a veces en Mac, **Buscar actualización** lo dice, y ymd te avisará cuando salga una que sí lo tenga.
+
 Si la búsqueda falla, vuelve a intentarlo más tarde o descarga la última versión desde la [página de releases](https://github.com/Sakuori/ymd/releases/latest).
 
 ## yt-dlp
