@@ -29,6 +29,23 @@ Si uno no se puede agregar, ymd te dice cuál y por qué, y agrega los demás:
 
 Agregar otra vez el mismo archivo no lo repite: ymd te dice que ya estaba y lo busca. Hace falta ffmpeg y, si no lo tienes, ymd ofrece instalarlo.
 
+## Álbumes
+
+Un álbum junta archivos del catálogo con un nombre, como «Familia» o «Para cantar». **Ningún archivo se mueve de su carpeta**, y el mismo puede estar en varios.
+
+1. Pulsa **Nuevo álbum** y ponle un nombre.
+2. En el menú **⋯** de un archivo, elige **Agregar a un álbum** y marca los que quieras. Ahí también puedes crear uno.
+
+Los álbumes salen encima de la lista. Los que no caben están en **Ver todos**, con un buscador. Al elegir uno ves solo lo suyo, y la búsqueda y el **Tipo** funcionan dentro de él. La flecha junto al nombre vuelve a todo el catálogo.
+
+Con un álbum abierto:
+
+- **Quitar de este álbum**, en el menú **⋯** de un archivo, lo saca de ahí. Sigue en el catálogo.
+- **Cambiar nombre** acepta hasta 60 letras. No puede haber dos álbumes con el mismo nombre.
+- **Borrar álbum** borra solo el álbum: sus archivos se quedan en el catálogo y en tus carpetas.
+
+Si vuelves a descargar algo en el mismo archivo, sigue en sus álbumes.
+
 ## Buscar
 
 **Buscar en el catálogo** encuentra por título, enlace, carpeta o número de ingreso (**N.º**). El filtro **Tipo** limita a video o audio. El catálogo se muestra por páginas.
@@ -41,11 +58,12 @@ Cada entrada tiene a la vista **Abrir archivo** y **Mostrar en la carpeta**. El 
 - [**Separar voz**](/guia/separar/): guarda el instrumental, la voz o un video de karaoke. Aparece con el add-on **Separador** instalado.
 - [**Cantar**](/guia/karaoke/): la prepara la primera vez y la abre con la letra en pantalla. Aparece con el add-on **Karaoke** instalado, y sigue ahí para una canción ya preparada aunque su archivo no esté.
 - [**Enviar a Telegram**](/guia/telegram/): lo pone en el chat de tu bot, en tu teléfono. Aparece con el add-on **Telegram** activado.
+- [**Agregar a un álbum**](#álbumes): lo pone en uno o en varios, o lo saca.
 - **Volver a descargar**, con el mismo enlace. En una lista, solo ese video. No sale en [tus propios archivos](#tus-propios-archivos).
-- **Borrar del catálogo**: quita la anotación, no el archivo. Si la canción estaba en **Karaoke**, también sale de ahí.
+- **Borrar del catálogo**: quita la anotación, no el archivo. También sale de sus álbumes. Si la canción estaba en **Karaoke**, también sale de ahí.
 
 Si moviste o borraste el archivo fuera de ymd, la entrada lo indica con **Archivo movido o borrado**. **Limpiar faltantes** quita de una vez todas esas anotaciones, también las de otras páginas; el botón solo aparece cuando hay alguna.
 
 Un archivo en un disco sin conectar también sale como **Archivo movido o borrado**, pero su anotación no se limpia: vuelve a estar disponible al conectar el disco.
 
-**Vaciar catálogo** borra todas las anotaciones. Los archivos se quedan en tus carpetas, también los que agregaste tú.
+**Vaciar catálogo** borra todas las anotaciones. Los álbumes quedan vacíos, y los archivos se quedan en tus carpetas, también los que agregaste tú.
