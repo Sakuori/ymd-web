@@ -46,7 +46,7 @@ Con un álbum abierto:
 
 Con un álbum abierto, **Agregar archivos** y lo que sueltas en la ventana también van a ese álbum.
 
-En **Karaoke** puedes ver y [cantar solo las canciones de un álbum](/guia/karaoke/#cantar-un-álbum).
+También puedes [elegir el álbum al descargar](/guia/descargar/#guardar-en-un-álbum). En **Karaoke** puedes ver y [cantar solo las canciones de un álbum](/guia/karaoke/#cantar-un-álbum).
 
 Si vuelves a descargar algo en el mismo archivo, sigue en sus álbumes.
 

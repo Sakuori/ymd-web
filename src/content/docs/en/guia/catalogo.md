@@ -46,7 +46,7 @@ With an album open:
 
 With an album open, **Add files** and what you drop on the window also go in that album.
 
-In **Karaoke** you can see and [sing only the songs of an album](/en/guia/karaoke/#sing-an-album).
+You can also [choose the album when you download](/en/guia/descargar/#save-to-an-album). In **Karaoke** you can see and [sing only the songs of an album](/en/guia/karaoke/#sing-an-album).
 
 If you download something again to the same file, it stays in its albums.
 

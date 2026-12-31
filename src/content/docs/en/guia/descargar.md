@@ -70,6 +70,18 @@ Entries already in your Catalog are marked **Have it** and start unselected, so 
 
 In the ledger the playlist is a single card that shows which entry it is on (“Entry 3 of 12”). In the Catalog, each file gets its own entry as soon as it is saved: if the playlist fails or you cancel it halfway, what was already saved stays recorded.
 
+## Save to an album
+
+On the link's card, **Album** puts what you download in an [album of the Catalog](/en/guia/catalogo/#albums). It starts at **None** with every link. Choose one of yours, or **New album…**: type the name and press **Use**.
+
+In a playlist, **New:** creates an album with the name of the playlist.
+
+- **The album appears when the first file is saved.** If you cancel earlier, no empty one is left.
+- **You can rename it halfway**: the rest still goes in it. If you delete it, the rest stays in the **Catalog**, without an album.
+- **There is room for 500 albums.** If another one doesn't fit, the files stay in the **Catalog** and ymd tells you.
+
+There is no album to choose when you paste several links at once.
+
 ## Download only a section
 
 A video's card (not a playlist's) includes **Section**, which starts closed. Open it to see two fields: **From** and **To**. They take seconds (`90`), `m:ss` (`1:30`) or `h:mm:ss` (`1:02:03`):
