@@ -45,21 +45,21 @@ Fallos reales encontrados durante el desarrollo de ymd, su causa y dónde está 
 - **Síntoma:** con una carpeta ya en uso (por ejemplo, Descargas) como **Carpeta de herramientas**, desaparecían los `.old` y `.part` de otros programas.
 - **Causa:** la limpieza de restos de instalación borraba por extensión, sin mirar de quién era cada archivo.
 - **Solución:** solo se borran los nombres que deja ymd: `<herramienta>.old`, `<herramienta>.<uuid>.old` y `<herramienta>.part`.
-- **Dónde está:** `leftover_of` en `src-tauri/core/src/deps/manager.rs`.
+- **Dónde está:** `leftover_of` en `src-tauri/core/src/deps/files.rs`.
 
 ## Una actualización fallida podía dejar ymd sin la herramienta
 
 - **Síntoma:** ninguno conocido; se encontró en una revisión del código.
 - **Causa:** para reemplazar una herramienta, la anterior pasa a `.old`. Si fallaban el reemplazo y la vuelta atrás, no quedaba aviso, y el siguiente arranque borraba el `.old`, que era la única copia.
 - **Solución:** el error dice dónde quedó la copia. Al arrancar, si el manifiesto todavía lista la herramienta y su archivo no está, se recupera el `.old` más reciente.
-- **Dónde está:** `restore` y `restore_replaced` en `src-tauri/core/src/deps/manager.rs`.
+- **Dónde está:** `restore` y `restore_replaced` en `src-tauri/core/src/deps/files.rs`.
 
 ## Una actualización a medias pasaba por buena
 
 - **Síntoma:** ninguno conocido; se encontró en una revisión del código.
 - **Causa:** un add-on son varios archivos. Si ymd se cerraba entre uno y otro, quedaban programas de dos versiones, y el manifiesto seguía diciendo que la instalación era correcta.
 - **Solución:** antes de tocar el primer archivo, el manifiesto marca la herramienta como sin verificar, y solo la da por buena al terminar. Una que quedó a medias se muestra como no instalada y se instala entera otra vez.
-- **Dónde está:** `set_verified` en `src-tauri/core/src/deps/manager.rs`.
+- **Dónde está:** `set_verified` en `src-tauri/core/src/deps/files.rs`.
 
 ## Guardar una cuenta podía borrar las demás de la lista
 
