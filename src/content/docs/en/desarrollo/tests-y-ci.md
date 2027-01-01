@@ -47,25 +47,26 @@ If you change `rooms/server.js`, try it by hand too in Cloudflare's runtime, whi
 
 ## CI (`ci.yml`)
 
-`ci.yml` validates every change; merging requires every job to pass. A `changes` job decides which areas a change touches with path filters:
+`ci.yml` validates every change. `main` only takes a PR, and only when its last job, `ci`, is green: it answers for all the others but the dependency audit. A `changes` job decides which areas a change touches with path filters:
 
-| Filter      | Main paths                                                                          | Jobs                                                                      |
-| ----------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `rust`      | `src-tauri/**`, `rooms/server.js`                                                   | `rust` (fmt, clippy, tests on Windows and Linux; on `main`, on macOS too) |
-| `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, Vite, TypeScript and Oxlint config     | `frontend` (lint, types, unit with coverage, build, e2e)                  |
-| `extension` | `extension/**`, `src/styles/**`                                                     | `extension` (lint, unit, build, zip, e2e)                                 |
-| `deps`      | `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `Cargo.toml`, `Cargo.lock` | `audit` (pnpm audit and cargo audit)                                      |
+| Filter      | Main paths                                                                          | Jobs                                                                                          |
+| ----------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `rust`      | `src-tauri/**`, `rooms/server.js`                                                   | `rust` (fmt, clippy, tests on Windows and Linux; on `main`, on macOS too)                     |
+| `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, Vite, TypeScript and Oxlint config     | `frontend` (lint, types, build), `unit` (with coverage), `e2e` in three parts and `snapshots` |
+| `extension` | `extension/**`, `src/styles/**`                                                     | `extension` (lint, unit, build, zip, e2e)                                                     |
+| `deps`      | `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `Cargo.toml`, `Cargo.lock` | `audit` (pnpm audit and cargo audit)                                                          |
 
-- A change to `ci.yml` turns on every filter.
+- A change to `ci.yml` or to `.github/actions` turns on every filter.
+- The snapshots of `e2e/__screenshots__` are of Windows, and only the `snapshots` job compares them. The `e2e` ones run the same tests on Linux without comparing, because its letters are different.
 - `format` (oxfmt) always runs, since it covers the documentation too.
 - **macOS only runs on `main` and by hand.** Its machines take about five minutes to arrive, more than everything else together, so a PR doesn't wait for them. If a change touches macOS code, run `ci.yml` by hand on its branch.
-- On Linux, the `rust` job runs the tests with `cargo llvm-cov` instead of `cargo test`: the same suite, which also produces the coverage report (a summary in the run and the `rust-coverage` artifact, no threshold). Windows and macOS use `cargo test`.
+- On Linux, the `rust` job runs the tests with `cargo llvm-cov` instead of `cargo test`: the same suite, which also produces the coverage report (a summary in the run and the `rust-coverage` artifact, no threshold). Windows and macOS use `cargo test`. On Windows the tests' temporary folder is in the work disk, which is much faster.
 - `build-check` builds the real app (frontend, extension and Tauri, debug and without installers) on Linux only, with its own Rust cache. The installers for all three OSes are built by `release.yml`.
 - clippy, the tests and the CI builds use `--locked`: if `Cargo.lock` is out of date, CI fails instead of updating it.
-- **On `main` everything runs**, regardless of paths. Same for manual runs (`workflow_dispatch`).
+- **On `main` everything runs**, regardless of paths, except `extension`, which almost never changes and only runs if it did. Manual runs (`workflow_dispatch`) run everything.
 - A new push to a PR cancels that PR's previous run; on `main` every push finishes its run.
 
-Skipped jobs count as passing for branch protection.
+Skipped jobs count as passing. What each part may take, and what was measured to decide it, is in [`docs/specs/ci.md`](https://github.com/Sakuori/ymd/blob/main/docs/specs/ci.md); the repository rules, in [`docs/specs/repositorios.md`](https://github.com/Sakuori/ymd/blob/main/docs/specs/repositorios.md).
 
 ## Caches
 
@@ -79,4 +80,4 @@ A cache saved from a tag can only be read by that tag, so `release.yml` does not
 | ------------------------ | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `release.yml`            | `v*` tags                                                              | Signed installers and a draft release (see [Releases](/en/desarrollo/releases/))        |
 | `warm-release-cache.yml` | pushes to `main` touching `Cargo.lock` or `Cargo.toml`, weekly, manual | Builds the release binaries without installers and saves the cache `release.yml` reads  |
-| `cache-cleanup.yml`      | when a PR closes; daily; manual                                        | Deletes the closed PR's caches; on `main` keeps only the newest cache of each key group |
+| `cache-cleanup.yml`      | when a PR closes; when CI ends on `main`; daily; manual                | Deletes the closed PR's caches; on `main` keeps only the newest cache of each key group |

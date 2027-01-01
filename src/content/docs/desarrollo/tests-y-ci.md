@@ -47,25 +47,26 @@ Si cambias `rooms/server.js`, pruébalo también a mano en el entorno de Cloudfl
 
 ## CI (`ci.yml`)
 
-`ci.yml` valida cada cambio; la fusión requiere que todos los jobs pasen. Un job `changes` decide qué áreas toca el cambio con filtros de rutas:
+`ci.yml` valida cada cambio. A `main` solo se llega con un PR, y solo si su último job, `ci`, está en verde: responde por todos los demás menos la auditoría de dependencias. Un job `changes` decide qué áreas toca el cambio con filtros de rutas:
 
-| Filtro      | Rutas principales                                                                       | Jobs                                                                        |
-| ----------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `rust`      | `src-tauri/**`, `rooms/server.js`                                                       | `rust` (fmt, clippy, tests en Windows y Linux; en `main`, también en macOS) |
-| `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, configuración de Vite, TypeScript y Oxlint | `frontend` (lint, tipos, unitarios con cobertura, build, e2e)               |
-| `extension` | `extension/**`, `src/styles/**`                                                         | `extension` (lint, unitarios, build, zip, e2e)                              |
-| `deps`      | `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `Cargo.toml`, `Cargo.lock`     | `audit` (pnpm audit y cargo audit)                                          |
+| Filtro      | Rutas principales                                                                       | Jobs                                                                                        |
+| ----------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `rust`      | `src-tauri/**`, `rooms/server.js`                                                       | `rust` (fmt, clippy, tests en Windows y Linux; en `main`, también en macOS)                 |
+| `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, configuración de Vite, TypeScript y Oxlint | `frontend` (lint, tipos, build), `unit` (con cobertura), `e2e` en tres partes y `snapshots` |
+| `extension` | `extension/**`, `src/styles/**`                                                         | `extension` (lint, unitarios, build, zip, e2e)                                              |
+| `deps`      | `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `Cargo.toml`, `Cargo.lock`     | `audit` (pnpm audit y cargo audit)                                                          |
 
-- Un cambio en `ci.yml` activa todos los filtros.
+- Un cambio en `ci.yml` o en `.github/actions` activa todos los filtros.
+- Las capturas de `e2e/__screenshots__` son de Windows, y solo el job `snapshots` las compara. Los de `e2e` hacen las mismas pruebas en Linux sin comparar, porque su letra es otra.
 - `format` (oxfmt) corre siempre, porque cubre también la documentación.
 - **macOS corre solo en `main` y a mano.** Sus máquinas tardan unos cinco minutos en llegar, más que todo lo demás junto, así que un PR no las espera. Si un cambio toca código de macOS, lanza `ci.yml` a mano sobre su rama.
-- En Linux, el job `rust` corre los tests con `cargo llvm-cov` en lugar de `cargo test`: la misma suite, que también genera el informe de cobertura (resumen en la ejecución y artefacto `rust-coverage`, sin umbral). Windows y macOS usan `cargo test`.
+- En Linux, el job `rust` corre los tests con `cargo llvm-cov` en lugar de `cargo test`: la misma suite, que también genera el informe de cobertura (resumen en la ejecución y artefacto `rust-coverage`, sin umbral). Windows y macOS usan `cargo test`. En Windows, la carpeta temporal de las pruebas está en el disco de trabajo, que es mucho más rápido.
 - `build-check` compila la app real (frontend, extensión y Tauri, en modo debug y sin instaladores) solo en Linux, con su propia caché de Rust. Los instaladores de los tres sistemas se compilan en `release.yml`.
 - clippy, los tests y las compilaciones de CI usan `--locked`: si `Cargo.lock` no está al día, CI falla en vez de actualizarlo.
-- **En `main` corre todo**, sin importar las rutas. Lo mismo al lanzarlo a mano (`workflow_dispatch`).
+- **En `main` corre todo**, sin importar las rutas, menos `extension`, que casi nunca cambia y solo corre si cambió. Al lanzarlo a mano (`workflow_dispatch`) corre todo.
 - Un push nuevo a un PR cancela la ejecución anterior de ese PR; en `main` cada push termina su ejecución.
 
-Los jobs omitidos cuentan como aprobados para la protección de rama.
+Los jobs omitidos cuentan como aprobados. Qué puede tardar cada parte, y qué se midió para decidirlo, está en [`docs/specs/ci.md`](https://github.com/Sakuori/ymd/blob/main/docs/specs/ci.md); las reglas del repositorio, en [`docs/specs/repositorios.md`](https://github.com/Sakuori/ymd/blob/main/docs/specs/repositorios.md).
 
 ## Cachés
 
@@ -79,4 +80,4 @@ Una caché guardada desde un tag solo la puede leer ese tag, así que `release.y
 | ------------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `release.yml`            | tags `v*`                                                               | Instaladores firmados y release en borrador (ver [Releases](/desarrollo/releases/))                |
 | `warm-release-cache.yml` | push a `main` que toca `Cargo.lock` o `Cargo.toml`, cada semana, a mano | Compila los binarios de release sin instaladores y guarda la caché que lee `release.yml`           |
-| `cache-cleanup.yml`      | al cerrar un PR; cada día; a mano                                       | Borra las cachés del PR cerrado; en `main` deja solo la caché más reciente de cada grupo de claves |
+| `cache-cleanup.yml`      | al cerrar un PR; al acabar el CI de `main`; cada día; a mano            | Borra las cachés del PR cerrado; en `main` deja solo la caché más reciente de cada grupo de claves |
