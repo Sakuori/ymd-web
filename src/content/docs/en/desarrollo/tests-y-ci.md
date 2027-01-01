@@ -69,7 +69,7 @@ Skipped jobs count as passing for branch protection.
 
 ## Caches
 
-GitHub limits cache to 10 GB per repository. Rust caches are saved from `main` only (PRs read them without overwriting) and there is one per purpose and OS: `debug` (the `rust` job), `build` (`build-check`) and `release-<os>` (installers).
+GitHub limits cache to 10 GB per repository. Rust caches are saved from `main` only (PRs read them without overwriting) and there is one per purpose and OS: `debug-<runner>` (the `rust` job), `build-<runner>` (`build-check`) and `release-<runner>` (installers). They carry the runner in their name so that one version of Ubuntu does not read what another one built.
 
 A cache saved from a tag can only be read by that tag, so `release.yml` does not save its own: `warm-release-cache.yml` prepares it by building the same release binaries on `main` (same runners, targets and environment variables). A change to the matrix or environment of `release.yml` is repeated in `warm-release-cache.yml`, in the same PR.
 

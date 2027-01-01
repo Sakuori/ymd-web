@@ -5,9 +5,9 @@ description: Puesta en marcha, comandos y requisitos para fusionar cambios.
 
 ## Puesta en marcha
 
-Requisitos: Node 24+, Rust estable (`rustup`) y, en Linux, las [dependencias de Tauri 2](https://v2.tauri.app/start/prerequisites/).
+Requisitos: Node 26+, Rust estable (`rustup`) y, en Linux, las [dependencias de Tauri 2](https://v2.tauri.app/start/prerequisites/).
 
-pnpm se usa a través de corepack; la versión exacta está en `package.json` → `packageManager`. Node 24 incluye corepack; desde Node 25 hay que instalarlo (`npm install -g corepack`).
+pnpm se usa a través de corepack; la versión exacta está en `package.json` → `packageManager`. Node ya no incluye corepack: instálalo con `npm install -g corepack`.
 
 ```sh
 corepack enable        # una vez (o "corepack pnpm ..." en cada comando)

@@ -34,7 +34,7 @@ Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.
 
 ## Development
 
-You need Node 24 and pnpm.
+You need Node 26 and pnpm.
 
 ```sh
 pnpm install
