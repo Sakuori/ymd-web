@@ -40,11 +40,10 @@ The albums are above the list. Those that don't fit are in **View all**, with a 
 
 With an album open:
 
+- **Add files** and what you drop on the window also go in that album.
 - **Remove from this album**, in the **⋯** menu of a file, takes it out. It stays in the catalog.
 - **Rename** takes up to 60 characters. There can't be two albums with the same name.
 - **Delete album** deletes only the album: its files stay in the catalog and in your folders.
-
-With an album open, **Add files** and what you drop on the window also go in that album.
 
 You can also [choose the album when you download](/en/guia/descargar/#save-to-an-album). In **Karaoke** you can see and [sing only the songs of an album](/en/guia/karaoke/#sing-an-album).
 

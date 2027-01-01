@@ -40,11 +40,10 @@ Los álbumes salen encima de la lista. Los que no caben están en **Ver todos**,
 
 Con un álbum abierto:
 
+- **Agregar archivos** y lo que sueltas en la ventana también van a ese álbum.
 - **Quitar de este álbum**, en el menú **⋯** de un archivo, lo saca de ahí. Sigue en el catálogo.
 - **Cambiar nombre** acepta hasta 60 letras. No puede haber dos álbumes con el mismo nombre.
 - **Borrar álbum** borra solo el álbum: sus archivos se quedan en el catálogo y en tus carpetas.
-
-Con un álbum abierto, **Agregar archivos** y lo que sueltas en la ventana también van a ese álbum.
 
 También puedes [elegir el álbum al descargar](/guia/descargar/#guardar-en-un-álbum). En **Karaoke** puedes ver y [cantar solo las canciones de un álbum](/guia/karaoke/#cantar-un-álbum).
 
