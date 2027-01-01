@@ -26,7 +26,7 @@ Son dos paquetes:
 - **`ymd-core`** (`src-tauri/core/`) sabe todo lo que hace ymd y no conoce ninguna ventana: no depende de Tauri.
 - **`ymd`** (`src-tauri/`) es la aplicación. Recibe lo que pide la interfaz, llama al núcleo y responde. Tiene `lib.rs` (arranque y cierre), `commands/`, `tray.rs` (icono de la bandeja) y `shell.rs`.
 
-Es una arquitectura hexagonal: las reglas están en el centro y hablan con lo de fuera por interfaces, que las pruebas sustituyen. Son `app::Shell` (la ventana: avisos, idioma y portapapeles), `JobEnv`, `TranscriptEnv`, `SeparateEnv`, `KaraokeEnv`, `CharacterEnv`, `RoomsEnv`, `CloudEnv`, `TelegramEnv`, `SecretStore`, `KeyStore` y `ServerStore`.
+Es una arquitectura hexagonal: las reglas están en el centro y hablan con lo de fuera por interfaces, que las pruebas sustituyen. Son `app::Shell` (la ventana: avisos, idioma y portapapeles), `JobEnv`, `TranscriptEnv`, `SeparateEnv`, `KaraokeEnv`, `SkinEnv`, `RoomsEnv`, `CloudEnv`, `TelegramEnv`, `SecretStore` (las cuentas) y `Vault` (el llavero del sistema, con una sola puerta). `only_adapters_reach_outside` vigila qué archivos usan la red, otros procesos, SQLite y el llavero.
 
 Cada módulo del núcleo usa los de su capa o los de abajo, y nunca en círculo. Lo comprueba `modules_only_use_the_layers_below`:
 
@@ -49,7 +49,7 @@ La interfaz nunca pasa rutas para abrir: `open_item` recibe un id o una carpeta 
 - **`model.rs`**: todos los tipos del IPC (serde, camelCase). Es la fuente de verdad del contrato.
 - **`deps/`**: herramientas gestionadas.
   - `catalog.rs`: datos puros; qué archivo descargar por sistema y arquitectura, y cómo verificarlo.
-  - `manager.rs`: descarga, verificación SHA-256, reemplazo atómico y cancelación. `download.rs` corta una descarga que trae más bytes de los previstos.
+  - `manager.rs`: descarga, verificación SHA-256 y cancelación. `files.rs` pone cada archivo en su sitio de una vez, y lo devuelve si algo falla. `download.rs` corta una descarga que trae más bytes de los previstos.
   - `transcriber.rs`, `translator.rs`, `separator.rs` y `karaoke.rs`: los programas y modelos de los add-ons, con su tamaño y su suma fijos.
   - `jsruntime.rs`: detección de Node (el gestionado primero), Deno, Bun y QuickJS; `nodejs.rs`: la última LTS de Node desde `nodejs.org/dist/index.json`.
 - **`ytdlp/`**: integración con yt-dlp.
@@ -109,6 +109,7 @@ Cada trabajo de la cola pasa por estas etapas (`JobStage` en `model.rs`). Uniend
 - **`screens/`**: Recibir, Registro, Catálogo, Karaoke (con su add-on), Dependencias, Add-ons, Ajustes y la pantalla de inicio.
 - **`app/`**: ventana principal, arranque, atajos y avisos.
 - **`ui/`**: componentes primitivos. **`store/`**: estado con zustand. **`theme/`** y **`styles/`**: tokens de diseño y temas. **`i18n/`**: textos en español e inglés.
+- Tiene capas, como el núcleo: cada carpeta usa solo las de abajo, y solo `ipc/` habla con Tauri. Están en [`docs/specs/ventana.md`](https://github.com/Sakuori/ymd/blob/main/docs/specs/ventana.md) y `src/__tests__/architecture.test.ts` las comprueba.
 - **`data/`**: lista de sitios compatibles, generada por `scripts/gen-supported-sites.mjs`. **`shared/`**: código que también usa la extensión.
 
 ## Contrato IPC
