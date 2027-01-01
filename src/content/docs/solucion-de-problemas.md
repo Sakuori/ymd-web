@@ -255,9 +255,9 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 ### No se pudo abrir la galería
 
-`gallery_unreachable`. ymd no llegó a GitHub, donde está la [galería de personajes](/guia/personajes/#la-galería).
+`gallery_unreachable`. ymd no llegó a GitHub, donde están la [galería de personajes](/guia/personajes/#la-galería) y la [de escenarios](/guia/escenarios/#la-galería).
 
-**Arreglo:** revisa tu conexión y vuelve a intentarlo. Los personajes que ya tienes siguen funcionando.
+**Arreglo:** revisa tu conexión y vuelve a intentarlo. Lo que ya tienes sigue funcionando.
 
 ### La galería no se pudo comprobar
 
@@ -265,9 +265,9 @@ Si falló en tu equipo, el arreglo está en el Transcriptor: quítalo en **Add-o
 
 **Arreglo:** vuelve a intentarlo en unos minutos, porque una lista recién publicada tarda un poco en llegar a todos lados. Si sigue igual, [actualiza ymd](/guia/actualizaciones/).
 
-### Algo falló con el personaje
+### Algo falló con el personaje o con el escenario
 
-`character_failed`. El programa que lee los dibujos falló, o tardó demasiado.
+`character_failed` y `venue_failed`. El programa que lee los dibujos falló, o tardó demasiado.
 
 **Arreglo:** vuelve a intentarlo. Si falla de nuevo, quita Karaoke en **Add-ons** e instálalo otra vez: tus canciones se conservan.
 

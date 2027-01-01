@@ -78,7 +78,7 @@ Al elegir una canción sale lo que hace falta decidir. ymd recuerda lo que ponga
 
 - **Quiénes cantan**: de una a cuatro personas, por turnos y con el mismo micrófono. Cada una canta la canción entera. Si están en casas distintas, [canten en línea](#cantar-en-línea). El retrato junto al nombre es su [personaje](/guia/personajes/): púlsalo para cambiarlo.
 - **Dificultad**: cuánto puedes desafinar. **Fácil** perdona hasta algo más de un semitono, que es el paso de una tecla del piano a la de al lado. **Difícil**, solo medio. La marca de cada nivel se guarda aparte.
-- **Sin escenario**: márcalo para dejar solo la letra, las notas y los puntos.
+- **Escenario**: [dónde cantan](/guia/escenarios/). Pulsa la tarjeta para cambiarlo, o elige **Sin escenario** para dejar solo la letra, las notas y los puntos.
 - **Micrófono**: el del sistema o el que elijas. Canta un poco hasta que salga **Te oye bien**: si cantas bajito, así ymd aprende a distinguirte. Con **Sin micrófono, sin puntos** queda la letra y la música.
 - **Tono**: si la canción te queda alta o baja, [cámbialo](#cambiar-el-tono).
 - **Voz original**: cuánto se oye a quien canta la canción, como guía.
@@ -111,12 +111,12 @@ Con un álbum elegido, cuando ya cantaron todos aparece **Siguiente: …** con l
 
 ### El escenario
 
-Cuando cantas con puntos, tu personaje canta contigo en un teatro de papel. Abre la boca con tu voz, se mueve con la música y celebra tus aciertos.
+Cuando cantas con puntos, tu personaje canta contigo en el [escenario](/guia/escenarios/) que elegiste. Abre la boca con tu voz, se mueve con la música y celebra tus aciertos.
 
 - **Racha**: las líneas seguidas en **Bien** o **Perfecto**. Con 4 se encienden las luces, y con 8 el escenario florece hasta que la racha se corte.
 - **Estrellas**: de 1 a 5, según tus puntos. La primera llega con 2000 y la última con 9500.
 
-Es solo para verlo: ni el personaje ni la racha cambian los puntos. Si tu PC no da abasto, ymd apaga primero el decorado y luego los personajes, y lo avisa. En la siguiente canción lo intenta otra vez.
+Es solo para verlo: ni el personaje, ni el escenario, ni la racha cambian los puntos. Si tu PC no da abasto, ymd apaga primero el decorado y luego los personajes, y lo avisa. En la siguiente canción lo intenta otra vez.
 
 ### Si ymd no te oye
 

@@ -255,9 +255,9 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 ### The gallery could not be opened
 
-`gallery_unreachable`. ymd did not reach GitHub, where the [gallery of characters](/en/guia/personajes/#the-gallery) is.
+`gallery_unreachable`. ymd did not reach GitHub, where the [gallery of characters](/en/guia/personajes/#the-gallery) and the [one of stages](/en/guia/escenarios/#the-gallery) are.
 
-**Fix:** check your connection and try again. The characters you already have keep working.
+**Fix:** check your connection and try again. What you already have keeps working.
 
 ### The gallery could not be verified
 
@@ -265,9 +265,9 @@ If it failed on your computer, the fix is in the Transcriber: remove it in **Add
 
 **Fix:** try again in a few minutes, because a list that was just published takes a while to be everywhere. If it stays the same, [update ymd](/en/guia/actualizaciones/).
 
-### Something failed with the character
+### Something failed with the character or the stage
 
-`character_failed`. The program that reads the drawings failed, or took too long.
+`character_failed` and `venue_failed`. The program that reads the drawings failed, or took too long.
 
 **Fix:** try again. If it fails again, remove Karaoke in **Add-ons** and install it again: your songs are kept.
 
