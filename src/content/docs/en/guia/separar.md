@@ -33,7 +33,9 @@ The row shows the percentage and how long is left, and the **X** cancels it with
 - **Cover and tags:** they are kept. The title adds what it is, such as “Song (vocals)”.
 - **Karaoke:** only for videos. The picture is copied as it is, without losing quality, with its subtitles and chapters.
 
-The dialog says which ones are **Already saved** and lets you open them. If you ask for one again, ymd asks before it starts whether to **Replace** or **Discard**.
+The dialog says which ones are **Already saved** and lets you open them. If you ask for one again, ymd asks before it starts whether to **Replace** or **Discard**. A file that is in your Catalog is never replaced: ymd tells you which.
+
+If the folder is read-only, ymd says so at the start. It works with [your own files](/en/guia/catalogo/#your-own-files) too.
 
 ## Fast or Best
 

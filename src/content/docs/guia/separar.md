@@ -33,7 +33,9 @@ La fila muestra el porcentaje y cuánto falta, y la **X** lo cancela sin dejar r
 - **Carátula y etiquetas:** se conservan. El título añade qué es, como «Canción (voz)».
 - **Karaoke:** solo para videos. La imagen se copia tal cual, sin perder calidad, con sus subtítulos y capítulos.
 
-El diálogo dice cuáles **Ya está guardado** y deja abrirlos. Si lo pides otra vez, ymd pregunta antes de empezar si quieres **Reemplazar** o **Descartar**.
+El diálogo dice cuáles **Ya está guardado** y deja abrirlos. Si lo pides otra vez, ymd pregunta antes de empezar si quieres **Reemplazar** o **Descartar**. Un archivo que esté en tu Catálogo no se reemplaza nunca: ymd te dice cuál es.
+
+Si la carpeta es de solo lectura, ymd lo dice al empezar. Sirve también con [tus propios archivos](/guia/catalogo/#tus-propios-archivos).
 
 ## Rápida o Mejor
 

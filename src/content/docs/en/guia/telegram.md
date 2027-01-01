@@ -54,7 +54,7 @@ Below each file there are buttons:
 
 What you choose in the first two arrives as another file, with the format in its name, like `Concert (480p).mp4`. A preset of your own also adds its name, like `Concert (For the TV, 720p).webm`. The first one isn't touched. If your PC already had it in that format, the bot sends it without downloading it again. With a preset of your own it downloads it again, in case you changed it.
 
-The buttons also come with what you send from the **Catalog**, and they keep working after you close ymd. They work for the last 200 files: on an older one, the bot asks you for the link again. A section of a video doesn't have them.
+The buttons also come with what you send from the **Catalog**, and they keep working after you close ymd. They work for the last 200 files: on an older one, the bot asks you for the link again. A section of a video doesn't have them, and one of [your own files](/en/guia/catalogo/#your-own-files) only has **Other formats**.
 
 ### No voice, lyrics and captions
 
