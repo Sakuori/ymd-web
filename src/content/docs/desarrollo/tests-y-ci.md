@@ -54,7 +54,7 @@ Si cambias `rooms/server.js`, pruébalo también a mano en el entorno de Cloudfl
 | `rust`      | `src-tauri/**`, `rooms/server.js`                                                       | `rust` (fmt, clippy, tests en Windows y Linux; en `main`, también en macOS) |
 | `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, configuración de Vite, TypeScript y Oxlint | `frontend` (lint, tipos, unitarios con cobertura, build, e2e)               |
 | `extension` | `extension/**`, `src/styles/**`                                                         | `extension` (lint, unitarios, build, zip, e2e)                              |
-| `deps`      | `package.json`, `pnpm-lock.yaml`, `Cargo.toml`, `Cargo.lock`                            | `audit` (pnpm audit y cargo audit)                                          |
+| `deps`      | `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `Cargo.toml`, `Cargo.lock`     | `audit` (pnpm audit y cargo audit)                                          |
 
 - Un cambio en `ci.yml` activa todos los filtros.
 - `format` (oxfmt) corre siempre, porque cubre también la documentación.

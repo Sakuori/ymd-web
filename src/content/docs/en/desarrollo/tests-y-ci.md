@@ -49,12 +49,12 @@ If you change `rooms/server.js`, try it by hand too in Cloudflare's runtime, whi
 
 `ci.yml` validates every change; merging requires every job to pass. A `changes` job decides which areas a change touches with path filters:
 
-| Filter      | Main paths                                                                      | Jobs                                                                      |
-| ----------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `rust`      | `src-tauri/**`, `rooms/server.js`                                               | `rust` (fmt, clippy, tests on Windows and Linux; on `main`, on macOS too) |
-| `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, Vite, TypeScript and Oxlint config | `frontend` (lint, types, unit with coverage, build, e2e)                  |
-| `extension` | `extension/**`, `src/styles/**`                                                 | `extension` (lint, unit, build, zip, e2e)                                 |
-| `deps`      | `package.json`, `pnpm-lock.yaml`, `Cargo.toml`, `Cargo.lock`                    | `audit` (pnpm audit and cargo audit)                                      |
+| Filter      | Main paths                                                                          | Jobs                                                                      |
+| ----------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `rust`      | `src-tauri/**`, `rooms/server.js`                                                   | `rust` (fmt, clippy, tests on Windows and Linux; on `main`, on macOS too) |
+| `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, Vite, TypeScript and Oxlint config     | `frontend` (lint, types, unit with coverage, build, e2e)                  |
+| `extension` | `extension/**`, `src/styles/**`                                                     | `extension` (lint, unit, build, zip, e2e)                                 |
+| `deps`      | `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `Cargo.toml`, `Cargo.lock` | `audit` (pnpm audit and cargo audit)                                      |
 
 - A change to `ci.yml` turns on every filter.
 - `format` (oxfmt) always runs, since it covers the documentation too.
