@@ -78,6 +78,5 @@ Una caché guardada desde un tag solo la puede leer ese tag, así que `release.y
 | Workflow                 | Cuándo                                                                  | Qué hace                                                                                           |
 | ------------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `release.yml`            | tags `v*`                                                               | Instaladores firmados y release en borrador (ver [Releases](/desarrollo/releases/))                |
-| `supported-sites.yml`    | cada semana                                                             | Actualiza la lista de sitios compatibles y abre un PR si cambió                                    |
 | `warm-release-cache.yml` | push a `main` que toca `Cargo.lock` o `Cargo.toml`, cada semana, a mano | Compila los binarios de release sin instaladores y guarda la caché que lee `release.yml`           |
 | `cache-cleanup.yml`      | al cerrar un PR; cada día; a mano                                       | Borra las cachés del PR cerrado; en `main` deja solo la caché más reciente de cada grupo de claves |
