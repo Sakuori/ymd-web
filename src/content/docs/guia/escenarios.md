@@ -3,7 +3,7 @@ title: Escenarios
 description: Elige dónde cantan en el karaoke, descarga escenarios de la galería o dibuja el tuyo.
 ---
 
-Cuando cantas con puntos, tu [personaje](/guia/personajes/) actúa en [un escenario](/guia/karaoke/#el-escenario). Con la racha se encienden sus luces y después florece. Con ymd vienen tres, **Teatro de papel**, **Patio nocturno** y **Terraza de piedra**, y puedes tener más.
+Cuando cantas con puntos, tu [personaje](/guia/personajes/) actúa en [un escenario](/guia/karaoke/#el-escenario). Con la racha se encienden sus luces y después florece. Con Karaoke vienen tres, **Teatro de papel**, **Patio nocturno** y **Terraza de piedra**, y puedes tener más.
 
 Un escenario es solo un dibujo: no cambia los puntos ni lo que ves de las notas.
 

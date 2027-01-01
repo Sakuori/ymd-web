@@ -3,7 +3,7 @@ title: Stages
 description: Choose where you sing in karaoke, download stages from the gallery or draw your own.
 ---
 
-When you sing for points, your [character](/en/guia/personajes/) acts on [a stage](/en/guia/karaoke/#the-stage). With a streak its lights go on, and then it blooms. Three come with ymd, **Paper theater**, **Night courtyard** and **Stone terrace**, and you can have more.
+When you sing for points, your [character](/en/guia/personajes/) acts on [a stage](/en/guia/karaoke/#the-stage). With a streak its lights go on, and then it blooms. Three come with Karaoke, **Paper theater**, **Night courtyard** and **Stone terrace**, and you can have more.
 
 A stage is only a drawing: it doesn't change the points or what you see of the notes.
 
