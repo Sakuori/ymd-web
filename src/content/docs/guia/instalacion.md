@@ -34,6 +34,8 @@ En macOS no hay una compilación de FFmpeg que ymd pueda descargar. La pantalla 
 
 ## Linux
 
+ymd necesita Ubuntu 24.04, Debian 13 u otra distribución con glibc 2.39 o más nueva. Para ver la tuya, ejecuta `ldd --version`. En un sistema más antiguo, usa la [0.24.0](https://github.com/Sakuori/ymd/releases/tag/v0.24.0), la última que se abre ahí, y no la actualices.
+
 - **AppImage:** descarga `ymd_<versión>_amd64.AppImage`, dale permiso de ejecución (`chmod +x`) y ábrelo.
 - **Debian y Ubuntu:** instala el `.deb` con `sudo apt install ./ymd_<versión>_amd64.deb`.
 
