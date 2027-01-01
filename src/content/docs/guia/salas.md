@@ -73,7 +73,7 @@ Quien creó la sala no tiene que esperar: puede **Empezar sin** quien falte. Esa
 
 **Cuando te toca** sale **Te toca**. Mira que el micrófono te oiga y pulsa **Empezar**. Cantas [igual que a solas](/guia/karaoke/#cantar). Si no quieres, pulsa **Paso esta vez**.
 
-**Cuando canta otra persona** ves primero que está por empezar. Luego oyes su voz sobre la música de tu copia, y ves la letra, sus notas y sus puntos. Abajo hay un volumen para la **Música** y otro para su voz. La voz tarda en llegar, así que ymd espera a tenerla y la pone en su lugar de la canción. No puedes pausar a quien canta. Si apagó su voz, lo dice en el lugar de ese volumen, y sigues viendo sus notas y sus puntos.
+**Cuando canta otra persona** ves primero que está por empezar. Luego oyes su voz sobre la música de tu copia, y ves la letra, sus notas y sus puntos. Abajo hay un volumen para la **Música** y otro para su voz. La voz tarda en llegar, así que ymd espera a tenerla y la pone en su lugar de la canción. La canción suena siempre en su tono original. No puedes pausar a quien canta. Si apagó su voz, lo dice en el lugar de ese volumen, y sigues viendo sus notas y sus puntos.
 
 **Si pausas**, los demás esperan. Tu turno sigue donde iba, con tus puntos, aunque tardes en volver.
 

@@ -80,6 +80,7 @@ Al elegir una canción sale lo que hace falta decidir. ymd recuerda lo que ponga
 - **Dificultad**: cuánto puedes desafinar. **Fácil** perdona hasta algo más de un semitono, que es el paso de una tecla del piano a la de al lado. **Difícil**, solo medio. La marca de cada nivel se guarda aparte.
 - **Sin escenario**: márcalo para dejar solo la letra, las notas y los puntos.
 - **Micrófono**: el del sistema o el que elijas. Canta un poco hasta que salga **Te oye bien**: si cantas bajito, así ymd aprende a distinguirte. Con **Sin micrófono, sin puntos** queda la letra y la música.
+- **Tono**: si la canción te queda alta o baja, [cámbialo](#cambiar-el-tono).
 - **Voz original**: cuánto se oye a quien canta la canción, como guía.
 
 Pulsa **Empezar** cuando estés listo.
@@ -120,6 +121,17 @@ Es solo para verlo: ni el personaje ni la racha cambian los puntos. Si tu PC no 
 ### Si ymd no te oye
 
 Si ymd dice que no te oye, acércate al micrófono o sube su volumen en el sistema. Si el micrófono se desconecta, la canción se pausa: conéctalo y pulsa **Intentar otra vez**, o elige **Seguir sin micrófono**.
+
+### Cambiar el tono
+
+Si no llegas a las notas altas o a las bajas, mueve la canción con **−** y **+**, junto a **Tono**. Está en **Antes de cantar** y también abajo mientras cantas: no hace falta pausar.
+
+- **Cada paso es un semitono**, y hay hasta 6 hacia cada lado. En **Original** suena como siempre.
+- **La velocidad no cambia**, y la letra sigue a tiempo.
+- **Los puntos siguen el tono que suena.** Cantarla más grave no te quita puntos.
+- **ymd recuerda el tono de cada canción**, también si la preparas otra vez.
+
+La voz original se mueve con la música. Cuanto más te alejas, menos natural suena.
 
 ### Volúmenes y teclas
 

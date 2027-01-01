@@ -73,7 +73,7 @@ Whoever created the room doesn't have to wait: they can **Start without** whoeve
 
 **When it is your turn**, **Your turn** comes up. See that the microphone hears you and press **Start**. You sing [just as you do alone](/en/guia/karaoke/#sing). If you'd rather not, press **I'll pass this time**.
 
-**When somebody else sings** you first see that they are about to start. Then you hear their voice over the music of your copy, and you see the lyrics, their notes and their points. At the bottom there is one volume for the **Music** and another one for their voice. The voice takes a while to arrive, so ymd waits until it has it and puts it in its place in the song. You can't pause whoever is singing. If they turned their voice off, it says so in the place of that volume, and you still see their notes and their points.
+**When somebody else sings** you first see that they are about to start. Then you hear their voice over the music of your copy, and you see the lyrics, their notes and their points. At the bottom there is one volume for the **Music** and another one for their voice. The voice takes a while to arrive, so ymd waits until it has it and puts it in its place in the song. The song always sounds in its original key. You can't pause whoever is singing. If they turned their voice off, it says so in the place of that volume, and you still see their notes and their points.
 
 **If you pause**, the others wait. Your turn goes on where it was, with your points, even if you take a while to come back.
 
