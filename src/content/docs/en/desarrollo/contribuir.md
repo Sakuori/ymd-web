@@ -5,9 +5,9 @@ description: Setup, commands and merge requirements.
 
 ## Setup
 
-Requirements: Node 24+, stable Rust (`rustup`) and, on Linux, the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/).
+Requirements: Node 26+, stable Rust (`rustup`) and, on Linux, the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/).
 
-pnpm is used through corepack; the exact version is in `package.json` → `packageManager`. Node 24 bundles corepack; from Node 25 on you have to install it (`npm install -g corepack`).
+pnpm is used through corepack; the exact version is in `package.json` → `packageManager`. Node no longer bundles corepack: install it with `npm install -g corepack`.
 
 ```sh
 corepack enable        # once (or "corepack pnpm ..." for every command)

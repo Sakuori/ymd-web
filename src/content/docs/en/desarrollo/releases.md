@@ -5,12 +5,13 @@ description: How a ymd version is published and how updates are signed.
 
 ## Publishing a version
 
-1. **Changelog:** add the version's section to [`CHANGELOG.md`](/en/novedades/). The release body is generated from that section (`scripts/release-notes.mjs`).
-2. **Version:** bump it in `package.json`, `src-tauri/Cargo.toml` (`[workspace.package]`, which covers both Rust crates) and `src-tauri/tauri.conf.json`.
-3. **Tag:** create the `vX.Y.Z` tag and push it.
-4. **Draft:** `release.yml` builds on Windows (NSIS), macOS (universal `.dmg`) and Linux (`.AppImage` and `.deb`) and creates a draft release with the installers, their `.sig` files, `latest.json` and the extension zip.
-5. **Publish:** review the draft and publish it. Installed copies only see published releases.
-6. **Site:** merge the PRs of that version in `ymd-web` and run its `site.yml` workflow by hand, which publishes this site with the new version. If it's forgotten, a daily check does it.
+1. **Supported sites:** run `node scripts/gen-supported-sites.mjs`, which brings yt-dlp's current list.
+2. **Changelog:** add the version's section to [`CHANGELOG.md`](/en/novedades/). The release body is generated from that section (`scripts/release-notes.mjs`).
+3. **Version:** bump it in `package.json`, `src-tauri/Cargo.toml` (`[workspace.package]`, which covers both Rust crates) and `src-tauri/tauri.conf.json`.
+4. **Tag:** create the `vX.Y.Z` tag and push it.
+5. **Draft:** `release.yml` builds on Windows (NSIS), macOS (universal `.dmg`) and Linux (`.AppImage` and `.deb`) and creates a draft release with the installers, their `.sig` files, `latest.json` and the extension zip.
+6. **Publish:** review the draft and publish it. Installed copies only see published releases.
+7. **Site:** merge the PRs of that version in `ymd-web` and run its `site.yml` workflow by hand, which publishes this site with the new version. If it's forgotten, a daily check does it.
 
 ## Signed updates
 

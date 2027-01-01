@@ -54,7 +54,7 @@ Si cambias `rooms/server.js`, pruébalo también a mano en el entorno de Cloudfl
 | `rust`      | `src-tauri/**`, `rooms/server.js`                                                       | `rust` (fmt, clippy, tests en Windows y Linux; en `main`, también en macOS) |
 | `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, configuración de Vite, TypeScript y Oxlint | `frontend` (lint, tipos, unitarios con cobertura, build, e2e)               |
 | `extension` | `extension/**`, `src/styles/**`                                                         | `extension` (lint, unitarios, build, zip, e2e)                              |
-| `deps`      | `package.json`, `pnpm-lock.yaml`, `Cargo.toml`, `Cargo.lock`                            | `audit` (pnpm audit y cargo audit)                                          |
+| `deps`      | `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `Cargo.toml`, `Cargo.lock`     | `audit` (pnpm audit y cargo audit)                                          |
 
 - Un cambio en `ci.yml` activa todos los filtros.
 - `format` (oxfmt) corre siempre, porque cubre también la documentación.
@@ -69,7 +69,7 @@ Los jobs omitidos cuentan como aprobados para la protección de rama.
 
 ## Cachés
 
-GitHub limita la caché a 10 GB por repositorio. Las cachés de Rust se guardan solo desde `main` (los PR las leen sin sobrescribirlas) y hay una por propósito y sistema: `debug` (job `rust`), `build` (`build-check`) y `release-<sistema>` (instaladores).
+GitHub limita la caché a 10 GB por repositorio. Las cachés de Rust se guardan solo desde `main` (los PR las leen sin sobrescribirlas) y hay una por propósito y sistema: `debug-<runner>` (job `rust`), `build-<runner>` (`build-check`) y `release-<runner>` (instaladores). Llevan el runner en el nombre para que una versión de Ubuntu no lea lo que compiló otra.
 
 Una caché guardada desde un tag solo la puede leer ese tag, así que `release.yml` no guarda la suya: la prepara `warm-release-cache.yml`, que compila en `main` los mismos binarios de release (mismos runners, targets y variables de entorno). Un cambio en la matriz o el entorno de `release.yml` se repite en `warm-release-cache.yml`, en el mismo PR.
 
@@ -78,6 +78,5 @@ Una caché guardada desde un tag solo la puede leer ese tag, así que `release.y
 | Workflow                 | Cuándo                                                                  | Qué hace                                                                                           |
 | ------------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `release.yml`            | tags `v*`                                                               | Instaladores firmados y release en borrador (ver [Releases](/desarrollo/releases/))                |
-| `supported-sites.yml`    | cada semana                                                             | Actualiza la lista de sitios compatibles y abre un PR si cambió                                    |
 | `warm-release-cache.yml` | push a `main` que toca `Cargo.lock` o `Cargo.toml`, cada semana, a mano | Compila los binarios de release sin instaladores y guarda la caché que lee `release.yml`           |
 | `cache-cleanup.yml`      | al cerrar un PR; cada día; a mano                                       | Borra las cachés del PR cerrado; en `main` deja solo la caché más reciente de cada grupo de claves |

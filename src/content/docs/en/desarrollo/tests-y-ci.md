@@ -49,12 +49,12 @@ If you change `rooms/server.js`, try it by hand too in Cloudflare's runtime, whi
 
 `ci.yml` validates every change; merging requires every job to pass. A `changes` job decides which areas a change touches with path filters:
 
-| Filter      | Main paths                                                                      | Jobs                                                                      |
-| ----------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `rust`      | `src-tauri/**`, `rooms/server.js`                                               | `rust` (fmt, clippy, tests on Windows and Linux; on `main`, on macOS too) |
-| `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, Vite, TypeScript and Oxlint config | `frontend` (lint, types, unit with coverage, build, e2e)                  |
-| `extension` | `extension/**`, `src/styles/**`                                                 | `extension` (lint, unit, build, zip, e2e)                                 |
-| `deps`      | `package.json`, `pnpm-lock.yaml`, `Cargo.toml`, `Cargo.lock`                    | `audit` (pnpm audit and cargo audit)                                      |
+| Filter      | Main paths                                                                          | Jobs                                                                      |
+| ----------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `rust`      | `src-tauri/**`, `rooms/server.js`                                                   | `rust` (fmt, clippy, tests on Windows and Linux; on `main`, on macOS too) |
+| `frontend`  | `src/**`, `e2e/**`, `rooms/**`, `public/**`, Vite, TypeScript and Oxlint config     | `frontend` (lint, types, unit with coverage, build, e2e)                  |
+| `extension` | `extension/**`, `src/styles/**`                                                     | `extension` (lint, unit, build, zip, e2e)                                 |
+| `deps`      | `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `Cargo.toml`, `Cargo.lock` | `audit` (pnpm audit and cargo audit)                                      |
 
 - A change to `ci.yml` turns on every filter.
 - `format` (oxfmt) always runs, since it covers the documentation too.
@@ -69,7 +69,7 @@ Skipped jobs count as passing for branch protection.
 
 ## Caches
 
-GitHub limits cache to 10 GB per repository. Rust caches are saved from `main` only (PRs read them without overwriting) and there is one per purpose and OS: `debug` (the `rust` job), `build` (`build-check`) and `release-<os>` (installers).
+GitHub limits cache to 10 GB per repository. Rust caches are saved from `main` only (PRs read them without overwriting) and there is one per purpose and OS: `debug-<runner>` (the `rust` job), `build-<runner>` (`build-check`) and `release-<runner>` (installers). They carry the runner in their name so that one version of Ubuntu does not read what another one built.
 
 A cache saved from a tag can only be read by that tag, so `release.yml` does not save its own: `warm-release-cache.yml` prepares it by building the same release binaries on `main` (same runners, targets and environment variables). A change to the matrix or environment of `release.yml` is repeated in `warm-release-cache.yml`, in the same PR.
 
@@ -78,6 +78,5 @@ A cache saved from a tag can only be read by that tag, so `release.yml` does not
 | Workflow                 | When                                                                   | What it does                                                                            |
 | ------------------------ | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `release.yml`            | `v*` tags                                                              | Signed installers and a draft release (see [Releases](/en/desarrollo/releases/))        |
-| `supported-sites.yml`    | weekly                                                                 | Refreshes the supported-sites list and opens a PR when it changed                       |
 | `warm-release-cache.yml` | pushes to `main` touching `Cargo.lock` or `Cargo.toml`, weekly, manual | Builds the release binaries without installers and saves the cache `release.yml` reads  |
 | `cache-cleanup.yml`      | when a PR closes; daily; manual                                        | Deletes the closed PR's caches; on `main` keeps only the newest cache of each key group |
