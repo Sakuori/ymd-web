@@ -34,7 +34,7 @@ There is no FFmpeg build ymd can download for macOS. The **Dependencies** screen
 
 ## Linux
 
-ymd needs Ubuntu 24.04, Debian 13 or another distribution with glibc 2.39 or later. To see yours, run `ldd --version`.
+ymd needs Ubuntu 24.04, Debian 13 or another distribution with glibc 2.39 or later. To see yours, run `ldd --version`. On an older system, use [0.24.0](https://github.com/Sakuori/ymd/releases/tag/v0.24.0), the last one that opens there, and don't update it.
 
 - **AppImage:** download `ymd_<version>_amd64.AppImage`, make it executable (`chmod +x`) and open it.
 - **Debian and Ubuntu:** install the `.deb` with `sudo apt install ./ymd_<version>_amd64.deb`.
