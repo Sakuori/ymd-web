@@ -102,6 +102,12 @@ Una canción vale 10 000 puntos: 9000 por las notas y 1000 por las frases comple
 
 Entre un turno y otro, ymd dice a quién le toca. Al final salen los **Resultados**, y la mejor marca queda guardada por canción y dificultad si la cantaste entera. Empieza de cero si cambias la letra.
 
+### Cantar un álbum
+
+Si alguna canción está en un [álbum](/guia/catalogo/#álbumes) del **Catálogo**, sobre la lista sale el selector **Álbum**. Elige uno para ver solo sus canciones, o **Todas las canciones** para volver.
+
+Con un álbum elegido, cuando ya cantaron todos aparece **Siguiente: …** con la próxima canción de la lista. Te lleva a **Antes de cantar**, y la canción no empieza hasta que pulses **Empezar**. Después de la última no se ofrece ninguna, y en las salas en línea no aparece.
+
 ### El escenario
 
 Cuando cantas con puntos, tu personaje canta contigo en un teatro de papel. Abre la boca con tu voz, se mueve con la música y celebra tus aciertos.

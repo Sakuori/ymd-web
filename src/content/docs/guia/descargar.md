@@ -70,6 +70,18 @@ Las entradas que ya están en tu Catálogo llevan la marca **Ya la tienes** y vi
 
 En el registro la lista es una sola tarjeta, que indica por cuál va («Entrada 3 de 12»). En el Catálogo, cada archivo tiene su propia entrada en cuanto se guarda: si la lista falla o la cancelas a medias, lo que ya se guardó queda anotado.
 
+## Guardar en un álbum
+
+En la ficha del enlace, **Álbum** pone lo que descargas en un [álbum del Catálogo](/guia/catalogo/#álbumes). Con cada enlace empieza en **Ninguno**. Elige uno de los que tienes, o **Nuevo álbum…**: escribe el nombre y pulsa **Usar**.
+
+En una playlist, **Nuevo:** crea un álbum con el nombre de la lista.
+
+- **El álbum aparece al guardar el primer archivo.** Si cancelas antes, no queda uno vacío.
+- **Puedes cambiarle el nombre a media descarga**: lo que falta sigue entrando en él. Si lo borras, lo que falta queda en el **Catálogo**, sin álbum.
+- **Caben 500 álbumes.** Si no cabe otro, los archivos quedan en el **Catálogo** y ymd lo avisa.
+
+Al pegar varios enlaces a la vez no se elige álbum.
+
 ## Descargar solo un tramo
 
 La ficha de un video (no la de una lista) incluye **Tramo**, que está cerrado de inicio. Ábrelo para ver dos campos: **Desde** y **Hasta**. Aceptan segundos (`90`), `m:ss` (`1:30`) o `h:mm:ss` (`1:02:03`):
