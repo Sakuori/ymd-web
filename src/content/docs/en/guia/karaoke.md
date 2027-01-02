@@ -78,7 +78,7 @@ When you choose a song you see what there is to decide. ymd remembers it for the
 
 - **Who is singing**: from one to four people, in turns and with the same microphone. Each one sings the whole song. If you are in different homes, [sing online](#sing-online). The portrait next to each name is their [character](/en/guia/personajes/): press it to change it.
 - **Difficulty**: how much you can be out of tune. **Easy** forgives a bit more than a semitone, which is the step from one piano key to the next. **Hard**, only half of one. Each level keeps its own best score.
-- **No stage**: check it to leave only the lyrics, the notes and the points.
+- **Stage**: [where you sing](/en/guia/escenarios/). Press the card to change it, or choose **No stage** to leave only the lyrics, the notes and the points.
 - **Microphone**: the system one or the one you choose. Sing a little until it says **It hears you well**: if you sing softly, that is how ymd learns to tell your voice. With **No microphone, no points** you get the lyrics and the music.
 - **Key**: if the song is too high or too low for you, [change it](#change-the-key).
 - **Original voice**: how much you hear whoever sings the song, as a guide.
@@ -111,12 +111,12 @@ With an album chosen, once everyone has sung there is **Next: …** with the nex
 
 ### The stage
 
-When you sing for points, your character sings with you in a paper theater. It opens its mouth with your voice, moves with the music and celebrates what you get right.
+When you sing for points, your character sings with you on the [stage](/en/guia/escenarios/) that you chose. It opens its mouth with your voice, moves with the music and celebrates what you get right.
 
 - **Streak**: the lines in a row with **Good** or **Perfect**. With 4 the lights go on, and with 8 the stage blooms until the streak ends.
 - **Stars**: from 1 to 5, by your points. The first one comes with 2,000 and the last one with 9,500.
 
-It is only to look at: neither the character nor the streak changes the points. If your computer can't keep up, ymd turns off the scenery first and then the characters, and tells you. It tries again with the next song.
+It is only to look at: neither the character, the stage nor the streak changes the points. If your computer can't keep up, ymd turns off the scenery first and then the characters, and tells you. It tries again with the next song.
 
 ### If ymd can't hear you
 

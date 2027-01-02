@@ -3,7 +3,7 @@ title: Personajes
 description: Elige quién canta contigo en el escenario del karaoke, descarga personajes de la galería o dibuja el tuyo.
 ---
 
-Cuando cantas con puntos, un personaje de papel actúa contigo en [el escenario](/guia/karaoke/#el-escenario). Abre la boca con tu voz y celebra tus aciertos. Con ymd vienen dos, **Kiri** y **Amate**, y puedes tener más.
+Cuando cantas con puntos, un personaje de papel actúa contigo en [el escenario](/guia/karaoke/#el-escenario). Abre la boca con tu voz y celebra tus aciertos. Con Karaoke vienen dos, **Kiri** y **Amate**, y puedes tener más.
 
 Un personaje es solo un dibujo: no cambia los puntos, los movimientos ni lo que ves de las notas.
 

@@ -41,8 +41,48 @@ ymd needs Ubuntu 24.04, Debian 13 or another distribution with glibc 2.39 or lat
 
 ## Uninstall
 
-- **Windows:** from **Settings → Apps**. The uninstaller also removes the browser cookie-bridge registration.
-- **macOS:** drag ymd from **Applications** to the Trash.
-- **Linux:** delete the AppImage or uninstall the package.
+Use **Settings → Advanced → Remove ymd**. Before deleting anything, ymd shows you what goes, how much space it takes and what stays.
 
-Downloaded tools are stored in the [tools folder](/en/dependencias/#tools-folder), outside ymd's installation. You can delete them manually if you no longer need them.
+**Deleted:**
+
+- The tools and add-ons that ymd downloaded.
+- The songs, characters and stages of Karaoke.
+- The catalog, the cookies and the settings.
+- The accounts and keys saved in the system's keychain.
+
+Everything you downloaded **stays**, in its folders.
+
+Then, depending on your system:
+
+- **Windows:** ymd closes and its uninstaller opens, with the box **Also delete tools, add-ons, accounts and settings** already checked. You can also get there from **Settings → Apps**: that way the box starts unchecked. If you leave it like that, only the program goes, and when you install it again you find it as it was.
+- **macOS:** ymd closes when it is done. Drag ymd from **Applications** to the Trash.
+- **Linux:** ymd closes when it is done. Remove the package with `sudo apt remove ymd`, or delete the AppImage.
+
+On macOS and Linux, if you take the program away without using **Remove ymd**, its data stays on the computer.
+
+If you chose another [tools folder](/en/dependencias/#tools-folder), ymd only deletes what it downloaded there, and your files stay. If it can't tell what it downloaded, or the folder is on a drive that isn't connected, it deletes nothing there and tells you.
+
+### What you have in other services
+
+ymd doesn't delete what is in your accounts:
+
+- **The room server** stays in your Cloudflare account. Remove it before you uninstall, in **Karaoke → Sing online → My room server** ([how to do it](/en/guia/salas/#your-server)). After that, you will have to delete it on Cloudflare's website.
+- **The bot** stays in Telegram. To delete it, send `/deletebot` to BotFather.
+
+### If you already uninstalled an earlier version
+
+Up to 0.25.0, uninstalling left the tools, the add-ons and the keys behind, even if you checked the box on Windows. The easiest way is to install the latest version and use **Remove ymd**.
+
+To do it by hand, delete these folders. Check first whether any of your downloads are inside: ymd saves them there when the system has no Videos or Music folder.
+
+| System  | Folders                                                                                                                   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Windows | `%LOCALAPPDATA%\ymd\bin`, `%APPDATA%\com.ymd.app` and `%LOCALAPPDATA%\com.ymd.app`                                        |
+| macOS   | `~/Library/Application Support/com.ymd.app`, and the ones with the same name in `Caches` and `WebKit`, inside `~/Library` |
+| Linux   | `~/.local/share/com.ymd.app`, `~/.config/com.ymd.app` and `~/.cache/com.ymd.app`                                          |
+
+The keys are deleted in the system's keychain:
+
+- **Windows:** in **Credential Manager → Windows Credentials**, the ones that end in `.ymd`.
+- **macOS:** in **Keychain Access**, the ones called `ymd`.
+- **Linux:** in **Passwords and Keys**, or your desktop's own program, the ones of the service `ymd`.

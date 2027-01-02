@@ -123,7 +123,7 @@ const es = {
     internet: "Internet",
     online: {
       telegram: "Los enlaces y los archivos pasan por los servidores de Telegram",
-      karaoke: "Para buscar letras y personajes, y para cantar en línea",
+      karaoke: "Para buscar letras, personajes y escenarios, y para cantar en línea",
     },
     languages: "Idiomas",
     model: "Modelo",
@@ -285,7 +285,7 @@ const en: typeof es = {
     internet: "Internet",
     online: {
       telegram: "The links and the files go through Telegram's servers",
-      karaoke: "To look for lyrics and characters, and to sing online",
+      karaoke: "To look for lyrics, characters and stages, and to sing online",
     },
     languages: "Languages",
     model: "Model",

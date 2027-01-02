@@ -3,7 +3,7 @@ title: Characters
 description: Choose who sings with you on the karaoke stage, download characters from the gallery or draw your own.
 ---
 
-When you sing for points, a paper character acts with you on [the stage](/en/guia/karaoke/#the-stage). It opens its mouth with your voice and celebrates when you get it right. Two come with ymd, **Kiri** and **Amate**, and you can have more.
+When you sing for points, a paper character acts with you on [the stage](/en/guia/karaoke/#the-stage). It opens its mouth with your voice and celebrates when you get it right. Two come with Karaoke, **Kiri** and **Amate**, and you can have more.
 
 A character is only a drawing: it doesn't change the points, the movements or what you see of the notes.
 
