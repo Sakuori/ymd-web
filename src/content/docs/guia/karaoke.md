@@ -129,7 +129,7 @@ Si ymd dice que no te oye, acércate al micrófono o sube su volumen en el siste
 
 Está en **Antes de cantar** y en la sala, debajo del micrófono. ymd recuerda lo que elijas para cada micrófono.
 
-- **Tarda un poco en conocer el ruido**: cerca de un segundo, y hasta medio minuto si empieza a media canción o si silba, como una aspiradora.
+- **Tarda un poco en conocer el ruido**: cerca de un segundo, y hasta unos 17 si empieza a media canción o si silba, como una aspiradora.
 - **No quita otras voces**, un televisor ni los golpes sueltos, como los de un teclado.
 - **Desactívalo** si tu voz suena rara o si tu micrófono ya quita el ruido por su cuenta. Cuenta desde la siguiente canción: la que está en pausa sigue como empezó.
 

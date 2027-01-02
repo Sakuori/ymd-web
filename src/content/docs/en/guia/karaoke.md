@@ -129,7 +129,7 @@ If ymd says that it can't hear you, get closer to the microphone or turn it up i
 
 It is in **Before singing** and in the room, under the microphone. ymd remembers what you choose for each microphone.
 
-- **It takes a while to know the noise**: about a second, and up to half a minute if it begins in the middle of a song or if it whistles, as a vacuum cleaner does.
+- **It takes a while to know the noise**: about a second, and up to some 17 if it begins in the middle of a song or if it whistles, as a vacuum cleaner does.
 - **It doesn't take out other voices**, a television or single knocks, such as those of a keyboard.
 - **Turn it off** if your voice sounds odd or if your microphone already takes the noise out by itself. It counts from the next song: one that is paused goes on as it began.
 
