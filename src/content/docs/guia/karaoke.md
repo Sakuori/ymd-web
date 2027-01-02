@@ -80,6 +80,7 @@ Al elegir una canción sale lo que hace falta decidir. ymd recuerda lo que ponga
 - **Dificultad**: cuánto puedes desafinar. **Fácil** perdona hasta algo más de un semitono, que es el paso de una tecla del piano a la de al lado. **Difícil**, solo medio. La marca de cada nivel se guarda aparte.
 - **Escenario**: [dónde cantan](/guia/escenarios/). Pulsa la tarjeta para cambiarlo, o elige **Sin escenario** para dejar solo la letra, las notas y los puntos.
 - **Micrófono**: el del sistema o el que elijas. Canta un poco hasta que salga **Te oye bien**: si cantas bajito, así ymd aprende a distinguirte. Con **Sin micrófono, sin puntos** queda la letra y la música.
+- **Reducir ruido**: quita de tu micrófono [el ruido de tu cuarto](#el-ruido-de-tu-cuarto). Viene activado.
 - **Tono**: si la canción te queda alta o baja, [cámbialo](#cambiar-el-tono).
 - **Voz original**: cuánto se oye a quien canta la canción, como guía.
 
@@ -121,6 +122,16 @@ Es solo para verlo: ni el personaje, ni el escenario, ni la racha cambian los pu
 ### Si ymd no te oye
 
 Si ymd dice que no te oye, acércate al micrófono o sube su volumen en el sistema. Si el micrófono se desconecta, la canción se pausa: conéctalo y pulsa **Intentar otra vez**, o elige **Seguir sin micrófono**.
+
+### El ruido de tu cuarto
+
+**Reducir ruido** quita de tu micrófono lo que no para de sonar: un ventilador, la lluvia, la calle o una aspiradora. Así no te da ni te quita puntos, y en una [sala en línea](/guia/salas/) los demás te oyen a ti y no al ventilador.
+
+Está en **Antes de cantar** y en la sala, debajo del micrófono. ymd recuerda lo que elijas para cada micrófono.
+
+- **Tarda un poco en conocer el ruido**: cerca de un segundo, y hasta medio minuto si empieza a media canción o si silba, como una aspiradora.
+- **No quita otras voces**, un televisor ni los golpes sueltos, como los de un teclado.
+- **Desactívalo** si tu voz suena rara o si tu micrófono ya quita el ruido por su cuenta. Cuenta desde la siguiente canción: la que está en pausa sigue como empezó.
 
 ### Cambiar el tono
 
@@ -166,7 +177,7 @@ ymd recuerda el ajuste de cada micrófono y cada salida de sonido.
 
 ### Tu voz no se guarda
 
-ymd abre el micrófono solo antes de cantar, para que lo pruebes, y mientras cantas. Lo cierra al pausar, al salir y al esconder la ventana. De tu voz mira qué nota es y qué tan fuerte suena, y no la graba. Solo sale de tu equipo cuando cantas en una [sala en línea](/guia/salas/#tu-privacidad), para que te oigan los demás.
+ymd abre el micrófono solo antes de cantar, para que lo pruebes, y mientras cantas. Lo cierra al pausar, al salir y al esconder la ventana. De tu voz mira qué nota es y qué tan fuerte suena, y no la graba. Del ruido de tu cuarto recuerda cuánto suena mientras la canción está abierta. Solo sale de tu equipo cuando cantas en una [sala en línea](/guia/salas/#tu-privacidad), para que te oigan los demás.
 
 ## Cantar en línea
 

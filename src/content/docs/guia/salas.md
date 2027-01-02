@@ -90,6 +90,8 @@ Usa audífonos si puedes. Con parlantes el micrófono también oye la canción: 
 
 Si son Bluetooth y la letra no va con lo que oyes, usa las flechas de **Letra**, a la derecha, cuando cantas y cuando escuchas. Es [el mismo ajuste](/guia/karaoke/#si-el-sonido-llega-tarde) que usas a solas, y ymd lo recuerda para esos audífonos.
 
+**Reducir ruido**, debajo del micrófono, [quita el ventilador y otros ruidos que no paran](/guia/karaoke/#el-ruido-de-tu-cuarto). Mientras no cantas, los demás casi no oyen tu cuarto.
+
 ## Si alguien pierde la conexión
 
 ymd intenta volver solo. A quien se le cortó se le guardan el lugar y los puntos durante 2 minutos.
