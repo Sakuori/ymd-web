@@ -90,6 +90,8 @@ Use headphones if you can. With speakers the microphone hears the song too: ymd 
 
 If they are Bluetooth and the lyrics don't match what you hear, use the arrows of **Lyrics**, on the right, when you sing and when you listen. It is [the same adjustment](/en/guia/karaoke/#if-the-sound-comes-late) that you use alone, and ymd remembers it for those headphones.
 
+**Reduce noise**, under the microphone, [takes out a fan and other noises that never stop](/en/guia/karaoke/#the-noise-of-your-room). While you aren't singing, the others hardly hear your room.
+
 ## If somebody loses the connection
 
 ymd tries to come back by itself. Whoever was cut off keeps their place and their points for 2 minutes.

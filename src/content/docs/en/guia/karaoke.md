@@ -80,6 +80,7 @@ When you choose a song you see what there is to decide. ymd remembers it for the
 - **Difficulty**: how much you can be out of tune. **Easy** forgives a bit more than a semitone, which is the step from one piano key to the next. **Hard**, only half of one. Each level keeps its own best score.
 - **Stage**: [where you sing](/en/guia/escenarios/). Press the card to change it, or choose **No stage** to leave only the lyrics, the notes and the points.
 - **Microphone**: the system one or the one you choose. Sing a little until it says **It hears you well**: if you sing softly, that is how ymd learns to tell your voice. With **No microphone, no points** you get the lyrics and the music.
+- **Reduce noise**: takes [the noise of your room](#the-noise-of-your-room) out of your microphone. It is on from the start.
 - **Key**: if the song is too high or too low for you, [change it](#change-the-key).
 - **Original voice**: how much you hear whoever sings the song, as a guide.
 
@@ -121,6 +122,16 @@ It is only to look at: neither the character, the stage nor the streak changes t
 ### If ymd can't hear you
 
 If ymd says that it can't hear you, get closer to the microphone or turn it up in the system. If the microphone is unplugged, the song pauses: connect it and press **Try again**, or choose **Go on without it**.
+
+### The noise of your room
+
+**Reduce noise** takes out of your microphone what never stops: a fan, the rain, the street or a vacuum cleaner. It doesn't give you points or take them away, and in an [online room](/en/guia/salas/) the others hear you and not the fan.
+
+It is in **Before singing** and in the room, under the microphone. ymd remembers what you choose for each microphone.
+
+- **It takes a while to know the noise**: about a second, and up to some 17 if it begins in the middle of a song or if it whistles, as a vacuum cleaner does.
+- **It doesn't take out other voices**, a television or single knocks, such as those of a keyboard.
+- **Turn it off** if your voice sounds odd or if your microphone already takes the noise out by itself. It counts from the next song: one that is paused goes on as it began.
 
 ### Change the key
 
@@ -166,7 +177,7 @@ ymd remembers it for each microphone and each sound output.
 
 ### Your voice is not saved
 
-ymd opens the microphone only before singing, so you can try it, and while you sing. It closes it when you pause, when you leave and when you hide the window. It looks at which note your voice is and how loud it sounds, and doesn't record it. It only leaves your computer when you sing in an [online room](/en/guia/salas/#your-privacy), so the others can hear you.
+ymd opens the microphone only before singing, so you can try it, and while you sing. It closes it when you pause, when you leave and when you hide the window. It looks at which note your voice is and how loud it sounds, and doesn't record it. Of the noise of your room it remembers how loud it is while the song is open. It only leaves your computer when you sing in an [online room](/en/guia/salas/#your-privacy), so the others can hear you.
 
 ## Sing online
 
