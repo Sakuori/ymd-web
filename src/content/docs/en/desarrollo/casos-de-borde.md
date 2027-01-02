@@ -45,21 +45,21 @@ Real failures found while developing ymd, their cause and where the fix lives. E
 - **Symptom:** with a folder already in use (Downloads, for example) as the **Tools folder**, other programs' `.old` and `.part` files disappeared.
 - **Cause:** the clean-up of installation leftovers went by extension, without checking whose file it was.
 - **Fix:** only the names ymd leaves are deleted: `<tool>.old`, `<tool>.<uuid>.old` and `<tool>.part`.
-- **Where it lives:** `leftover_of` in `src-tauri/core/src/deps/manager.rs`.
+- **Where it lives:** `leftover_of` in `src-tauri/core/src/deps/files.rs`.
 
 ## A failed update could leave ymd without the tool
 
 - **Symptom:** none known; found in a code review.
 - **Cause:** to replace a tool, the previous one is renamed to `.old`. If both the replacement and the way back failed, nothing said so, and the next start deleted the `.old`, which was the only copy.
 - **Fix:** the error says where the copy is. On start, if the manifest still lists the tool and its file is gone, the newest `.old` is put back.
-- **Where it lives:** `restore` and `restore_replaced` in `src-tauri/core/src/deps/manager.rs`.
+- **Where it lives:** `restore` and `restore_replaced` in `src-tauri/core/src/deps/files.rs`.
 
 ## A half-done update passed for a good one
 
 - **Symptom:** none known; it was found in a code review.
 - **Cause:** an add-on is several files. If ymd closed between one and the next, programs of two versions were left, and the manifest still said the install was right.
 - **Fix:** before touching the first file, the manifest marks the tool as unverified, and it only counts as good at the end. A half-done one is shown as not installed and is installed again from scratch.
-- **Where it lives:** `set_verified` in `src-tauri/core/src/deps/manager.rs`.
+- **Where it lives:** `set_verified` in `src-tauri/core/src/deps/files.rs`.
 
 ## Saving an account could drop the others from the list
 
