@@ -70,7 +70,7 @@ Los jobs omitidos cuentan como aprobados. Qué puede tardar cada parte, y qué s
 
 ## Cachés
 
-GitHub limita la caché a 10 GB por repositorio. Las cachés de Rust se guardan solo desde `main` (los PR las leen sin sobrescribirlas) y hay una por propósito y sistema: `debug-<runner>` (job `rust`), `build-<runner>` (`build-check`) y `release-<runner>` (instaladores). Llevan el runner en el nombre para que una versión de Ubuntu no lea lo que compiló otra.
+GitHub limita la caché a 10 GB por repositorio. Las cachés de Rust se guardan solo desde `main` (los PR las leen sin sobrescribirlas) y hay una por propósito y sistema: `debug-<runner>` (job `rust`), `build-<runner>` (`build-check`) y `release-<runner>` (instaladores). Llevan el runner en el nombre para que una versión de Ubuntu no lea lo que compiló otra. Los paquetes de Ubuntu que Tauri necesita también salen de la caché, menos en `release.yml`, que baja los del día.
 
 Una caché guardada desde un tag solo la puede leer ese tag, así que `release.yml` no guarda la suya: la prepara `warm-release-cache.yml`, que compila en `main` los mismos binarios de release (mismos runners, targets y variables de entorno). Un cambio en la matriz o el entorno de `release.yml` se repite en `warm-release-cache.yml`, en el mismo PR.
 
